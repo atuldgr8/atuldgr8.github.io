@@ -15,6 +15,7 @@
 }
 /* phones: a size you can read at arm's length (the desktop size scales with the window; this one doesn't) */
 @media (max-width: 700px) { :root { --size: 16px; } }
+@media (min-width: 701px) and (max-width: 1099px) { body:has(.cv) { --size: 16px; } }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --red: #ff5a52;  --blue: #7ea6ff;  --green: #43d99a; --yellow: #ffd23f;

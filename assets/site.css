@@ -2,11 +2,17 @@
    one typeface, one size, colour does the hierarchy. */
 :root {
   --fg: #000; --bg: #fff; --mute: #909090; --faint: #d0d0d0; --ghost: #f2f2f2;
-  --size: max(14px, 1.367vw);
+  /* type grows with the window up to a laptop, then stops. Past 1440px the whole page sits in a
+     1440px frame in the middle (--edge is the empty space on each side). */
+  --max: 1440px;
+  --vw: min(100vw, var(--max));
+  --edge: max(0px, (100vw - var(--max)) / 2);
+  --size: clamp(14px, calc(var(--vw) * .0116), 16.5px);
   --lh: 1.02;
   --step: calc(var(--size) * var(--lh) * 2);
-  --gutter: max(20px, 3.2vw);
-  --gap: max(12px, 1.6vw);
+  --gutter: clamp(20px, calc(var(--vw) * .032), 46px);
+  --gx: calc(var(--gutter) + var(--edge));     /* side margins: the gutter plus the frame's edge */
+  --gap: clamp(12px, calc(var(--vw) * .016), 23px);
   --pop: cubic-bezier(.2, 1.35, .4, 1);
 }
 @media (prefers-color-scheme: dark) {
@@ -29,7 +35,7 @@ button { font: inherit; letter-spacing: inherit; color: inherit; background: non
 .top {
   position: fixed; inset: 0 0 auto 0; z-index: 50;
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap);
-  padding: var(--gutter) var(--gutter) 0;
+  padding: var(--gutter) var(--gx) 0;
   color: var(--fg);
   pointer-events: none;
 }
@@ -41,7 +47,7 @@ button { font: inherit; letter-spacing: inherit; color: inherit; background: non
 .top .nav-work { grid-column: 10; justify-self: start; }
 .top .nav-resume { grid-column: 12; justify-self: start; }
 .top [aria-current] { text-decoration: line-through; }
-@media (max-width: 700px) {
+@media (max-width: 1099px) {
   .top { grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--bg); padding-bottom: .7em; }
   .top .me { grid-column: 1 / span 2; }
   .top .nav-work { grid-column: 3; }
@@ -57,7 +63,7 @@ button { font: inherit; letter-spacing: inherit; color: inherit; background: non
 
 /* ---------- work list: a left-justified block in the middle of the screen ---------- */
 .work-page { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column;
-             padding: calc(var(--gutter) * 3) var(--gutter) var(--gutter); }
+             padding: calc(var(--gutter) * 3) var(--gx) var(--gutter); }
 .wk-wrap { flex: 1; display: flex; align-items: center; justify-content: center; }
 .list { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--step) / 4); }
 .wk {
@@ -100,7 +106,7 @@ button { font: inherit; letter-spacing: inherit; color: inherit; background: non
 .tldr-cap a:hover { text-decoration: underline; text-underline-offset: 2px; }
 .tldr-cap .sum { grid-column: 7 / span 5; color: var(--mute); }
 .tldr-cap .n { grid-column: 12; text-align: right; color: var(--mute); }
-@media (max-width: 700px) {
+@media (max-width: 1099px) {
   .tldr-cap { grid-template-columns: 1fr auto; }
   .tldr-cap a { grid-column: 1; } .tldr-cap .sum { display: none; } .tldr-cap .n { grid-column: 2; }
 }
@@ -120,7 +126,7 @@ button { font: inherit; letter-spacing: inherit; color: inherit; background: non
    like Readymag. --u is the size of one unit in pixels (set by JS). */
 .stage { position: relative; }
 html, body { overflow-x: clip; }
-.cv { position: relative; width: 100%; --u: 1.44px; }
+.cv { position: relative; width: 100%; --u: 1.44px; --tk: .85; }   /* --tk: words a notch smaller than the layout they sit in */
 .it.bleed { z-index: 46; }      /* over the side nav, under the top bar */
 .marker { width: 100%; height: 100%; }
 .cv.flow > .it.bleed { margin-inline: calc(var(--gutter) * -1); }
@@ -132,7 +138,7 @@ html, body { overflow-x: clip; }
 .txt { --sz: 1; }
 .txt.sz-s { --sz: .78; }
 .txt.sz-l { --sz: 2.2; line-height: 1.08 !important; letter-spacing: -.045em; }
-.txt { font-size: max(calc(14px * var(--sz)), calc(var(--u) * 13.67 * var(--tk, 1) * var(--sz))); line-height: var(--lh-read); letter-spacing: var(--ls-read); overflow-wrap: break-word; }
+.txt { font-size: max(12px, calc(12.5px * var(--sz)), calc(var(--u) * 13.67 * var(--tk, 1) * var(--sz))); line-height: var(--lh-read); letter-spacing: var(--ls-read); overflow-wrap: break-word; }
 .txt.w-700 { font-weight: 700; }
 .txt.c-mute { color: var(--mute); }
 .txt.c-faint { color: var(--faint); }
@@ -153,7 +159,7 @@ html, body { overflow-x: clip; }
 .grp { position: relative; width: 100%; height: 100%; }
 .inst { --u: calc(var(--pu) * var(--k)); }
 .btn { --sz: 1; display: grid; place-items: center; width: 100%; height: 100%; padding: 0 .6em; text-align: center;
-       font-size: max(calc(14px * var(--sz)), calc(var(--u) * 13.67 * var(--tk, 1) * var(--sz))); transition: background .25s, color .25s; }
+       font-size: max(12px, calc(12.5px * var(--sz)), calc(var(--u) * 13.67 * var(--tk, 1) * var(--sz))); transition: background .25s, color .25s; }
 .btn.b-line { border: 1px solid currentColor; }
 .btn.b-fill { background: var(--fg); color: var(--bg); }
 .btn.b-text { text-decoration: underline; text-underline-offset: 2px; }
@@ -188,6 +194,11 @@ a.lnk { display: block; width: 100%; height: 100%; color: inherit; text-decorati
 .cv.flow > .it.textonly .grp > .it.t-box { height: 1px !important; align-self: center; }
 .cv.flow > .it.textonly .grp > .it.t-box.inrow { flex: 1 1 1.5em; }
 .cv.flow > .it.textonly .grp > .it.t-box.vert { display: none; }
+/* tablets: the same single column, but words keep a comfortable line length while pictures use the width */
+@media (min-width: 701px) and (max-width: 1099px) {
+  .cv.flow > .it.t-text, .cv.flow > .it.textonly, .cv.flow > .it.t-button { max-width: 34em; }
+  .cv.flow { gap: calc(var(--step) * 1.25); }
+}
 /* words on phones follow the phone text size (big headings a little calmer so long words still fit) */
 .cv.flow > .it > .ly .txt, .cv.flow > .it > .ly .btn { font-size: calc(var(--size) * clamp(.85, var(--sz), 1.9)); }
 .cv.flow .it > .cap { font-size: calc(var(--size) * .8125); }
@@ -198,12 +209,13 @@ a.lnk { display: block; width: 100%; height: 100%; color: inherit; text-decorati
    Fixed in the bottom-left corner. The page keeps that strip free, so
    nothing ever slides under it. Text inside the page stays the same size
    as everywhere else (--tk makes up for the page being narrower). */
-:root { --side-w: 22vw; }
+:root { --side-w: calc(var(--vw) * .22 + var(--edge)); }
 body.has-side .stage, body.has-side .next { margin-left: var(--side-w); }
-body.has-side .cv { --tk: calc(1 / (1 - .22)); }
+.stage { margin-right: var(--edge); }
+body.has-side .cv { --tk: calc(.85 / (1 - .22)); }
 nav.side {
-  position: fixed; left: var(--gutter); bottom: var(--gutter); z-index: 45;
-  width: calc(var(--side-w) - var(--gutter) - var(--gap));
+  position: fixed; left: var(--gx); bottom: var(--gutter); z-index: 45;
+  width: calc(var(--side-w) - var(--gx) - var(--gap));
 }
 nav.side ul { list-style: none; padding: 0; display: flex; flex-direction: column; align-items: flex-start; gap: .18em; }
 nav.side a {
@@ -215,7 +227,7 @@ nav.side a.on { color: var(--accent, var(--fg)); }   /* the section you're in, i
 nav.side a.near, nav.side a:hover, nav.side a.hc { color: var(--accent, var(--c, var(--hc, var(--fg)))) !important; }   /* the project's colour, current and pointed-at */
 nav.side .side-empty { color: var(--faint); font-size: 12px; letter-spacing: 0; }
 /* phones: the sections become one line under the top bar; swipe it sideways, tap to jump */
-@media (max-width: 700px) {
+@media (max-width: 1099px) {
   nav.side { left: 0; right: 0; bottom: auto; width: auto; z-index: 49; background: var(--bg);
     top: calc(var(--gutter) + var(--size) * var(--lh) + .7em - 1px); }
   nav.side::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 1.2em; pointer-events: none;
@@ -235,7 +247,7 @@ nav.side .side-empty { color: var(--faint); font-size: 12px; letter-spacing: 0; 
 /* ---------- next project ---------- */
 .next {
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap);
-  padding: calc(var(--step) * 3) var(--gutter) calc(var(--step) * 2);
+  padding: calc(var(--step) * 3) var(--gx) calc(var(--step) * 2);
 }
 .next[hidden] { display: none; }
 .next span { grid-column: 1 / span 2; color: var(--mute); }

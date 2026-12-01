@@ -23,11 +23,13 @@
     /* sizes taken from the Readymag page: it was laid out 1024px wide and
        scaled with the window, so text = 14/1024 of the width (~19.7px on a
        1440px screen). Never smaller than 14px. */
-    --size: max(14px, 1.367vw);
+    --max: 1440px; --vw: min(100vw, var(--max)); --edge: max(0px, (100vw - var(--max)) / 2);
+    --size: clamp(14px, calc(var(--vw) * .0116), 16.5px);
     --lh: 1.02;                       /* tight, like Readymag */
     --step: calc(var(--size) * var(--lh) * 2);   /* vertical rhythm: 2 lines */
-    --gutter: max(20px, 3.2vw);
-    --gap: max(12px, 1.6vw);
+    --gutter: clamp(20px, calc(var(--vw) * .032), 46px);
+    --gx: calc(var(--gutter) + var(--edge));
+    --gap: clamp(12px, calc(var(--vw) * .016), 23px);
     --pop: cubic-bezier(.2, 1.35, .4, 1);        /* springy "dock" ease */
   }
   @media (prefers-color-scheme: dark) {
@@ -42,7 +44,7 @@
     font: 400 var(--size)/var(--lh) Inter, -apple-system, system-ui, "Helvetica Neue", Arial, sans-serif;
     letter-spacing: -0.07em;
     min-height: 100vh;
-    padding: 0 var(--gutter);
+    padding: 0 var(--gx);
   }
   button { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
   a { color: inherit; }
@@ -64,7 +66,7 @@
   /* whatever scrolls up past the pinned bar slides under it, not through it */
   .bar::before {
     content: ""; position: absolute; z-index: -1; pointer-events: none;
-    left: calc(var(--gutter) * -1); right: calc(var(--gutter) * -1);
+    left: calc(var(--gx) * -1); right: calc(var(--gx) * -1);
     top: -100vh; bottom: calc(var(--size) * -2.6);
     background: linear-gradient(to bottom, var(--bg) calc(100% - var(--size) * 2.2), transparent);
   }
@@ -178,7 +180,7 @@
 
   /* ---------- light/dark switch ---------- */
   #theme {
-    position: fixed; left: var(--gutter); bottom: 24px; z-index: 13;
+    position: fixed; left: var(--gx); bottom: 24px; z-index: 13;
     display: flex; align-items: center; gap: .45em; color: var(--mute);
   }
   #theme:hover { color: var(--fg); }
@@ -254,7 +256,7 @@
   @font-face { font-family: 'Geist Pixel'; src: url(assets/fonts/GeistPixel-Square.woff2) format('woff2'); font-display: swap; }
   @font-face { font-family: 'Bytesized'; src: url(assets/fonts/Bytesized.woff2) format('woff2'); font-display: swap; }
   @font-face { font-family: 'Press Start 2P'; src: url(assets/fonts/PressStart2P.woff2) format('woff2'); font-display: swap; }
-  .psst { --pc: color-mix(in srgb, var(--mute) 65%, var(--bg)); position: fixed; z-index: 14; left: var(--gutter); bottom: calc(24px + 34px); max-width: min(30em, 80vw);
+  .psst { --pc: color-mix(in srgb, var(--mute) 65%, var(--bg)); position: fixed; z-index: 14; left: var(--gx); bottom: calc(24px + 34px); max-width: min(30em, 80vw);
           padding: .8em 1em .7em; font: 400 var(--psst-size, max(10px, calc(var(--size) * .55)))/1.6 var(--psst-font, 'Press Start 2P'), 'Geist Pixel', ui-monospace, monospace;
           transition: opacity .15s steps(2), left .25s, bottom .25s;
           color: var(--pc); background: var(--bg); pointer-events: none;
@@ -974,6 +976,5 @@ if (!nudged) CALLS.forEach((c, i) => nudgeT.push(setTimeout(() => call(c, Math.m
 <i id="home-ready" hidden></i>
 <script src="assets/hover.js"></script>
 <script src="assets/local.js"></script>
-<script src="assets/typetest.js"></script>
 </body>
 </html>
