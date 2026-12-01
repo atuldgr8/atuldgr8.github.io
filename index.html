@@ -29,6 +29,9 @@
     --step: calc(var(--size) * var(--lh) * 2);   /* vertical rhythm: 2 lines */
     --gutter: clamp(20px, calc(var(--vw) * .032), 46px);
     --gx: calc(var(--gutter) + var(--edge));
+    /* the case studies' grid (see site.css): "work" ends on its column 11 on every page, so it never moves between pages */
+    --colw: calc((var(--vw) - 2 * var(--gutter) - 11 * var(--gap)) / 12);
+    --cu: calc((9 * var(--colw) + 8 * var(--gap)) / 936);
     --gap: clamp(12px, calc(var(--vw) * .016), 23px);
     --pop: cubic-bezier(.2, 1.35, .4, 1);        /* springy "dock" ease */
   }
@@ -79,7 +82,7 @@
   .hi-line:has(a.hi:hover) .hiback { animation: appear .45s cubic-bezier(.2, .8, .3, 1) both; }
   .hello  { grid-column: 1 / span 6; grid-row: 1; }
   /* the links hang off the right edge of the grid, mirroring the name on the left */
-  .work   { grid-column: 11;         grid-row: 1; justify-self: end; }
+  .work   { grid-column: 1 / -1;     grid-row: 1; justify-self: end; margin-right: max(calc(79.33 * var(--cu)), 4.4rem); }
   .resume { grid-column: 12;         grid-row: 1; justify-self: end; }
   .intro, .note { grid-column: 1 / span 7; align-self: start; }
 
@@ -87,7 +90,7 @@
   @media (max-width: 700px) {
     .bar, main { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .hello  { grid-column: 1 / span 2; }
-    .work   { grid-column: 3; }
+    .work   { grid-column: 3; margin-right: 0; }
     .resume { grid-column: 4; }   /* (both still end-aligned) */
     .intro, .note { grid-column: 1 / -1; }
     :root { --size: 16px; }     /* a size you can read at arm's length */
@@ -720,10 +723,30 @@ function heatFrame(now) {
 }
 function warmAt(x, y) { heatAt = x == null ? null : [x, y]; if (!heatRaf) heatRaf = requestAnimationFrame(heatFrame); }
 const setv = (k, v) => { thing.style.setProperty(k, v); glowEl.style.setProperty(k, v); inkLit.style.setProperty(k, v); };
+/* ---------- tilt (phones) ----------
+   Press and hold the bulb and it comes loose: tilt the phone and its light rolls around the page like a marble.
+   Tap anywhere to put it back. An iPhone asks once for permission to use motion (on letting go of that first hold);
+   if the visitor says no, or the phone can't tell, the bulb is simply dragged with a finger, as on a laptop. */
+const Tilt = { state: 'none', beta: null, gamma: null };   // none | probing | ask | granted | denied
+const onOri = ev => { if (ev.beta == null || ev.gamma == null) return; Tilt.beta = ev.beta; Tilt.gamma = ev.gamma; if (Tilt.state === 'probing') Tilt.state = 'granted'; };
+if (window.DeviceOrientationEvent && matchMedia('(pointer: coarse)').matches) {
+  if (typeof DeviceOrientationEvent.requestPermission === 'function') Tilt.state = 'ask';
+  else { Tilt.state = 'probing'; addEventListener('deviceorientation', onOri); setTimeout(() => { if (Tilt.state === 'probing') Tilt.state = 'none'; }, 2000); }
+}
+function askTilt() {     // only works from inside a tap: the iPhone shows its own permission prompt
+  return DeviceOrientationEvent.requestPermission().then(r => {
+    if (r !== 'granted') { Tilt.state = 'denied'; return false; }
+    Tilt.state = 'granted'; addEventListener('deviceorientation', onOri); return true;
+  }, () => { Tilt.state = 'denied'; return false; });
+}
+
 bulb.addEventListener('pointerdown', e => {
   if (typeof stopNudging === 'function') stopNudging(true);
   const sx = e.clientX, sy = e.clientY;
   let moving = false, done = false, t0 = 0, raf;
+  const touch = e.pointerType !== 'mouse';
+  const home = bulb.getBoundingClientRect(), hx = home.left + home.width / 2, hy = home.top + home.height / 2;
+  let steer = false, fingerMoved = false, wantTilt = false, holdT = 0;
   // staring at the figure with the light for a few seconds starts a game of kick-ups
   let lx = sx, ly = sy, stare = 0, stareT = 0, stareRaf = 0, said = 0;
   const stareLoop = now => {
@@ -738,6 +761,7 @@ bulb.addEventListener('pointerdown', e => {
     stareRaf = requestAnimationFrame(stareLoop);
   };
   const play = fr => {
+    steer = false; removeEventListener('pointerdown', putBack, true);
     finish(); dragged = true; hush();
     try { btn.releasePointerCapture(e.pointerId); } catch (err) {}
     const svg = thing.querySelector('.lit .fig svg').outerHTML;
@@ -763,17 +787,24 @@ bulb.addEventListener('pointerdown', e => {
     bulb.style.transform = '';
     ['--r', '--a', '--l'].forEach(v => { thing.style.removeProperty(v); glowEl.style.removeProperty(v); });
   };
+  const begin = () => {
+    moving = true; btn.classList.add('dragging'); thing.classList.remove('glimpse'); thing.classList.add('torch');
+    glowEl.classList.add('on'); document.body.classList.add('torching'); hush(); lastHint = null;
+    t0 = performance.now(); raf = requestAnimationFrame(grow);
+    stareRaf = requestAnimationFrame(stareLoop);
+  };
   const move = ev => {
-    if (done) return;
+    if (done || steer) return;
     const dx = ev.clientX - sx, dy = ev.clientY - sy;
-    if (!moving && Math.hypot(dx, dy) < 6) return;
-    if (!moving) {
-      moving = true; btn.classList.add('dragging'); thing.classList.remove('glimpse'); thing.classList.add('torch');
-      glowEl.classList.add('on'); document.body.classList.add('torching'); hush(); lastHint = null;
-      t0 = performance.now(); raf = requestAnimationFrame(grow);
-      stareRaf = requestAnimationFrame(stareLoop);
-    }
-    bulb.style.transform = `translate(${dx}px, ${dy}px)`;
+    if (!fingerMoved && Math.hypot(dx, dy) < 6) return;
+    fingerMoved = true;
+    if (touch && Tilt.state === 'granted') return enterTilt();      // a phone that tilts: tilting replaces dragging
+    clearTimeout(holdT); wantTilt = false;
+    if (!moving) begin();
+    placeAt(hx + dx, hy + dy);
+  };
+  const placeAt = (x, y) => {
+    bulb.style.transform = `translate(${x - hx}px, ${y - hy}px)`;
     const r = bulb.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
     lx = cx; ly = cy;
     setv('--tx', cx + 'px'); setv('--ty', cy + 'px');
@@ -787,10 +818,64 @@ bulb.addEventListener('pointerdown', e => {
     const ir = ink.getBoundingClientRect();
     inkLit.style.setProperty('--ix', cx - ir.left + 'px'); inkLit.style.setProperty('--iy', cy - ir.top + 'px');
   };
+  // ---- tilt: the bulb rolls around the screen; tap anywhere to put it back
+  let px = hx, py = hy, vx = 0, vy = 0, b0 = null, g0 = null, tiltT = 0, tiltRaf = 0;
+  const axes = () => {     // which way is "right" and "down" depends on how the phone is held
+    const a = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
+    const db = Tilt.beta - b0, dg = Tilt.gamma - g0;
+    return a === 90 ? [db, -dg] : (a === -90 || a === 270) ? [-db, dg] : a === 180 ? [-dg, -db] : [dg, db];
+  };
+  const roll = now => {
+    if (done || !steer) return;
+    const dt = Math.min(.05, (now - (tiltT || now)) / 1000); tiltT = now;
+    if (Tilt.beta != null) {
+      if (b0 == null) { b0 = Tilt.beta; g0 = Tilt.gamma; }
+      const [ax, ay] = axes(), k = 70;                           // px/s² per degree of tilt
+      const dead = v => Math.abs(v) < 1.5 ? 0 : v;               // hold it still and it stays put
+      vx = (vx + dead(ax) * k * dt) * Math.exp(-dt * 2.2);
+      vy = (vy + dead(ay) * k * dt) * Math.exp(-dt * 2.2);
+      px += vx * dt; py += vy * dt;
+      const m = 18, W = innerWidth, H = innerHeight;           // the screen's edges: a soft bounce
+      if (px < m) { px = m; vx = Math.abs(vx) * .35; } if (px > W - m) { px = W - m; vx = -Math.abs(vx) * .35; }
+      if (py < m) { py = m; vy = Math.abs(vy) * .35; } if (py > H - m) { py = H - m; vy = -Math.abs(vy) * .35; }
+      placeAt(px, py);
+    }
+    tiltRaf = requestAnimationFrame(roll);
+  };
+  const putBack = ev => {
+    ev.preventDefault(); ev.stopPropagation();
+    removeEventListener('pointerdown', putBack, true);
+    const eat = c => { c.preventDefault(); c.stopPropagation(); }; addEventListener('click', eat, { capture: true, once: true });
+    setTimeout(() => removeEventListener('click', eat, true), 600);
+    steer = false; cancelAnimationFrame(tiltRaf); if (!done) finish();
+  };
+  const enterTilt = () => {
+    if (steer || done) return;
+    steer = true; clearTimeout(holdT);
+    if (!moving) begin();
+    b0 = Tilt.beta; g0 = Tilt.gamma; tiltT = 0; vx = vy = 0;     // however the phone is held right now counts as level
+    const r = bulb.getBoundingClientRect(); px = r.left + r.width / 2; py = r.top + r.height / 2;
+    show('tilt your phone. tap anywhere when you’re done', 3200);   // DRAFT
+    tiltRaf = requestAnimationFrame(roll);
+    setTimeout(() => addEventListener('pointerdown', putBack, true), 0);
+  };
+  // on a phone, a press and hold (not a tap, which flips the lights) picks the bulb up
+  if (touch && (Tilt.state === 'granted' || Tilt.state === 'ask')) holdT = setTimeout(() => {
+    if (fingerMoved || done) return;
+    if (Tilt.state === 'granted') return enterTilt();
+    wantTilt = true; begin(); show('let go, then tilt your phone', 2400);   // DRAFT. The iPhone asks for permission on letting go
+  }, 320);
   const up = () => {
+    clearTimeout(holdT);
     btn.removeEventListener('pointermove', move);
     btn.removeEventListener('pointerup', up);
     btn.removeEventListener('pointercancel', up);
+    if (steer) { dragged = true; return; }                    // stays loose: tilting from here
+    if (wantTilt && !fingerMoved) {
+      dragged = true;
+      askTilt().then(ok => { if (ok) enterTilt(); else if (!done) finish(); });
+      return;
+    }
     if (!moving) return;
     dragged = true;
     if (!done) finish();
