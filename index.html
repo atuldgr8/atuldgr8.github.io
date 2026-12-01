@@ -61,7 +61,7 @@
     row-gap: var(--step);
     align-items: end;
   }
-  .bar { position: sticky; z-index: 10; top: calc(var(--gutter) - var(--size) * var(--lh)); margin-top: 32vh; row-gap: 0; }
+  .bar { position: sticky; z-index: 10; top: calc(var(--gutter) - var(--size) * 1.32); margin-top: 32vh; row-gap: 0; }
   main { margin-top: var(--step); min-height: calc(100vh - 32vh - var(--step) * 3); align-content: start; }
   /* whatever scrolls up past the pinned bar slides under it, not through it */
   .bar::before {
@@ -78,8 +78,9 @@
   .hiback { position: absolute; left: 0; bottom: 100%; margin-bottom: .2em; white-space: nowrap; color: var(--faint); opacity: 0; pointer-events: none; }
   .hi-line:has(a.hi:hover) .hiback { animation: appear .45s cubic-bezier(.2, .8, .3, 1) both; }
   .hello  { grid-column: 1 / span 6; grid-row: 1; }
-  .work   { grid-column: 10;         grid-row: 1; justify-self: start; }
-  .resume { grid-column: 12;         grid-row: 1; justify-self: start; }
+  /* the links hang off the right edge of the grid, mirroring the name on the left */
+  .work   { grid-column: 11;         grid-row: 1; justify-self: end; }
+  .resume { grid-column: 12;         grid-row: 1; justify-self: end; }
   .intro, .note { grid-column: 1 / span 7; align-self: start; }
 
   /* phones: 4 columns, nav still on the same line as the name */
@@ -87,7 +88,7 @@
     .bar, main { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .hello  { grid-column: 1 / span 2; }
     .work   { grid-column: 3; }
-    .resume { grid-column: 4; }
+    .resume { grid-column: 4; }   /* (both still end-aligned) */
     .intro, .note { grid-column: 1 / -1; }
     :root { --size: 16px; }     /* a size you can read at arm's length */
     .bar .work, .bar .resume, .bar .ats { padding: .9em .7em; margin: -.9em -.7em; }   /* bigger places to put a thumb */
@@ -101,7 +102,7 @@
 
   /* ---------- nav ---------- */
   .work, .resume, .ats { text-decoration: none; }
-  .ats { grid-column: 12; grid-row: 1; justify-self: start; align-self: end; translate: 0 100%;
+  .ats { grid-column: 12; grid-row: 1; justify-self: end; align-self: end; translate: 0 100%;
          color: var(--mute); opacity: 0; pointer-events: none; transition: opacity .25s; padding-top: .2em; white-space: nowrap; }
   /* the plain resume stays hidden until the bulb's light finds it (no hover shortcut: that's the reward) */
   .ats.found { opacity: 1; pointer-events: auto; }
@@ -166,7 +167,8 @@
   /* the intro is two lines, unless the first line would have to wrap:
      then it becomes one flowing sentence instead */
   /* the landing reads a touch tighter than the case studies: about a quarter less air */
-  .intro, .ink p { --lh-land: 1.32; }
+  .intro, .ink p, .hello { --lh-land: 1.32; }
+  .hello { line-height: var(--lh-land); }   /* "Hi, I'm / Atul Suresh" spaced like the paragraph under it */
   .ink p { --lh-land: 1.26; }
   .intro { line-height: var(--lh-land); letter-spacing: var(--ls-read); }
   .intro .l1 { white-space: nowrap; }
@@ -237,6 +239,10 @@
   :root:not([data-dark]) .ink .lit { display: none; }
   .ink .base .w { transition: none; }
   :root:not([data-dark]) .ink .base { filter: url(#lemon); }
+  /* keep warming a word and it develops past the blotchy stage into clean, dark-brown, readable ink
+     (a crisp copy on top whose words darken in step with their heat) */
+  .ink .dev { position: absolute; inset: 0; color: transparent; }
+  :root[data-dark] .ink .dev { display: none; }
 
   /* ---------- little windows (drawn by the page, like a tiny desktop) ---------- */
   .win { position: fixed; background: var(--bg); border: 1px solid var(--fg); box-shadow: 0 10px 30px rgba(0,0,0,.12);
@@ -685,8 +691,12 @@ ink.querySelectorAll('.base p').forEach(p => {
   p.innerHTML = p.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
   p.querySelectorAll('.w').forEach(el => inkWords.push({ el, heat: 0 }));
 });
+// the developed copy: same words, same places, no texture
+const inkDev = ink.querySelector('.base').cloneNode(true); inkDev.className = 'dev'; ink.appendChild(inkDev);
+inkDev.querySelectorAll('.w').forEach((el, i) => { if (inkWords[i]) inkWords[i].dev = el; });
 let heatAt = null, heatRaf = 0, heatT = 0;
-const INK = [154, 106, 53];
+const INK = [154, 106, 53], DEV = [92, 54, 20];
+const ease = a => a * a * (3 - 2 * a);
 function heatFrame(now) {
   const dt = Math.min(.1, (now - (heatT || now)) / 1000); heatT = now;
   let warm = false;
@@ -699,7 +709,10 @@ function heatFrame(now) {
     }
     w.heat = Math.max(0, w.heat - dt * .02);          // a fully warmed word stays ~1.5 min, then fades over ~50 s
     const a = isDark() ? 0 : Math.min(1, w.heat);
-    w.el.style.color = a ? `rgba(${INK}, ${(a * a * (3 - 2 * a)).toFixed(3)})` : '';
+    w.el.style.color = a ? `rgba(${INK}, ${ease(a).toFixed(3)})` : '';
+    // first second of warmth: the blotchy lemon stage. Keep going (about 2 more seconds) and it reads cleanly.
+    const d = isDark() ? 0 : Math.min(1, Math.max(0, (w.heat - .9) / 1.6));
+    if (w.dev) w.dev.style.color = d ? `rgba(${DEV}, ${(ease(d) * .86).toFixed(3)})` : '';
     if (w.heat > 0) warm = true;
   }
   heatRaf = (warm || heatAt) ? requestAnimationFrame(heatFrame) : 0;

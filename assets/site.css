@@ -44,14 +44,18 @@ button { font: inherit; letter-spacing: inherit; color: inherit; background: non
 .top.blend { color: #fff; mix-blend-mode: difference; }
 .top .me { grid-column: 1 / span 6; justify-self: start; font-weight: 700; }
 .top .me:hover { text-decoration: none; }
-.top .nav-work { grid-column: 10; justify-self: start; }
-.top .nav-resume { grid-column: 12; justify-self: start; }
+.top .nav-work { grid-column: 11; justify-self: end; }
+.top .nav-resume { grid-column: 12; justify-self: end; }
 .top [aria-current] { text-decoration: line-through; }
-@media (max-width: 1099px) {
-  .top { grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--bg); padding-bottom: .7em; }
+/* the 4-column bar is for phones only; tablets keep the same 12 columns as the landing page */
+@media (max-width: 700px) {
+  .top { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .top .me { grid-column: 1 / span 2; }
   .top .nav-work { grid-column: 3; }
   .top .nav-resume { grid-column: 4; }
+}
+@media (max-width: 1099px) {
+  .top { background: var(--bg); padding-bottom: .7em; }
   /* phones: the bar is a solid strip, so the page slides under it instead of through it */
   .top.blend { color: var(--fg); mix-blend-mode: normal; }
   .top::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 1.2em; pointer-events: none;
@@ -209,13 +213,25 @@ a.lnk { display: block; width: 100%; height: 100%; color: inherit; text-decorati
    Fixed in the bottom-left corner. The page keeps that strip free, so
    nothing ever slides under it. Text inside the page stays the same size
    as everywhere else (--tk makes up for the page being narrower). */
-:root { --side-w: calc(var(--vw) * .22 + var(--edge)); }
-body.has-side .stage, body.has-side .next { margin-left: var(--side-w); }
+:root {
+  --side-w: calc(var(--vw) * .22 + var(--edge));
+  --colw: calc((var(--vw) - 2 * var(--gutter) - 11 * var(--gap)) / 12);    /* one column of the top bar's grid */
+  --cu: calc((9 * var(--colw) + 8 * var(--gap)) / 936);                     /* one page unit when the content fills columns 4-12 */
+}
+body.has-side .stage { margin-left: var(--side-w); }
 .stage { margin-right: var(--edge); }
+/* laptops and up: the page's content (x 32 to 968) lines up with the top bar's columns 4 to 12,
+   so its left edge sits on a column and its right edge on the same line as "resume" */
+@media (min-width: 1100px) {
+  body.has-side .stage { margin-left: calc(var(--gx) + 3 * (var(--colw) + var(--gap)) - 32 * var(--cu)); width: calc(1000 * var(--cu)); margin-right: 0; }
+  body.has-side .next { margin-left: 0; }
+  body.has-side .next span { grid-column: 4 / span 2; }
+  body.has-side .next a { grid-column: 6 / span 7; }
+}
 body.has-side .cv { --tk: calc(.85 / (1 - .22)); }
 nav.side {
   position: fixed; left: var(--gx); bottom: var(--gutter); z-index: 45;
-  width: calc(var(--side-w) - var(--gx) - var(--gap));
+  width: calc(3 * var(--colw) + 2 * var(--gap));      /* columns 1-3 */
 }
 nav.side ul { list-style: none; padding: 0; display: flex; flex-direction: column; align-items: flex-start; gap: .18em; }
 nav.side a {
