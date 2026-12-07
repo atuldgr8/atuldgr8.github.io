@@ -32,11 +32,11 @@ window.Kickups = (() => {
 
   // ---------- the sprite: one picture, moved as a whole (no cut-up limbs). A sprite sheet with drawn poses can replace it later.
   // one strip of drawn poses, all facing right, feet on the bottom edge. Frame order:
-  // 0 standing (front, the same shape as the figure on the landing), 1–4 running, 5 kick, 6 arms up, 7 slip, 8 shrug,
-  // 9 hands on hips, 10 thumbs up, 11 peace, 12 arms crossed, 13 one thumb
-  const SW = 44, SH = 57;                          // one frame's size in its own pixels
-  const FRAME = { cross: [12], idle: [0], run: [1, 2, 3, 4], kick: [5], cheer: [6], slip: [7], shrug: [8], wait: [9], thumbs: [10], peace: [11] };
-  const RING = 11.5, HEADY = 10;                   // the ring round his head and its centre, in sprite pixels (same as the landing figure)
+  // 0 standing (front, the same shape as the figure on the landing), 1 blink, 2 hands on hips, 3 arms crossed, 4 thumbs up,
+  // 5 peace, 6 shrug, 7–10 running, 11 kick, 12 arms up, 13 slip
+  const SW = 40, SH = 56;                          // one frame's size in its own pixels
+  const FRAME = { idle: [0], blink: [1], wait: [2], cross: [3], thumbs: [4], peace: [5], shrug: [6], run: [7, 8, 9, 10], kick: [11], cheer: [12], slip: [13] };
+  const RING = 11.5, HEADY = 9.5;                   // the ring round his head and its centre, in sprite pixels (same as the landing figure)
   const img = new Image();
   const ready = new Promise(res => { img.onload = res; img.onerror = res; });
   img.src = 'assets/me-sheet.png';
@@ -132,7 +132,7 @@ window.Kickups = (() => {
       if (Math.abs(fvx) > 30) face = fvx < 0 ? -1 : 1;
       const running = pose === 'run' || (pose === 'idle' && sp > .05);
       if (running) f = FRAME.run[Math.floor(runPhase / (Math.PI / 2)) % 4];                       // 4-step run, speed sets the pace
-      else if (pose === 'idle') f = state === 'you' ? FRAME.wait[0] : FRAME.idle[0];              // hands on hips while it's your go
+      else if (pose === 'idle') f = state === 'you' ? FRAME.wait[0] : (t % 3.2 > 3.05 ? FRAME.blink[0] : FRAME.idle[0]);   // hands on hips while it's your go; blinks now and then
       if (pose === 'kick') { f = FRAME.kick[0]; face = kickFoot === 'L' ? -1 : 1; }
       if (pose === 'cheer') { f = FRAME.cheer[0]; dy = -Math.abs(Math.sin(poseT * 7)) * s * 6; }    // jumps on the spot
       if (pose === 'slip') f = FRAME.slip[0];
