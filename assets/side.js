@@ -91,7 +91,7 @@ window.SideNav = (() => {
     nav.setAttribute('aria-label', 'Sections of this page');
     const ul = h('ul', '', nav);
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const phone = matchMedia('(max-width: 1099px)');      // there the list is one line under the top bar
+    const phone = matchMedia('(max-width: 1199px)');      // there the list is one line under the top bar
     for (const s of secs) {
       const li = h('li', '', ul), a = h('a', '', li, s.label);
       a.href = s.el ? '#' + s.el.id : '#'; a.dataset.dock = '';

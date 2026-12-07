@@ -77,11 +77,12 @@ serve.py                 local server: python3 serve.py 8000 → http://localhos
 - 12 columns: column `i` starts at `x = 32 + i × 79.33`; `n` columns are `n × 63.33 + (n − 1) × 16` wide.
   Handy values: 3 columns = 222, 6 columns = 460, 9 columns = 698, full = 936. Column starts: 32, 111, 191, 270, 349, 429, 508, 587, 667, 746, 825, 905.
 - Leave room for the fixed top bar: content starts around **y = 190–200**.
-- Text: medium is ~11.6 units tall (13.7 × 0.85), line height 1.42 (one line ≈ 19.5 units). Small is 0.78×, large 2.2×.
+- Text: sizes are in **TYPE.md** (large 2.2×, medium 1×, small 0.9× for body copy, captions 0.78×). Never add a new size.
+  Medium is ~12.6 units tall, line height 1.42. Body copy is usually **small** (`size: "s"`); headings are medium bold.
   Text boxes grow to fit their words; `h` is only a minimum. When you lengthen text, push everything below it down.
 - **Alignment matters a lot to Atul.** Every item's left/right edge should line up with the grid and with edges of other items.
   Leave **lots of space between sections** (about 200+ units) and ~16–24 units between related things.
-- Phones and tablets (under 1100px wide): the page reflows into one column in **y order**, so y order must match reading order.
+- Phones and tablets (under 1200px wide): the page reflows into one column in **y order**, so y order must match reading order.
 
 Each item: `{ "id", "type", "x", "y", "w", "h", ...type fields }`. Every `id` must be unique on the page (e.g. `"i" + 8 random letters`).
 Never change an existing item's `id` (comments and links point at it).

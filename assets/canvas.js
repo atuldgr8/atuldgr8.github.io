@@ -262,7 +262,7 @@ window.Canvas = (() => {
     el.classList.toggle('shadow', !!it.shadow);          // a soft shadow that follows the picture's own shape (cut-outs too)
   }
 
-  const narrow = matchMedia('(max-width: 1099px)');     // phones and tablets: one column in reading order
+  const narrow = matchMedia('(max-width: 1199px)');     // phones and tablets: one column in reading order
 
   // "click to enlarge": the picture opens over the page, fitted inside the window with a margin.
   // Scroll / pinch / + − to zoom, drag to look around, double-click to zoom in or back.

@@ -72,7 +72,8 @@ When Claude says it's pushed, press **Fetch**, then **Pull**. This stops the two
 
 ## Text sizes and the project colour
 
-- Click a text box: **size** has small, medium (the usual) and large. Large is for a big statement or a number; once or twice a page is plenty. Small is for quieter reading text and notes.
+- Click a text box: **size** has small, medium and large. **Small is for body copy** (paragraphs), **medium bold for headings**, large for a big statement or a number (once or twice a page is plenty). Captions get their own smaller size by themselves.
+- Every size on the site is listed in **TYPE.md**. Stick to those; if one feels wrong, change it there for everything rather than inventing a new one.
 - **colour → project** uses the project's own colour from the work list (Work editor → its colour). Change it there and every "project" bit on the page follows. Boxes have it too.
 - The side nav shows the section you're in, in the project's colour.
 

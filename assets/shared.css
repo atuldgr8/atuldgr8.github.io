@@ -7,6 +7,14 @@
       (You can change the values in the work-list editor → Site colours.)
    2. Moving between pages.
    ===================================================================== */
+/* THE TYPE SCALE: every text size on the site is one of these, times the base size.
+   Change a number here and it changes everywhere. The full list of what uses what is in TYPE.md. */
+:root {
+  --sz-l: 2.2;      /* large: page titles, big statements */
+  --sz-m: 1;        /* medium = the base size: headings, top bar, side nav, landing text */
+  --sz-s: .9;       /* small: body copy in case studies */
+  --sz-cap: .78;    /* captions, slide numbers, hover blurbs, quiet labels */
+}
 :root {
   --red: #d40000;  --blue: #1f3a93;  --green: #0a7d4f; --yellow: #a86f00;
   --purple: #6a1fd6; --orange: #e04a0b; --pink: #c8246a; --teal: #00727a;
@@ -15,7 +23,7 @@
 }
 /* phones: a size you can read at arm's length (the desktop size scales with the window; this one doesn't) */
 @media (max-width: 700px) { :root { --size: 16px; } }
-@media (min-width: 701px) and (max-width: 1099px) { body:has(.cv) { --size: 16px; } }
+@media (min-width: 701px) and (max-width: 1199px) { body:has(.cv) { --size: 16px; } }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --red: #ff5a52;  --blue: #7ea6ff;  --green: #43d99a; --yellow: #ffd23f;

@@ -23,16 +23,16 @@
     /* sizes taken from the Readymag page: it was laid out 1024px wide and
        scaled with the window, so text = 14/1024 of the width (~19.7px on a
        1440px screen). Never smaller than 14px. */
-    --max: 1440px; --vw: min(100vw, var(--max)); --edge: max(0px, (100vw - var(--max)) / 2);
-    --size: clamp(14px, calc(var(--vw) * .0116), 16.5px);
+    --max: 1800px; --vw: min(100vw, var(--max)); --edge: max(0px, (100vw - var(--max)) / 2);
+    --size: max(14px, calc(var(--vw) * .0116));
     --lh: 1.02;                       /* tight, like Readymag */
     --step: calc(var(--size) * var(--lh) * 2);   /* vertical rhythm: 2 lines */
-    --gutter: clamp(20px, calc(var(--vw) * .032), 46px);
+    --gutter: max(20px, calc(var(--vw) * .032));
     --gx: calc(var(--gutter) + var(--edge));
     /* the case studies' grid (see site.css): "work" ends on its column 11 on every page, so it never moves between pages */
     --colw: calc((var(--vw) - 2 * var(--gutter) - 11 * var(--gap)) / 12);
     --cu: calc((9 * var(--colw) + 8 * var(--gap)) / 936);
-    --gap: clamp(12px, calc(var(--vw) * .016), 23px);
+    --gap: max(12px, calc(var(--vw) * .016));
     --pop: cubic-bezier(.2, 1.35, .4, 1);        /* springy "dock" ease */
   }
   @media (prefers-color-scheme: dark) {
