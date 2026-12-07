@@ -543,5 +543,55 @@ window.Canvas = (() => {
     ] };
   }
 
-  return { U, M, GAP, COLS, ROW, COLW, colX, span, grid, NEUTRAL, EASE, EASE_CSS, render, layout, animate, setState, mix, timing, template, place, keysOf, scrollState, full, enlarge };
+  /* ---------- reading modes: full / quick / tldr ----------
+     Every item shows in some of the modes. An item can say so itself (it.modes = ['full', 'quick']);
+     otherwise these rules decide. Hidden items are taken out and everything below moves up, so the
+     page closes up instead of leaving holes. */
+  const MODES = ['full', 'quick', 'tldr'];
+  function autoModes(it) {
+    const all = MODES;
+    if (it.type === 'marker' || it.nav) return all;                          // section names stay
+    if (it.type === 'text' || (it.type === 'box' && it.text != null) || it.type === 'button') {
+      const size = it.size || 'm', bold = +it.weight >= 700, accent = it.color === 'accent' || it.bg === 'accent';
+      if (size === 'l' || accent) return all;                               // titles, big statements, key lines
+      if (bold && size !== 'c') return all;                                 // headings
+      if (size === 's') return ['full'];                                    // body copy
+      return ['full', 'quick'];                                             // captions, labels, pull quotes
+    }
+    return ['full', 'quick'];                                               // pictures, blocks, embeds, slides
+  }
+  const modesOf = it => Array.isArray(it.modes) ? it.modes : autoModes(it);
+  // the page as it reads in one mode. h: each item's real height in page units (text grows past its h)
+  function inMode(doc, mode, h = {}) {
+    if (!mode || mode === 'full') return doc;
+    const H = it => Math.max(h[it.id] || 0, it.h || 0);
+    const secs = doc.items.filter(it => it.nav || it.type === 'marker').map(it => it.y);
+    const introEnd = secs.length ? Math.min(...secs) : Infinity;              // the intro always shows whole
+    const shows = it => it.y < introEnd - 1 || modesOf(it).includes(mode);
+    const items = [...doc.items].sort((a, b) => a.y - b.y);
+    const vis = items.filter(shows), hid = items.filter(it => !shows(it));
+    // runs of visible things (things that overlap top-to-bottom belong to one run)
+    const runs = [];
+    for (const it of vis) {
+      const t = it.y, b = it.y + H(it), r = runs[runs.length - 1];
+      if (r && t <= r.b + .5) r.b = Math.max(r.b, b); else runs.push({ t, b });
+    }
+    // between two runs, if something was hidden, keep only the larger of the two gaps around it
+    let shift = 0; const shiftAt = [];
+    for (let i = 0; i < runs.length; i++) {
+      if (i) {
+        const a = runs[i - 1], r = runs[i], gone = hid.filter(it => it.y >= a.b - .5 && it.y + H(it) <= r.t + .5);
+        if (gone.length) {
+          const first = Math.min(...gone.map(it => it.y)), last = Math.max(...gone.map(it => it.y + H(it)));
+          const keep = Math.max(first - a.b, r.t - last, 0);
+          shift += (r.t - a.b) - keep;
+        }
+      }
+      shiftAt.push([runs[i].t, shift]);
+    }
+    const sh = y => { let s = 0; for (const [t, v] of shiftAt) if (t <= y + .5) s = v; return s; };
+    return { ...doc, items: doc.items.filter(shows).map(it => ({ ...it, y: Math.round((it.y - sh(it.y)) * 100) / 100 })) };
+  }
+
+  return { U, M, GAP, COLS, ROW, COLW, colX, span, grid, NEUTRAL, EASE, EASE_CSS, render, layout, animate, setState, mix, timing, template, place, keysOf, scrollState, full, enlarge, MODES, modesOf, autoModes, inMode };
 })();

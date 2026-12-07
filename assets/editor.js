@@ -1640,6 +1640,18 @@
     if (it.type !== 'text' && it.type !== 'instance') num(grid4, 'h', () => it.h, v => it.h = v);
     actions(L, [['snap to grid', () => { fitGrid(it); commit(); }, 'Pull onto the nearest columns and rows'], ['front', () => order(true), ']'], ['back', () => order(false), '[']]);
     actions(L, [['more space below', () => moveBelow(it, 56), 'Push everything underneath down'], ['less space below', () => moveBelow(it, -56), 'Pull everything underneath up']]);
+    // reading modes: which versions of the page show this (full / quick / tl;dr). "auto" follows the rules in canvas.js
+    if (!scope.length && it.type !== 'marker') {
+      const M = keyed(sec('Shows in'), 'modes');
+      const r = row(M, it.modes ? 'set by you' : 'auto'), g = h('span', 'ed-seg', r);
+      const on = C.modesOf(it), names = { full: 'full', quick: 'quick', tldr: 'tl;dr' };
+      for (const m of C.MODES) {
+        const b = h('button', on.includes(m) ? 'on' : '', g, names[m]); b.type = 'button';
+        b.onclick = e => { e.preventDefault(); const cur = new Set(C.modesOf(it)); cur.has(m) ? cur.delete(m) : cur.add(m); it.modes = C.MODES.filter(x => cur.has(x)); commit(); };
+      }
+      if (it.modes) actions(M, [['back to auto', () => { delete it.modes; commit(); }, 'Let the rules decide again']]);
+      h('p', 'ed-note', M, 'Auto: full shows everything; quick hides body paragraphs; tl;dr keeps headings, key lines and big statements. Everything above the first section always shows.');
+    }
     }
 
     const S = keyed(sec(c ? 'Component' : NAMES[it.type]), 'kind');

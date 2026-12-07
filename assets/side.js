@@ -79,7 +79,7 @@ window.SideNav = (() => {
   // "starts a section" (or an invisible section marker) and runs until the next one.
   // Everything above the first one is the first section, "intro" unless renamed.
   // It only shows once a page has two or more sections.
-  let unspy = null;
+  let unspy = null, now = null;      // now: the section you're reading
   function mount({ cv, edit = false, mode } = {}) {
     document.querySelectorAll('nav.side').forEach(n => n.remove());
     if (unspy) { unspy(); unspy = null; }
@@ -113,6 +113,7 @@ window.SideNav = (() => {
       secs.forEach((s, i) => { if (s.el && restTop(s.el) < innerHeight * .4) at = i; });
       if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) at = secs.length - 1;
       secs.forEach((s, i) => s.a.classList.toggle('on', i === at));
+      now = secs[at] ? secs[at].label : null;
       // on phones, keep the current section's name in view in the strip
       if (phone.matches && nav._at !== at) {
         const a = secs[at].a, first = nav._at == null; nav._at = at;
@@ -188,5 +189,13 @@ window.SideNav = (() => {
     if (above && !(secs[0] && secs[0].label.trim().toLowerCase() === intro.toLowerCase())) secs.unshift({ el: null, label: intro });
     return secs;
   }
-  return { mount, list };
+  // jump (no animation) to a section by its name; used when the reading mode changes
+  function go(label) {
+    const cv = document.querySelector('.cv'), s = cv && list(cv).find(x => x.label === label);
+    if (!s) return;
+    const head = matchMedia('(max-width: 1199px)').matches ? 120 : innerHeight * .2;
+    const y = s.el ? s.el.getBoundingClientRect().top - (s.el._pin || 0) + scrollY - head : 0;
+    scrollTo({ top: Math.max(0, y), behavior: 'auto' });
+  }
+  return { mount, list, go, current: () => now };
 })();

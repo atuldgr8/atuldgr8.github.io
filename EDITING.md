@@ -104,6 +104,13 @@ Press **Ctrl + Shift + R** (Mac: **⌘ + Shift + R**) on the page once. That mak
 - Motion (the swell on/off) is at the very bottom of the work-list editor. The blue **swell** button
   (next to **edit**) shows on the visitor pages on your laptop, not inside the editor.
 
+## Reading modes (full · quick · tl;dr)
+
+- Every case study has a switch on the intro, on the one-liner's row at the right: **full** (everything), **quick** (no body paragraphs) and **tl;dr** (headings, key lines and big statements). Hidden things close up, so there are no holes. A link can open a page straight in one: `project.html?p=spanda&mode=quick`.
+- Until you say otherwise, rules decide what shows where. Everything above the first section always shows.
+- To change it for one thing: select it in the editor, and under **Shows in** click full / quick / tl;dr on or off. "back to auto" hands it back to the rules.
+- The switch's wording is in `project.html` (`MODE_NAMES`, and the "read it:" before it). DRAFT.
+
 ## Check (things that drift off the system)
 
 - The **check** button in the editor's toolbar (or **C**) flags things that have drifted off the site's system with a dashed orange outline and a "!". It only warns, it never moves anything.

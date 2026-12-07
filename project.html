@@ -74,10 +74,46 @@
   const top = document.querySelector('.top');
   const blend = () => top.classList.toggle('blend', scrollY > 8);
   addEventListener('scroll', blend, { passive: true }); blend();
-  Canvas.render(cv, doc, { lib: Object.fromEntries(((lib && lib.components) || []).map(c => [c.id, c])) });
-  SideNav.mount({ cv });
-  Canvas.layout(cv);
-  Canvas.animate(cv);
+  const opts = { lib: Object.fromEntries(((lib && lib.components) || []).map(c => [c.id, c])) };
+
+  /* reading modes: full (everything) · quick (no body paragraphs) · tl;dr (headings and key lines).
+     The switch sits on the intro, on the one-liner's row, at the right. ?mode=quick opens straight in one. */
+  const MODE_NAMES = { full: 'full', quick: 'quick', tldr: 'tl;dr' };   // DRAFT wording
+  let mode = Canvas.MODES.includes(q.get('mode')) ? q.get('mode') : 'full';
+  const heights = {};
+  const measure = () => {                                   // real heights in page units, from the full page
+    if (cv.classList.contains('flow')) return;
+    const u = cv.offsetWidth / 1000;
+    for (const e of cv.querySelectorAll(':scope > .it')) if (e._item) heights[e._item.id] = e.offsetHeight / u;
+  };
+  const intro = () => {                                     // where the switch goes: the one-liner under the title
+    const firstSec = Math.min(...doc.items.filter(it => it.nav || it.type === 'marker').map(it => it.y), Infinity);
+    const top = doc.items.filter(it => it.y < firstSec && it.type === 'text').sort((a, b) => a.y - b.y);
+    const lead = top.find(it => +it.weight !== 700 && (!it.size || it.size === 'm')) || top[0];
+    return lead ? lead.y : 200;
+  };
+  const switchItem = () => ({ id: 'reading-modes', type: 'text', size: 'c', color: 'mute', align: 'right',
+    x: Canvas.colX ? Canvas.colX(6) : 670.3, w: Canvas.span ? Canvas.span(3) : 297.7, y: intro(), h: 14,
+    text: 'read it: ' + Canvas.MODES.map(m => m === mode ? `<b class="c-accent">${MODE_NAMES[m]}</b>` : `<a href="?p=${slug}&mode=${m}" data-mode="${m}">${MODE_NAMES[m]}</a>`).join(' · ') });
+  const show = (m, keep) => {
+    const at = keep && SideNav.current ? SideNav.current() : null;     // stay in the same section
+    mode = m;
+    const view = Canvas.inMode(doc, mode, heights);
+    Canvas.render(cv, { ...view, items: [...view.items, switchItem()] }, opts);
+    SideNav.mount({ cv });
+    Canvas.layout(cv);
+    Canvas.animate(cv);
+    cv.querySelectorAll('[data-mode]').forEach(a => a.addEventListener('click', e => {
+      e.preventDefault();
+      const u = new URL(location.href); if (a.dataset.mode === 'full') u.searchParams.delete('mode'); else u.searchParams.set('mode', a.dataset.mode);
+      history.replaceState(null, '', u);
+      show(a.dataset.mode, true);
+    }));
+    if (at && SideNav.go) SideNav.go(at);
+  };
+  const start = mode;
+  show('full'); measure();                                 // draw everything once to learn the real heights
+  if (start !== 'full') show(start);
   // review mode (only with &review in the address): click things to leave comments, download them as notes
   if (new URLSearchParams(location.search).has('review')) {
     const rs = document.createElement('script'); rs.src = 'assets/review.js';
