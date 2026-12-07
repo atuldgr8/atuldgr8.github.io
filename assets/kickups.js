@@ -32,9 +32,11 @@ window.Kickups = (() => {
 
   // ---------- the sprite: one picture, moved as a whole (no cut-up limbs). A sprite sheet with drawn poses can replace it later.
   // one strip of drawn poses, all facing right, feet on the bottom edge. Frame order:
-  // 0–1 standing, 2–5 running, 6 kick, 7 jump (cheer), 8 slip, 9 shrug
-  const SW = 44, SH = 55;                          // one frame's size in its own pixels
-  const FRAME = { idle: [0, 1], run: [2, 3, 4, 5], kick: [6], cheer: [7], slip: [8], shrug: [9] };
+  // 0 standing (front, the same shape as the figure on the landing), 1–4 running, 5 kick, 6 arms up, 7 slip, 8 shrug,
+  // 9 hands on hips, 10 thumbs up, 11 peace, 12 arms crossed, 13 one thumb
+  const SW = 44, SH = 57;                          // one frame's size in its own pixels
+  const FRAME = { idle: [0], run: [1, 2, 3, 4], kick: [5], cheer: [6], slip: [7], shrug: [8], wait: [9], thumbs: [10], peace: [11] };
+  const RING = 11.5, HEADY = 10;                   // the ring round his head and its centre, in sprite pixels (same as the landing figure)
   const img = new Image();
   const ready = new Promise(res => { img.onload = res; img.onerror = res; });
   img.src = 'assets/me-sheet.png';
@@ -102,8 +104,8 @@ window.Kickups = (() => {
     fit();
     const tall = () => SH * s;                                    // his height on screen
     const floor = () => H() - 8;
-    const R = () => tall() * .16;                                 // the ball: the size of the ring round his head, always
-    const kickY = () => Math.min(floor() - tall() * .22, floor() - R() * 2.4);   // where his foot meets the ball (kept clear of the floor)
+    const R = () => RING * s / .873;                              // the ball: exactly the ring round his head, always
+    const kickY = () => Math.min(floor() - tall() * .22, floor() - R() * 1.6);   // where his foot meets the ball (kept clear of the floor)
     const reach = () => Math.max(tall() * .5, W() * .07);          // how far he can stretch for it (kept generous now that he is small)
     const vmax = () => Math.max(tall() * 2.2, W() * .7);          // how fast he can run
     let fx = o.from ? o.from.left + o.from.width / 2 : W() * .6;  // his middle, in screen px
@@ -118,20 +120,28 @@ window.Kickups = (() => {
       ctx.clearRect(0, 0, SW, SH); ctx.drawImage(img, f * SW, 0, SW, SH, 0, 0, SW, SH); shown = f;
     }
     function placeMe(t = 0) {
-      me.style.width = SW * s + 'px'; me.style.height = SH * s + 'px';
+      // at the start he is exactly the figure from the landing (same place, same size), then settles into game size
+      let sz = s, cx = fx, base = floor();
+      if (o.from && state === 'intro') {
+        const k = Math.min(1, Math.max(0, (t - .3) / .5)), e = k * k * (3 - 2 * k);
+        sz += (o.from.height / SH - s) * (1 - e); cx += (o.from.left + o.from.width / 2 - fx) * (1 - e); base += (o.from.bottom - floor()) * (1 - e);
+      }
+      me.style.width = SW * sz + 'px'; me.style.height = SH * sz + 'px';
       let dy = 0, f = 0;
       const sp = Math.min(1, Math.abs(fvx) / vmax());
       if (Math.abs(fvx) > 30) face = fvx < 0 ? -1 : 1;
       const running = pose === 'run' || (pose === 'idle' && sp > .05);
       if (running) f = FRAME.run[Math.floor(runPhase / (Math.PI / 2)) % 4];                       // 4-step run, speed sets the pace
-      else if (pose === 'idle') f = FRAME.idle[Math.floor(t * 1.6) % 2];                           // breathing
+      else if (pose === 'idle') f = state === 'you' ? FRAME.wait[0] : FRAME.idle[0];              // hands on hips while it's your go
       if (pose === 'kick') { f = FRAME.kick[0]; face = kickFoot === 'L' ? -1 : 1; }
       if (pose === 'cheer') { f = FRAME.cheer[0]; dy = -Math.abs(Math.sin(poseT * 7)) * s * 6; }    // jumps on the spot
       if (pose === 'slip') f = FRAME.slip[0];
       if (pose === 'shrug') f = FRAME.shrug[0];
+      if (pose === 'thumbs') f = FRAME.thumbs[0];
+      if (pose === 'peace') f = FRAME.peace[0];
       drawMe(f);
-      me.style.transformOrigin = `${SW * s / 2}px ${SH * s}px`;
-      me.style.transform = `translate(${Math.round(fx - SW * s / 2)}px, ${Math.round(floor() - SH * s + dy)}px) scale(${face}, 1)`;
+      me.style.transformOrigin = `${SW * sz / 2}px ${SH * sz}px`;
+      me.style.transform = `translate(${Math.round(cx - SW * sz / 2)}px, ${Math.round(base - SH * sz + dy)}px) scale(${face}, 1)`;
     }
     const setPose = p => { pose = p; poseT = 0; };
 
@@ -207,7 +217,7 @@ window.Kickups = (() => {
       b.vx = dx * Math.min(W(), 1100) * rnd(.3, .7) + rnd(-30, 30);   // a hard side-on hit is still catchable, just
       squash(Math.atan2(dy, dx) * 180 / Math.PI); jig(); b.spin += dx * 60;
       state = 'him';
-      if (touches % 5 === 0) { setPose('cheer'); setTimeout(() => { if (pose === 'cheer' && state === 'him') setPose('run'); }, 450); }
+      if (touches % 5 === 0) { setPose('thumbs'); setTimeout(() => { if (pose === 'thumbs' && state === 'him') setPose('run'); }, 450); }
     }
 
     function step(now) {
@@ -223,7 +233,7 @@ window.Kickups = (() => {
         const L = landing(), tgt = Math.min(W() - tall() * .2, Math.max(tall() * .2, L.x));
         const want = Math.max(-vmax(), Math.min(vmax(), (tgt - fx) * 6));
         fvx += (want - fvx) * Math.min(1, dt * 7);
-        if (pose !== 'kick' && pose !== 'cheer') setPose(Math.abs(fvx) > 30 ? 'run' : 'idle');
+        if (pose !== 'kick' && pose !== 'cheer' && pose !== 'thumbs') setPose(Math.abs(fvx) > 30 ? 'run' : 'idle');
         if (b.vy > 0 && b.y >= kickY() && b.y <= kickY() + r * 2) {
           if (Math.abs(b.x - fx) <= reach()) hisKick();
           else if (b.y > kickY() + r) { state = 'gone'; }
@@ -283,7 +293,7 @@ window.Kickups = (() => {
       // the ring round his head becomes the ball, the same size it already is
       setTimeout(() => {
         if (!on) return;
-        b.x = fx; b.y = floor() - tall() * .83; b.vx = 0; b.vy = 0;
+        b.x = fx; b.y = floor() - (SH - HEADY) * s; b.vx = 0; b.vy = 0;
         ball.hidden = false; ball.classList.add('pop'); drawBall();
         setTimeout(() => {
           if (!on) return;
@@ -315,7 +325,7 @@ window.Kickups = (() => {
         b.vx *= Math.pow(.35, dt); b.x += b.vx * dt; b.spin += b.vx * dt * 2.2;
         if ((b.x < R() && b.vx < 0) || (b.x > W() - R() && b.vx > 0)) b.vx = -b.vx * .5;
         fvx *= Math.pow(.02, dt); fx += fvx * dt; lean = 0;
-        if (pose === 'cheer' && poseT > 2.4) setPose('idle');
+        if (pose === 'cheer' && poseT > 1.6) setPose('peace');
         placeMe((now - t0) / 1000); drawBall();
         raf = requestAnimationFrame(after);
       };
