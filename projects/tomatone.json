@@ -1829,7 +1829,7 @@
     {
       "id": "tt103e",
       "type": "embed",
-      "src": "https://assignment1-nine-omega.vercel.app/prototype.html",
+      "src": "projects/media/tomatone/prototype.html",
       "x": 32,
       "y": 6545,
       "w": 936,
@@ -1848,7 +1848,7 @@
       "w": 250,
       "h": 35,
       "link": {
-        "href": "https://assignment1-nine-omega.vercel.app/prototype.html",
+        "href": "projects/media/tomatone/prototype.html",
         "newTab": true
       },
       "size": "s",
