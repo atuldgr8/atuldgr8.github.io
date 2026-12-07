@@ -10,15 +10,16 @@ html,body{height:100%;background:var(--bg);overflow:hidden;font-family:Inter,sys
 #stage.drag{cursor:grabbing}
 #world{position:absolute;left:0;top:0;transform-origin:0 0}
 svg{position:absolute;left:0;top:0;overflow:visible}
-.n{position:absolute;padding:6px 12px;border-radius:8px;line-height:1.3;font-size:16px;font-weight:600;border:1.5px solid var(--ink);background:#fff;transition:opacity .7s}
+.n{position:absolute;left:0;top:0;padding:6px 12px;border-radius:8px;line-height:1.3;font-size:16px;font-weight:600;border:1.5px solid var(--ink);background:#fff;}
 .n.leaf{border-color:transparent;font-weight:400;padding:3px 6px;font-size:15px;background:transparent}
 .n.root{background:var(--ink);color:#fff;font-size:22px;padding:10px 18px}
 .n.path{background:var(--pink);border-color:var(--pink);color:#fff}
 .n.ctx{border:2px solid var(--pink);color:var(--pink)}
-.note{position:absolute;padding:8px 12px;border:1.5px dashed var(--pink);background:var(--pinkbg);color:var(--pink);font-weight:600;font-size:15px;line-height:1.3;border-radius:4px;transition:opacity .6s}
-.notehead{position:absolute;font-size:13px;color:var(--mute);transition:opacity .6s}
-path{transition:opacity .7s}
+.note{position:absolute;left:0;top:0;padding:8px 12px;border:1.5px dashed var(--pink);background:var(--pinkbg);color:var(--pink);font-weight:600;font-size:15px;line-height:1.3;border-radius:4px;}
+.notehead{position:absolute;left:0;top:0;font-size:13px;color:var(--mute);}
+
 .dim{opacity:.18}
+#world.fading .n,#world.fading .note,#world.fading .notehead,#world.fading path{transition:opacity .35s}
 #fade{position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(#fff 55%,rgba(255,255,255,0));pointer-events:none}
 #hud{position:absolute;left:24px;top:20px;pointer-events:none;max-width:70%}
 #hud .k{font-size:13px;color:var(--mute)}
@@ -29,7 +30,8 @@ path{transition:opacity .7s}
 #bar button:hover{background:var(--ink);color:#fff}
 #bar .c{min-width:52px;text-align:center;color:var(--mute)}
 #hint{position:absolute;left:24px;bottom:22px;font-size:12px;color:var(--mute)}
-@media (max-width:900px){#bar button{height:28px;min-width:28px;padding:0 10px;font-size:12px}#bar .c{min-width:44px;font-size:12px}#hud .t{font-size:19px}#hud .s{font-size:13px;max-width:440px}#hint{display:none}#fade{height:100px}}
+@media (max-width:900px){#bar button{height:28px;min-width:28px;padding:0 10px;font-size:12px}#bar .c{min-width:44px;font-size:12px}#hud .t{font-size:19px}#hud .s{font-size:13px;max-width:440px}#hint{display:none}#world.fading .n,#world.fading .note,#world.fading .notehead,#world.fading path{transition:opacity .35s}
+#fade{height:100px}}
 body.emb{box-shadow:inset 0 0 0 1px #e4e4e4}
 @media (max-width:600px){#hud .t{font-size:18px}#hud .s{display:none}#hint{display:none}}
 </style></head><body>
@@ -99,17 +101,23 @@ const FR=[
  {t:'The whole map',s:'All of it, to arrive at one place: the zoo.',open:'all'}];
 let cur=0,cam={x:0,y:0,s:1},raf=0;
 function apply(){world.style.transform=`translate(${cam.x}px,${cam.y}px) scale(${cam.s})`}
-function draw(){all.forEach(n=>{n.e.style.left=n.x+'px';n.e.style.top=n.y+'px';if(n.edge){const p=n.p,x1=p.x+p.w,y1=p.y+p.h/2,x2=n.x,y2=n.y+n.h/2,m=x1+(x2-x1)*.5;n.edge.setAttribute('d',`M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}`)}});
- Object.values(noteEls).flat().forEach(o=>{o.e.style.left=o.cx+'px';o.e.style.top=o.cy+'px'})}
+function draw(force){all.forEach(n=>{if(!force&&n._dx===n.x&&n._dy===n.y)return;n._dx=n.x;n._dy=n.y;n.e.style.transform=`translate(${n.x}px,${n.y}px)`;n.moved=true});
+ all.forEach(n=>{if(n.edge&&(force||n.moved||n.p.moved)){const p=n.p,x1=p.x+p.w,y1=p.y+p.h/2,x2=n.x,y2=n.y+n.h/2,m=x1+(x2-x1)*.5;n.edge.setAttribute('d',`M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}`)}});
+ all.forEach(n=>n.moved=false);
+ Object.values(noteEls).flat().forEach(o=>{if(!force&&o._dx===o.cx&&o._dy===o.cy)return;o._dx=o.cx;o._dy=o.cy;o.e.style.transform=`translate(${o.cx}px,${o.cy}px)`})}
 function fitCam(bb){const W=stage.clientWidth,H=stage.clientHeight,top=W<600?70:(W<900?96:110),pad=W<600?16:56;
  const s=Math.min((W-pad*2)/bb.w,(H-top-pad-40)/bb.h,1.9);return{s,x:(W-bb.w*s)/2-bb.x*s,y:top+(H-top-40-bb.h*s)/2-bb.y*s}}
 let first=true;
 function go(i){cur=(i+FR.length)%FR.length;const f=FR[cur];const open=f.open==='all'?'all':new Set(f.open);
  const {vis,notes}=layout(open,f.closed?new Set(f.closed()):null);const fo=f.focus?f.focus().filter(n=>vis.has(n)):null,set=fo?new Set(fo):null;
  const fnotes=(f.notes||[]).flatMap(t=>noteEls[t]).filter(o=>o.on);
- all.forEach(n=>{const on=vis.has(n)&&(!set||set.has(n));n.e.style.opacity=vis.has(n)?(on?1:.16):0;n.e.style.pointerEvents=vis.has(n)?'':'none';
-  if(n.edge)n.edge.style.opacity=vis.has(n)?((!set||(set.has(n)&&set.has(n.p)))?1:.16):0});
- Object.entries(noteEls).forEach(([t,l])=>l.forEach(o=>o.e.style.opacity=o.on?((!set||(f.notes||[]).includes(t))?1:.16):0));
+ const ops=[];
+ all.forEach(n=>{const on=vis.has(n)&&(!set||set.has(n));ops.push([n.e,vis.has(n)?(on?1:.16):0]);n.e.style.pointerEvents=vis.has(n)?'':'none';
+  if(n.edge)ops.push([n.edge,vis.has(n)?((!set||(set.has(n)&&set.has(n.p)))?1:.16):0])});
+ Object.entries(noteEls).forEach(([t,l])=>l.forEach(o=>ops.push([o.e,o.on?((!set||(f.notes||[]).includes(t))?1:.16):0])));
+ // things leaving vanish now; everything else settles after the camera lands
+ world.classList.remove('fading');ops.forEach(([e,v])=>{if(v===0)e.style.opacity=0});
+ const settle=()=>{world.classList.add('fading');ops.forEach(([e,v])=>{if(e.style.opacity!==String(v))e.style.opacity=v})};
  const tgtNodes=fo?fo:[...vis],tgtNotes=fo?fnotes:notes;
  const from={c:{...cam},n:all.map(n=>[n.x,n.y]),o:Object.values(noteEls).flat().map(o=>[o.cx??o.tx,o.cy??o.ty])};
  cancelAnimationFrame(raf);const T=first?0:1100,t0=performance.now();first=false;
@@ -127,8 +135,8 @@ function go(i){cur=(i+FR.length)%FR.length;const f=FR[cur];const open=f.open==='
   // the old view's centre is carried along with the content near it
   const sc=Math.exp(Math.log(from.c.s)+(Math.log(live.s)-Math.log(from.c.s))*e);
   const ccx=c0x+dx*e+(c1x-c0x-dx*e)*e, ccy=c0y+dy*e+(c1y-c0y-dy*e)*e;
-  cam.s=sc;cam.x=W2-ccx*sc;cam.y=H2-ccy*sc;draw();apply();
-  if(k<1)raf=requestAnimationFrame(step)})(t0);
+  cam.s=sc;cam.x=W2-ccx*sc;cam.y=H2-ccy*sc;draw(k===0&&!T);apply();
+  if(k<1){world.style.willChange='transform';raf=requestAnimationFrame(step)}else{world.style.willChange='auto';settle()}})(t0);
  document.getElementById('ht').textContent=f.t;document.getElementById('hs').textContent=f.s;document.getElementById('ct').textContent=(cur+1)+' / '+FR.length}
 all.forEach(n=>{n.y=0});
 const full={w:1,h:1};
