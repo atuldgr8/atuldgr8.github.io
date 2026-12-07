@@ -104,6 +104,13 @@ Press **Ctrl + Shift + R** (Mac: **⌘ + Shift + R**) on the page once. That mak
 - Motion (the swell on/off) is at the very bottom of the work-list editor. The blue **swell** button
   (next to **edit**) shows on the visitor pages on your laptop, not inside the editor.
 
+## Check (things that drift off the system)
+
+- The **check** button in the editor's toolbar (or **C**) flags things that have drifted off the site's system with a dashed orange outline and a "!". It only warns, it never moves anything.
+- It flags two things: a colour picked with "any colour" instead of a palette name, and an edge that *almost* lines up with a column or with something next to it but misses by a few units (usually a slip).
+- With nothing selected, the page panel lists everything flagged under "Off the system". Click a row to jump to it. With one thing selected, its warnings show at the top of the panel.
+- Text sizes can't drift (they're locked to caption / small / medium / large), so they're not checked. Two text boxes side by side are allowed different tops, because that's how their baselines line up.
+
 ## Changing several things at once
 
 - Shift-click (or drag a box around) several things **of the same kind**, say four text boxes or three pictures. Under "Change all … at once" in the panel, any setting you change (size, colour, weight, tilt, shadow, caption setting, animation switches…) goes to all of them. Their place, size, file and words stay their own.

@@ -41,7 +41,7 @@
   const cache = new Map();                // folder path -> blob url (for showing files from the folder)
 
   // editor-only settings, remembered in this browser
-  const PREF_DEFAULT = { grid: true, rows: false, guides: true, snap: true, sCols: true, sRows: true, sEls: true, sGuides: true };
+  const PREF_DEFAULT = { check: true, grid: true, rows: false, guides: true, snap: true, sCols: true, sRows: true, sEls: true, sGuides: true };
   let pref = { ...PREF_DEFAULT };
   try { Object.assign(pref, JSON.parse(localStorage.getItem('editor-prefs') || '{}')); } catch (e) {}
   const savePref = () => { try { localStorage.setItem('editor-prefs', JSON.stringify(pref)); } catch (e) {} };
@@ -176,6 +176,64 @@
     if (axis === 'y') { const r = rowSnap(v); if (r != null) return r; }
     return v;
   }
+
+  /* ---------------- system check ----------------
+     Warns, never blocks. Text sizes are already locked to the four steps (TYPE.md), so this only looks at
+     what can drift: a colour picked with "any colour" instead of a palette name, and an edge that ALMOST
+     lines up with a column or with something else (off by a few units) — usually a slip, not a choice. */
+  const NEAR = 4;                                   // "almost": within this many units, but not on it
+  function offSystem() {
+    const out = new Map();                          // id -> [reasons]
+    const flag = (it, why) => { if (!out.has(it.id)) out.set(it.id, []); out.get(it.id).push(why); };
+    const name = it => {
+      const t = it.type === 'text' || it.type === 'button' ? plainText(it.text).slice(0, 22) : '';
+      return t ? `“${t}${plainText(it.text).length > 22 ? '…' : ''}”` : (NAMES[it.type] || it.type).toLowerCase();
+    };
+    // colours
+    walk(doc.items, it => {
+      for (const k of ['color', 'fill', 'bg']) if (typeof it[k] === 'string' && it[k][0] === '#') flag(it, `custom colour ${it[k]} (not from the palette)`);
+    });
+    // near-misses, among things that sit side by side in the same place (the page, or one group)
+    const g = G();
+    const check = (items, top) => {
+      const real = items.filter(it => it.type !== 'marker' && !it.bleed);
+      const xs = [], ys = [];
+      if (top) {
+        xs.push({ v: 0, n: 'the page edge' }, { v: U, n: 'the page edge' });
+        for (let i = 0; i < g.cols; i++) xs.push({ v: g.colX(i), n: `column ${i + 1}` }, { v: g.colX(i) + g.colW, n: `column ${i + 1}` });
+      }
+      for (const it of real) {
+        xs.push({ v: it.x, n: name(it), id: it.id }, { v: it.x + it.w, n: name(it), id: it.id });
+        ys.push({ v: it.y, n: name(it), id: it.id, text: it.type === 'text' }, { v: it.y + (it.h || 0), n: name(it), id: it.id, text: it.type === 'text' });
+      }
+      const miss = (v, cands, id, isText) => {
+        let best = null;
+        for (const c of cands) {
+          if (c.id === id) continue;
+          if (isText && c.text) continue;           // two texts: tops differ on purpose so baselines line up
+          const d = Math.abs(v - c.v);
+          if (d <= .6) return null;                 // it's on something: fine
+          if (d <= NEAR && (!best || d < best.d)) best = { d, c };
+        }
+        return best;
+      };
+      for (const it of real) {
+        for (const [edge, v] of [['left', it.x], ['right', it.x + it.w]]) {
+          const m = miss(v, xs, it.id);
+          if (m) flag(it, `${edge} edge is ${Math.round(m.d * 10) / 10} off ${m.c.n}`);
+        }
+        for (const [edge, v] of [['top', it.y], ['bottom', it.y + (it.h || 0)]]) {
+          if (edge === 'bottom' && it.type === 'text') continue;   // text heights follow the words
+          const m = miss(v, ys, it.id, it.type === 'text');
+          if (m) flag(it, `${edge} edge is ${Math.round(m.d * 10) / 10} off ${m.c.n}`);
+        }
+        if (it.children && it.type !== 'instance') check(it.children, false);
+      }
+    };
+    check(doc.items, true);
+    return out;
+  }
+  let warns = new Map();
 
   /* ---------------- sections ----------------
      A section starts at anything marked "starts a section" (or an invisible
@@ -423,6 +481,7 @@
   sep();
   const gridB = B('grid', 'Show the grid (G)', () => { pref.grid = !pref.grid; paintToggles(); });
   const snapB = B('snap', 'Snapping on/off (S). Hold Ctrl (Cmd on a Mac) while dragging to break it once. Details in the page panel.', () => { pref.snap = !pref.snap; paintToggles(); });
+  const checkB = B('check', 'Flag things that drift off the system: custom colours, and edges that almost line up but miss (C)', () => { pref.check = !pref.check; paintToggles(); drawOverlay(); inspector(); });
   const guidesB = B('guides', 'Show your guides (;). Drag from the rulers to make one.', () => { pref.guides = !pref.guides; paintToggles(); drawGuides(); });
   sep();
   B('undo', 'Undo (⌘Z)', doUndo);
@@ -434,7 +493,7 @@
   const folderB = B('', '', async () => { if (await FS.connect()) { paintFolder(); render(); toast('Connected. Saving goes straight into ' + FS.root.name); } });
   const saveB = B('save', 'Save into your site folder (⌘S)', () => save(), 'ed-save');
   function paintToggles() {
-    gridB.classList.toggle('on', pref.grid); snapB.classList.toggle('on', pref.snap); guidesB.classList.toggle('on', pref.guides);
+    gridB.classList.toggle('on', pref.grid); checkB.classList.toggle('on', pref.check); snapB.classList.toggle('on', pref.snap); guidesB.classList.toggle('on', pref.guides);
     stage.classList.toggle('show-grid', pref.grid);
     stage.classList.toggle('show-rows', pref.grid && pref.rows);
     savePref();
@@ -453,7 +512,7 @@
   <p><kbd>⌘G</kbd> group &nbsp; <kbd>⇧⌘G</kbd> ungroup &nbsp; <kbd>⌥⌘K</kbd> make component &nbsp; <kbd>⌘D</kbd> duplicate &nbsp; <kbd>⌫</kbd> delete</p>
   <p><kbd>⌘C</kbd>/<kbd>⌘V</kbd> copy, paste (pictures too) &nbsp; <kbd>]</kbd>/<kbd>[</kbd> front, back</p>
   <p>arrows · nudge &nbsp; <kbd>Shift</kbd>+arrows · one row / one column</p>
-  <p><kbd>T</kbd> text &nbsp; <kbd>B</kbd> blocks &nbsp; <kbd>G</kbd> grid &nbsp; <kbd>R</kbd> rows &nbsp; <kbd>;</kbd> guides &nbsp; <kbd>S</kbd> snap &nbsp; <kbd>P</kbd> preview &nbsp; <kbd>⌘S</kbd> save</p>
+  <p><kbd>T</kbd> text &nbsp; <kbd>B</kbd> blocks &nbsp; <kbd>G</kbd> grid &nbsp; <kbd>R</kbd> rows &nbsp; <kbd>;</kbd> guides &nbsp; <kbd>S</kbd> snap &nbsp; <kbd>C</kbd> check &nbsp; <kbd>P</kbd> preview &nbsp; <kbd>⌘S</kbd> save</p>
   <p>Guides: drag from the ruler at the top or left edge. Drag one back onto the ruler to remove it.</p>
   <p>while typing: <kbd>⌘B</kbd> bold, <kbd>⌘K</kbd> link</p>
   <p>Drop pictures on a grey placeholder to fill it, or on a slideshow to add slides.</p>`;
@@ -542,6 +601,11 @@
           ? `component “${(comp(it.ref) || {}).name}” · changes every copy · Esc to step out`
           : 'inside group · Esc to step out');
       }
+    }
+    warns = pref.check ? offSystem() : new Map();
+    for (const [id, why] of warns) {
+      const e = elOf(id); if (!e) continue;
+      const f = frame(rectOf(e), 'ed-warn'); f.title = why.join('\n');
     }
     const its = selected();
     for (const it of its) { const e = elOf(it.id); if (e) frame(rectOf(e), 'ed-sel' + (it.type === 'instance' ? ' is-comp' : '')); }
@@ -1140,6 +1204,7 @@
     if (k === 't') { e.preventDefault(); return addText(); }
     if (k === 'b') { e.preventDefault(); return toggleLib(); }
     if (k === 'g') { pref.grid = !pref.grid; return paintToggles(); }
+    if (k === 'c' && !mod) { pref.check = !pref.check; paintToggles(); drawOverlay(); return inspector(); }
     if (k === 'r') { pref.rows = !pref.rows; if (pref.rows) pref.grid = true; paintToggles(); return inspector(); }
     if (k === ';') { pref.guides = !pref.guides; paintToggles(); return drawGuides(); }
     if (k === 's') { pref.snap = !pref.snap; paintToggles(); return toast(pref.snap ? 'snapping on' : 'free placement'); }
@@ -1461,6 +1526,18 @@
       return;
     }
     h('p', 'ed-head', panel, 'Page');
+    if (pref.check) {
+      const list = [...offSystem()];
+      const s0 = keyed(sec(list.length ? `Off the system (${list.length})` : 'Off the system: nothing'), 'check');
+      if (!list.length) h('p', 'ed-note', s0, 'Every colour is from the palette and nothing almost-lines-up.');
+      for (const [id, why] of list) {
+        const f = find(id); if (!f) continue;
+        const b = h('button', 'ed-warn-row', s0); b.type = 'button';
+        h('b', '', b, (f.it.type === 'text' || f.it.type === 'button' ? '“' + plainText(f.it.text).slice(0, 26) + '”' : NAMES[f.it.type]));
+        h('span', '', b, why.join(' · '));
+        b.onclick = () => { if (f.parent) return toast('It’s inside a group: double-click the group to get to it.'); setSel([id]); scrollToY(absY(f.it)); };
+      }
+    }
     const s = keyed(sec('This project, on the work list'), 'page');
     text(s, 'title', () => meta.title, v => meta.title = v);
     text(s, 'year', () => meta.year, v => meta.year = v, '2026');
@@ -1552,6 +1629,7 @@
     const c = it.type === 'instance' && comp(it.ref);
     if (many) h('p', 'ed-head', panel, `Change all ${many} at once`);
     else h('p', 'ed-head', panel, (c ? `Component · ${c.name}` : NAMES[it.type]) + (scope.length ? ' · inside' : ''));
+    if (!many && pref.check && warns.has(it.id)) for (const w of warns.get(it.id)) h('p', 'ed-warn-note', panel, '⚠ ' + w);
 
     if (!many) {
     const L = keyed(sec('Position'), 'pos');
