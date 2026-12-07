@@ -110,16 +110,24 @@ function go(i){cur=(i+FR.length)%FR.length;const f=FR[cur];const open=f.open==='
  all.forEach(n=>{const on=vis.has(n)&&(!set||set.has(n));n.e.style.opacity=vis.has(n)?(on?1:.16):0;n.e.style.pointerEvents=vis.has(n)?'':'none';
   if(n.edge)n.edge.style.opacity=vis.has(n)?((!set||(set.has(n)&&set.has(n.p)))?1:.16):0});
  Object.entries(noteEls).forEach(([t,l])=>l.forEach(o=>o.e.style.opacity=o.on?((!set||(f.notes||[]).includes(t))?1:.16):0));
- const tb=fo?bbox([...fo,...fnotes],'t'):bbox([...[...vis],...notes],'t');const to=fitCam(tb);
+ const tgtNodes=fo?fo:[...vis],tgtNotes=fo?fnotes:notes;
  const from={c:{...cam},n:all.map(n=>[n.x,n.y]),o:Object.values(noteEls).flat().map(o=>[o.cx??o.tx,o.cy??o.ty])};
- cancelAnimationFrame(raf);const T=first?0:1050,t0=performance.now();first=false;
+ cancelAnimationFrame(raf);const T=first?0:1100,t0=performance.now();first=false;
+ const anchor=(()=>{const W2=stage.clientWidth/2,H2=stage.clientHeight/2,cx=(W2-cam.x)/cam.s,cy=(H2-cam.y)/cam.s;let best=null,bd=1e18;
+  all.forEach(n=>{if(n.e.style.opacity==='0')return;const d=(n.x+n.w/2-cx)**2+(n.y+n.h/2-cy)**2;if(d<bd){bd=d;best=n}});return best})();
+ const dx=anchor?0:0, dy=anchor?(anchor.ty-anchor.y):0;
  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
  (function step(now){const k=T?Math.min(1,(now-t0)/T):1,e=ease(k);
   all.forEach((n,j)=>{n.y=from.n[j][1]+(n.ty-from.n[j][1])*e});
   Object.values(noteEls).flat().forEach((o,j)=>{o.cx=from.o[j][0]+(o.tx-from.o[j][0])*e;o.cy=from.o[j][1]+(o.ty-from.o[j][1])*e});
-  // camera: zoom in log space
-  const ls=Math.log(from.c.s)+(Math.log(to.s)-Math.log(from.c.s))*e;cam.s=Math.exp(ls);
-  cam.x=from.c.x+(to.x-from.c.x)*e;cam.y=from.c.y+(to.y-from.c.y)*e;draw();apply();
+  // camera follows the focus as it moves: blend from the old view to a view fitted on where the focus is right now
+  const live=fitCam(bbox([...tgtNodes,...tgtNotes.map(o=>({x:o.cx,y:o.cy,w:o.w,h:o.h}))]));
+  const W2=stage.clientWidth/2,H2=stage.clientHeight/2;
+  const c0x=(W2-from.c.x)/from.c.s,c0y=(H2-from.c.y)/from.c.s,c1x=(W2-live.x)/live.s,c1y=(H2-live.y)/live.s;
+  // the old view's centre is carried along with the content near it
+  const sc=Math.exp(Math.log(from.c.s)+(Math.log(live.s)-Math.log(from.c.s))*e);
+  const ccx=c0x+dx*e+(c1x-c0x-dx*e)*e, ccy=c0y+dy*e+(c1y-c0y-dy*e)*e;
+  cam.s=sc;cam.x=W2-ccx*sc;cam.y=H2-ccy*sc;draw();apply();
   if(k<1)raf=requestAnimationFrame(step)})(t0);
  document.getElementById('ht').textContent=f.t;document.getElementById('hs').textContent=f.s;document.getElementById('ct').textContent=(cur+1)+' / '+FR.length}
 all.forEach(n=>{n.y=0});
