@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0a0a0a;--pink:#e00083;--mute:#8a8a8a}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#fff;overflow:hidden;font-family:Inter,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#stage{position:absolute;inset:0;cursor:grab;touch-action:none;background:#fff}
+#stage.drag{cursor:grabbing}
+#world{position:absolute;left:0;top:0;transform-origin:0 0}
+#world img{display:block;user-select:none;-webkit-user-drag:none}
+#veil{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;opacity:0}
+#veil.on{opacity:1;transition:opacity .35s}
+#fade{position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(#fff 55%,rgba(255,255,255,0));pointer-events:none}
+#hud{position:absolute;left:24px;top:20px;pointer-events:none;max-width:72%}
+#hud .k{font-size:13px;color:var(--mute)}
+#hud .t{font-size:24px;font-weight:700;letter-spacing:-.01em;margin-top:2px}
+#hud .s{font-size:15px;color:#444;margin-top:6px;max-width:600px;line-height:1.4}
+#bar{position:absolute;right:20px;bottom:18px;display:flex;gap:6px;align-items:center;font-size:13px}
+#bar button{font:inherit;background:#fff;border:1.5px solid var(--ink);color:var(--ink);border-radius:999px;height:34px;min-width:34px;padding:0 12px;cursor:pointer}
+#bar button:hover{background:var(--ink);color:#fff}
+#bar .c{min-width:52px;text-align:center;color:var(--mute)}
+#hint{position:absolute;left:24px;bottom:22px;font-size:12px;color:var(--mute)}
+body.emb{box-shadow:inset 0 0 0 1px #e4e4e4}
+@media (max-width:900px){#bar button{height:28px;min-width:28px;padding:0 10px;font-size:12px}#bar .c{min-width:44px;font-size:12px}#hud .t{font-size:19px}#hud .s{font-size:13px;max-width:460px}#hint{display:none}#fade{height:100px}}
+@media (max-width:600px){#hud .t{font-size:17px}#hud .s{display:none}}
+</style></head><body>
+<div id="stage"><div id="world"><img id="img" alt=""><svg id="veil"><path id="vp" fill="#fff" fill-opacity=".72" fill-rule="evenodd"/><rect id="vr" fill="none" stroke="#e00083" stroke-width="3" rx="6"/></svg></div></div>
+<div id="fade"></div>
+<div id="hud"><div class="k" id="hk"></div><div class="t" id="ht"></div><div class="s" id="hs"></div></div>
+<div id="hint"></div>
+<div id="bar"><button id="ov">Whole thing</button><button id="pv" aria-label="Previous">←</button><span class="c" id="ct"></span><button id="nx" aria-label="Next">→</button><button id="fs" title="Full screen">⤢</button></div>
+<script>
+const TOURS={"board-street": {"kicker": "Context 1: the street", "title": "The street board", "src": "board-street.jpg", "size": [4200, 2000], "alt": "The street board: a context sheet, five stray animal scenarios with HMWs, and the HMWs grouped", "intro": "Context, scenarios and HMWs for stray dogs in Ahmedabad.", "steps": [{"t": "The context sheet", "s": "Numbers and biology: how many strays, where conflict happens, how dogs mark territory.", "r": [35, 430, 420, 655]}, {"t": "The context sheet, continued", "s": "Infrastructure, rules and policy, with sources.", "r": [35, 1070, 420, 665]}, {"t": "Scenarios 1 and 4", "s": "The invisible trespass, and the night-biker chase.", "r": [780, 315, 1505, 585]}, {"t": "Scenarios 2 and 5", "s": "The silent “no”, and the survival silhouette.", "r": [780, 890, 1505, 525]}, {"t": "Scenario 3", "s": "The anonymous nuisance.", "r": [780, 1430, 735, 535]}, {"t": "HMWs, linked", "s": "The HMWs from each scenario, and how they lead into each other.", "r": [2690, 95, 495, 780]}, {"t": "HMWs, grouped", "s": "Grouped by what they are about.", "r": [3675, 85, 495, 735]}, {"t": "Where, how, who", "s": "The HMW picked for each, and the three themes: territorial maps, predatory triggers, sensory understanding.", "r": [2690, 1120, 680, 435]}]}, "board-home": {"kicker": "Context 2: the urban house", "title": "The urban house board", "src": "board-home.jpg", "size": [4200, 2767], "alt": "The pets board: a mind map of pet owner problems, a context sheet, six pet scenarios with HMWs, and the HMWs grouped", "intro": "Context, scenarios and HMWs for pets in city homes.", "steps": [{"t": "Pet owner problems", "s": "A first map of what goes wrong between pets and owners.", "r": [85, 200, 745, 315]}, {"t": "The context sheet", "s": "The pet boom, registration, and high-rise living.", "r": [35, 1090, 410, 740]}, {"t": "The context sheet, continued", "s": "What pets sense that owners don’t, neighbours, and the rules.", "r": [35, 1805, 410, 760]}, {"t": "Scenarios 1 and 4", "s": "The guilty projection, and the rest violation.", "r": [820, 850, 1480, 680]}, {"t": "Scenarios 2 and 5", "s": "The elevator breach, and the resource war.", "r": [820, 1470, 1480, 665]}, {"t": "Scenarios 3 and 6", "s": "The acoustic smog, and unpreparedness.", "r": [820, 2065, 1480, 665]}, {"t": "HMWs, linked", "s": "How the HMWs lead into each other.", "r": [2475, 745, 540, 725]}, {"t": "HMWs, grouped", "s": "Grouped, with the ones that held up pulled out on the right.", "r": [3170, 565, 1000, 915]}, {"t": "Three problems underneath", "s": "The invisible labour of a first-time owner, cynophobia, and the “boredom” translator.", "r": [2530, 1520, 415, 750]}]}, "board-zoo": {"kicker": "Context 3: the zoo", "title": "The zoo board", "src": "board-zoo.jpg", "size": [4200, 2046], "alt": "The zoo board: a context sheet, visitor, keeper and animal scenarios, HMWs clustered, refined and filtered, and the final question", "intro": "Context, scenarios and HMWs for the zoo. This is the one I picked.", "end": "From one context sheet to one question.", "steps": [{"t": "The context sheet", "s": "Kankaria Zoo: visitors, and the animals.", "r": [200, 545, 330, 545]}, {"t": "The context sheet, continued", "s": "The space, the rules, and a day at the zoo.", "r": [200, 1080, 330, 540]}, {"t": "Visitor scenarios 1 and 4", "s": "The invisible predator, and the observation wall.", "r": [680, 590, 705, 325]}, {"t": "Visitor scenarios 2 and 5", "s": "The statue at the moat, and “it’s just a lion”.", "r": [680, 915, 705, 290]}, {"t": "Visitor scenario 3", "s": "The clown in the cage.", "r": [680, 1185, 340, 430]}, {"t": "The keeper and the animal", "s": "The snapshot audit, and the static enrichment loop.", "r": [1470, 600, 885, 335]}, {"t": "The keeper and the animal, continued", "s": "The memory tax, and the privacy vacuum.", "r": [1470, 935, 885, 430]}, {"t": "HMWs, clustered", "s": "Every HMW from the scenarios, grouped.", "r": [2495, 520, 575, 950]}, {"t": "Refining", "s": "Rewriting the strongest ones.", "r": [3260, 500, 670, 480]}, {"t": "Filtering", "s": "Some crossed out, some kept.", "r": [3135, 1120, 640, 585]}, {"t": "The question", "s": "From spectator to kin, three illiteracies, and the HMW I took forward.", "r": [2730, 1500, 1085, 530]}]}, "system": {"kicker": "The system", "title": "The whole system", "src": "diagram-system.png", "size": [2000, 1380], "alt": "The SPANDA system: calibration at the entrance; at the enclosure the animal, camera and AI, keeper, state, the paw, signage, guide and child", "intro": "From the entrance to the child, and who does what.", "steps": [{"t": "At the entrance", "s": "Each child feels a few patterns and sets their own intensity. It travels with them.", "r": [20, 20, 480, 700]}, {"t": "The animal, read live", "s": "One named animal. A camera and AI read its behaviour.", "r": [530, 90, 940, 330]}, {"t": "The keeper", "s": "Confirms or corrects, and each correction retrains the model.", "r": [530, 380, 940, 440]}, {"t": "State, then the paw", "s": "A behaviour and how sure it is. Vibration carries how intense, light carries what kind.", "r": [1530, 90, 440, 730]}, {"t": "Around the child", "s": "The sign and the guide frame what the child feels.", "r": [530, 890, 1440, 420]}]}, "signage": {"kicker": "Signage", "title": "The sign, redesigned", "src": "signage-concept.png", "size": [2400, 1560], "alt": "Wireframe of a sign: Hi, I am Prathap. Indian leopard, 7 years old. Right now: resting.", "intro": "Biography first, the scientific name last. The content is illustrative.", "steps": [{"t": "Who, and how right now", "s": "A name, an age, and a live state that matches the paw.", "r": [950, 155, 1180, 340]}, {"t": "How to know him", "s": "Who he is, how to read him, what he senses.", "r": [950, 560, 1250, 265]}, {"t": "How to behave", "s": "Be good company, and a line from his keeper.", "r": [130, 980, 1080, 300]}, {"t": "His week", "s": "How he has been, over days.", "r": [1630, 990, 615, 355]}]}, "five-w-h": {"kicker": "Defining", "title": "5W + H", "src": "five-w-h.jpg", "size": [2200, 1050], "alt": "5W + H board: who, where, when, what, why and how, each with sticky notes", "intro": "Who it is for, where and when it activates, and how the interaction works.", "steps": [{"t": "Who and where", "s": "School groups, at the enclosure.", "r": [33, 140, 585, 895]}, {"t": "When and what", "s": "When the bridge activates, and the core feedback loop.", "r": [725, 140, 630, 570]}, {"t": "Why and how", "s": "Why it beats the traditional zoo visit, and how the interaction works.", "r": [1435, 140, 725, 735]}]}};
+const q=new URLSearchParams(location.search),T=TOURS[q.get('c')]||Object.values(TOURS)[0];
+document.title=T.kicker;
+const stage=document.getElementById('stage'),world=document.getElementById('world'),img=document.getElementById('img'),veil=document.getElementById('veil');
+const [IW,IH]=T.size;img.width=IW;img.height=IH;img.alt=T.alt||'';veil.setAttribute('width',IW);veil.setAttribute('height',IH);
+const FR=[{t:T.title,s:T.intro,r:[0,0,IW,IH]},...T.steps,...(T.end?[{t:T.title,s:T.end,r:[0,0,IW,IH]}]:[])];
+document.getElementById('hk').textContent=T.kicker;
+const embedded=window!==window.top;if(embedded)document.body.classList.add('emb');
+document.getElementById('hint').textContent=embedded?'Arrows to step · drag to move · pinch or ⌘/Ctrl + scroll to zoom':'Arrow keys or the buttons to step · drag and scroll to explore';
+let cur=0,cam={x:0,y:0,s:1},raf=0,first=true;
+function apply(){world.style.transform=`translate(${cam.x}px,${cam.y}px) scale(${cam.s})`}
+function fit(r){const W=stage.clientWidth,H=stage.clientHeight,top=W<600?70:(W<900?96:112),pad=W<600?12:40,bot=W<600?50:64;
+ const whole=r[2]===IW&&r[3]===IH,m=whole?0:Math.max(r[2],r[3])*.04,x=r[0]-m,y=r[1]-m,w=r[2]+2*m,h=r[3]+2*m;
+ const s=Math.min((W-pad*2)/w,(H-top-bot)/h,2.4);return{s,x:(W-w*s)/2-x*s,y:top+(H-top-bot-h*s)/2-y*s}}
+function go(i){cur=(i+FR.length)%FR.length;const f=FR[cur],to=fit(f.r);
+ veil.classList.remove('on');veil.style.opacity=0;
+ const from={...cam};cancelAnimationFrame(raf);const D=first?0:1100,t0=performance.now();first=false;
+ const W2=stage.clientWidth/2,H2=stage.clientHeight/2,c0=[(W2-from.x)/from.s,(H2-from.y)/from.s],c1=[(W2-to.x)/to.s,(H2-to.y)/to.s];
+ const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+ (function step(){const now=performance.now(),k=D?Math.max(0,Math.min(1,(now-t0)/D)):1,e=ease(k);
+  // zoom out a little mid-flight when travelling far, like a camera move
+  const dist=Math.hypot(c1[0]-c0[0],c1[1]-c0[1]),span=Math.max(IW,IH),bump=Math.min(.45,dist/span)*Math.sin(Math.PI*e);
+  const s=Math.exp(Math.log(from.s)+(Math.log(to.s)-Math.log(from.s))*e)*(1-bump);
+  const cx=c0[0]+(c1[0]-c0[0])*e,cy=c0[1]+(c1[1]-c0[1])*e;cam={s,x:W2-cx*s,y:H2-cy*s};apply();
+  if(k<1){world.style.willChange='transform';raf=requestAnimationFrame(step)}else{world.style.willChange='auto';land(f)}})(t0);
+ document.getElementById('ht').textContent=f.t;document.getElementById('hs').textContent=f.s||'';document.getElementById('ct').textContent=(cur+1)+' / '+FR.length}
+function land(f){const [x,y,w,h]=f.r;if(w===IW&&h===IH)return;
+ document.getElementById('vp').setAttribute('d',`M-20000 -20000H${IW+20000}V${IH+20000}H-20000Z M${x} ${y}h${w}v${h}h${-w}Z`);
+ const vr=document.getElementById('vr');vr.setAttribute('x',x);vr.setAttribute('y',y);vr.setAttribute('width',w);vr.setAttribute('height',h);vr.setAttribute('stroke-width',3/cam.s);
+ veil.style.opacity='';veil.classList.add('on')}
+document.getElementById('nx').onclick=()=>go(cur+1);document.getElementById('pv').onclick=()=>go(cur-1);document.getElementById('ov').onclick=()=>go(0);
+document.getElementById('fs').onclick=()=>{const d=document.documentElement;document.fullscreenElement?document.exitFullscreen():(d.requestFullscreen||d.webkitRequestFullscreen).call(d)};
+addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(e.key)){e.preventDefault();go(cur+1)}
+ else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(cur-1)}else if(e.key==='Escape'||e.key==='0')go(0);else if(e.key==='f')document.getElementById('fs').click()});
+let drag=null;
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('#bar'))return;cancelAnimationFrame(raf);drag={x:e.clientX,y:e.clientY,cx:cam.x,cy:cam.y};stage.classList.add('drag');stage.setPointerCapture(e.pointerId)});
+stage.addEventListener('pointermove',e=>{if(!drag)return;cam.x=drag.cx+e.clientX-drag.x;cam.y=drag.cy+e.clientY-drag.y;apply()});
+stage.addEventListener('pointerup',()=>{drag=null;stage.classList.remove('drag')});
+stage.addEventListener('wheel',e=>{if(embedded&&!e.ctrlKey&&!document.fullscreenElement)return;e.preventDefault();cancelAnimationFrame(raf);const k=Math.exp(-e.deltaY*.0015),r=stage.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+ const s=Math.max(.03,Math.min(5,cam.s*k));cam.x=mx-(mx-cam.x)*s/cam.s;cam.y=my-(my-cam.y)*s/cam.s;cam.s=s;apply()},{passive:false});
+addEventListener('resize',()=>{first=true;go(cur)});
+img.onload=()=>document.fonts.ready.then(()=>go(parseInt(q.get('step')||'1')-1));img.src=T.src;
+</script></body></html>
