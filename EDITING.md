@@ -139,8 +139,9 @@ Press **Ctrl + Shift + R** (Mac: **⌘ + Shift + R**) on the page once. That mak
 
 ## Kick-ups (the game)
 
-- On the landing, in the dark: drag the bulb onto the figure and hold the light on it for about 3 seconds. The figure turns into pixel you (`assets/me-pixel.png`) with the #OPENTOWORK ring round your head; the ring drops and becomes the ball (it stays that size).
+- On the landing, in the dark: drag the bulb onto the figure and hold the light on it for about 3 seconds. The figure turns into pixel you (`assets/me-sheet.png`) with the #OPENTOWORK ring round your head; the ring drops and becomes the ball (it stays that size).
 - Click (or tap) the ball to keep it up. Where you hit it decides where it goes: hit its left side and it flies right, hit underneath and it goes higher. Pixel-you runs under it and kicks it back. If he can't reach it, or slips (possible after 8 touches), the visitor wins; if the visitor drops it, he cheers.
 - Every touch repaints the room in one of six bright colours (red, yellow, blue, orange, green, purple, at the top of `assets/kickups.js` as `PAL`); the words flip black or white to stay readable. The ball's letters jump about when it's kicked, and each of your touches boings a little higher.
-- He's one picture (22 × 55 pixels, transparent background, standing straight) that moves as a whole: little hops when he runs, turning to face where he's going, a hop and lean on each kick, jumps when he cheers, tips over when he slips. To change his look, swap `assets/me-pixel.png` for another picture of the same size.
+- He's drawn from a strip of poses, `assets/me-sheet.png`: 10 frames side by side, each 44 × 55 pixels, all facing right, feet on the bottom edge. In order: standing (2), running (4), kick, jump (cheer), slip, shrug. He flips to face left on his own. To change a pose, edit that frame in the strip and keep the size and order.
+- His size on screen is set by `fit` near the top of `assets/kickups.js` (about a quarter of the screen's height on laptops).
 - What it says sits on the right; change the lines under `SAY` at the top of `assets/kickups.js`. The game only loads when someone starts it. Esc, "stop" (phones) or "done" ends it.

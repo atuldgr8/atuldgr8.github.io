@@ -1,6 +1,6 @@
 /* Kick-ups with pixel Atul.
    Started from the landing: stare at the figure with the bulb's light for a few seconds.
-   The figure becomes pixel Atul (assets/me-pixel.png) with an #OPENTOWORK ring round his head; the ring drops and
+   The figure becomes pixel Atul (assets/me-sheet.png) with an #OPENTOWORK ring round his head; the ring drops and
    becomes the ball. You and him take turns keeping it up:
      - you: click or tap the ball. Where you hit it decides where it goes (hit its left side, it flies right).
      - him: he runs under it and kicks it back to you. If he can't get there in time, or slips, you win.
@@ -31,10 +31,13 @@ window.Kickups = (() => {
   const inkOn = hex => ((lum(hex) + .05) / .05 > 1.05 / (lum(hex) + .05) ? '#000000' : '#ffffff');
 
   // ---------- the sprite: one picture, moved as a whole (no cut-up limbs). A sprite sheet with drawn poses can replace it later.
-  const SW = 22, SH = 55;                          // the picture's size in its own pixels
+  // one strip of drawn poses, all facing right, feet on the bottom edge. Frame order:
+  // 0–1 standing, 2–5 running, 6 kick, 7 jump (cheer), 8 slip, 9 shrug
+  const SW = 44, SH = 55;                          // one frame's size in its own pixels
+  const FRAME = { idle: [0, 1], run: [2, 3, 4, 5], kick: [6], cheer: [7], slip: [8], shrug: [9] };
   const img = new Image();
   const ready = new Promise(res => { img.onload = res; img.onerror = res; });
-  img.src = 'assets/me-pixel.png';
+  img.src = 'assets/me-sheet.png';
 
   function start(o = {}) {
     if (on) return; on = true;
@@ -95,13 +98,13 @@ window.Kickups = (() => {
     // ---------- sizes: whole pixels only, so he stays crisp ----------
     const W = () => innerWidth, H = () => innerHeight;
     let s = 6;                                                    // screen pixels per sprite pixel
-    const fit = () => { s = Math.max(3, Math.round((W() <= 700 ? Math.min(H() * .3, W() * .6) : Math.min(H() * .46, 500)) / SH)); };
+    const fit = () => { s = Math.max(2, Math.round((W() <= 700 ? Math.min(H() * .17, W() * .4) : Math.min(H() * .24, 240)) / SH)); };
     fit();
     const tall = () => SH * s;                                    // his height on screen
     const floor = () => H() - 8;
     const R = () => tall() * .16;                                 // the ball: the size of the ring round his head, always
-    const kickY = () => floor() - tall() * .22;                   // where his foot meets the ball
-    const reach = () => tall() * .28;
+    const kickY = () => Math.min(floor() - tall() * .22, floor() - R() * 2.4);   // where his foot meets the ball (kept clear of the floor)
+    const reach = () => Math.max(tall() * .5, W() * .07);          // how far he can stretch for it (kept generous now that he is small)
     const vmax = () => Math.max(tall() * 2.2, W() * .7);          // how fast he can run
     let fx = o.from ? o.from.left + o.from.width / 2 : W() * .6;  // his middle, in screen px
     fx = Math.min(W() - tall() * .3, Math.max(tall() * .3, fx));
@@ -109,23 +112,26 @@ window.Kickups = (() => {
 
     // ---------- his poses ----------
     let pose = 'idle', poseT = 0, kickFoot = 'R', runPhase = 0, slipped = false, face = 1;
-    function drawMe() {
-      ctx.clearRect(0, 0, SW, SH);
-      if (img.complete && img.naturalWidth) ctx.drawImage(img, 0, 0);
+    let shown = -1;
+    function drawMe(f = 0) {
+      if (f === shown || !(img.complete && img.naturalWidth)) return;
+      ctx.clearRect(0, 0, SW, SH); ctx.drawImage(img, f * SW, 0, SW, SH, 0, 0, SW, SH); shown = f;
     }
     function placeMe(t = 0) {
       me.style.width = SW * s + 'px'; me.style.height = SH * s + 'px';
-      let dy = 0, rot = lean, sx = 1, sy = 1;
+      let dy = 0, f = 0;
       const sp = Math.min(1, Math.abs(fvx) / vmax());
       if (Math.abs(fvx) > 30) face = fvx < 0 ? -1 : 1;
-      if (pose === 'run' || (pose === 'idle' && sp > .05)) dy = -Math.abs(Math.sin(runPhase)) * s * 3 * sp;        // little hops as he runs
-      else if (pose === 'idle') dy = Math.round(Math.sin(t * 3)) * s * .5;
-      if (pose === 'kick') { const k = Math.sin(Math.PI * Math.min(1, poseT / .3)); dy = -k * s * 4; rot = (kickFoot === 'L' ? -1 : 1) * 10 * k; sy = 1 + .06 * k; sx = 1 - .04 * k; }
-      if (pose === 'cheer') { dy = -Math.abs(Math.sin(poseT * 8)) * s * 8; sy = 1 + .05 * Math.cos(poseT * 16); }
-      if (pose === 'shrug') { rot = Math.sin(poseT * 9) * 6 * Math.max(0, 1 - poseT / 1.2); }
-      if (pose === 'slip') rot = -80 * Math.min(1, poseT / .3);
+      const running = pose === 'run' || (pose === 'idle' && sp > .05);
+      if (running) f = FRAME.run[Math.floor(runPhase / (Math.PI / 2)) % 4];                       // 4-step run, speed sets the pace
+      else if (pose === 'idle') f = FRAME.idle[Math.floor(t * 1.6) % 2];                           // breathing
+      if (pose === 'kick') { f = FRAME.kick[0]; face = kickFoot === 'L' ? -1 : 1; }
+      if (pose === 'cheer') { f = FRAME.cheer[0]; dy = -Math.abs(Math.sin(poseT * 7)) * s * 6; }    // jumps on the spot
+      if (pose === 'slip') f = FRAME.slip[0];
+      if (pose === 'shrug') f = FRAME.shrug[0];
+      drawMe(f);
       me.style.transformOrigin = `${SW * s / 2}px ${SH * s}px`;
-      me.style.transform = `translate(${Math.round(fx - SW * s / 2)}px, ${Math.round(floor() - SH * s + dy)}px) rotate(${rot}deg) scale(${face * sx}, ${sy})`;
+      me.style.transform = `translate(${Math.round(fx - SW * s / 2)}px, ${Math.round(floor() - SH * s + dy)}px) scale(${face}, 1)`;
     }
     const setPose = p => { pose = p; poseT = 0; };
 
@@ -174,7 +180,7 @@ window.Kickups = (() => {
       if (slips && Math.random() < .07) {                            // his foot goes from under him
         state = 'gone'; slipped = true; setPose('slip'); b.vx = rnd(-90, 90); b.vy = 180; return;
       }
-      state = 'you';
+      state = 'you'; b.y = Math.min(b.y, floor() - R() - 2);
       // somewhere you can reach, not straight back at himself
       let tx = rnd(W() * .08, W() * .92);
       if (Math.abs(tx - fx) < W() * .2) tx = fx + (tx < fx ? -1 : 1) * W() * .25;
@@ -272,7 +278,7 @@ window.Kickups = (() => {
     ready.then(() => {
       if (!on) return;
       t0 = performance.now();
-      drawMe(); placeMe(0);
+      placeMe(0);
       requestAnimationFrame(() => { ov.classList.add('in'); me.classList.remove('dark'); });
       // the ring round his head becomes the ball, the same size it already is
       setTimeout(() => {
