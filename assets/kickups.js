@@ -35,7 +35,7 @@ window.Kickups = (() => {
   // 0 standing (front, the same shape as the figure on the landing), 1–4 running, 5 kick, 6 arms up, 7 slip, 8 shrug,
   // 9 hands on hips, 10 thumbs up, 11 peace, 12 arms crossed, 13 one thumb
   const SW = 44, SH = 57;                          // one frame's size in its own pixels
-  const FRAME = { idle: [0], run: [1, 2, 3, 4], kick: [5], cheer: [6], slip: [7], shrug: [8], wait: [9], thumbs: [10], peace: [11] };
+  const FRAME = { cross: [12], idle: [0], run: [1, 2, 3, 4], kick: [5], cheer: [6], slip: [7], shrug: [8], wait: [9], thumbs: [10], peace: [11] };
   const RING = 11.5, HEADY = 10;                   // the ring round his head and its centre, in sprite pixels (same as the landing figure)
   const img = new Image();
   const ready = new Promise(res => { img.onload = res; img.onerror = res; });
@@ -139,6 +139,7 @@ window.Kickups = (() => {
       if (pose === 'shrug') f = FRAME.shrug[0];
       if (pose === 'thumbs') f = FRAME.thumbs[0];
       if (pose === 'peace') f = FRAME.peace[0];
+      if (pose === 'cross') f = FRAME.cross[0];
       drawMe(f);
       me.style.transformOrigin = `${SW * sz / 2}px ${SH * sz}px`;
       me.style.transform = `translate(${Math.round(cx - SW * sz / 2)}px, ${Math.round(base - SH * sz + dy)}px) scale(${face}, 1)`;
@@ -273,9 +274,12 @@ window.Kickups = (() => {
     }
 
     // your touches: anywhere near the ball counts; everything else on the page still works
+    const again = () => { close(); setTimeout(() => start(Object.assign({}, o, { from: null })), 320); };
     function hit(e) {
+      const onBall = Math.hypot(e.clientX - b.x, e.clientY - b.y) < Math.max(R() * 2, 48);
+      if (state === 'over' && onBall) { e.preventDefault(); e.stopPropagation(); swallow = performance.now(); window.Sound && Sound.play('tap'); return again(); }   // tap the ball to go again
       if (state !== 'you') return;
-      if (Math.hypot(e.clientX - b.x, e.clientY - b.y) < Math.max(R() * 2, 48)) {
+      if (onBall) {
         e.preventDefault(); e.stopPropagation(); yourKick(e.clientX, e.clientY); swallow = performance.now();
       }
     }
@@ -313,7 +317,7 @@ window.Kickups = (() => {
       if (touches > best) { best = touches; try { localStorage.setItem(BEST, best); } catch (e) {} }
       const lines = won ? SAY.won(touches, slipped) : SAY.lost(touches);
       words([...lines, SAY.count(touches, best)], [
-        ['again', () => { close(); setTimeout(() => start(Object.assign({}, o, { from: null })), 320); }],
+        ['again', again],
         ['say hi', null, o.mail || 'mailto:atul_s@nid.edu'],
         ['resume', null, o.resume || 'resume/Atul-Suresh-Resume.pdf'],
         ['done', () => close()],
@@ -326,6 +330,7 @@ window.Kickups = (() => {
         if ((b.x < R() && b.vx < 0) || (b.x > W() - R() && b.vx > 0)) b.vx = -b.vx * .5;
         fvx *= Math.pow(.02, dt); fx += fvx * dt; lean = 0;
         if (pose === 'cheer' && poseT > 1.6) setPose('peace');
+        if ((pose === 'peace' || pose === 'shrug' || pose === 'idle') && poseT > 6) setPose('cross');   // left waiting: arms crossed
         placeMe((now - t0) / 1000); drawBall();
         raf = requestAnimationFrame(after);
       };
