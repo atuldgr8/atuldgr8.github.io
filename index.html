@@ -23,7 +23,7 @@
     /* sizes taken from the Readymag page: it was laid out 1024px wide and
        scaled with the window, so text = 14/1024 of the width (~19.7px on a
        1440px screen). Never smaller than 14px. */
-    --max: 1800px; --vw: min(100vw, var(--max)); --edge: max(0px, (100vw - var(--max)) / 2);
+    --max: 100vw; --vw: min(100vw, var(--max)); --edge: max(0px, (100vw - var(--max)) / 2);
     --size: max(14px, calc(var(--vw) * .0116));
     --lh: 1.02;                       /* tight, like Readymag */
     --step: calc(var(--size) * var(--lh) * 2);   /* vertical rhythm: 2 lines */

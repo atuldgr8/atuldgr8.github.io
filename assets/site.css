@@ -2,9 +2,10 @@
    one typeface, one size, colour does the hierarchy. */
 :root {
   --fg: #000; --bg: #fff; --mute: #909090; --faint: #d0d0d0; --ghost: #f2f2f2;
-  /* everything (type, pictures, spacing) grows with the window up to 1800px wide; past that the page sits
-     in an 1800px frame in the middle (--edge is the empty space on each side). Sizes: see TYPE.md */
-  --max: 1800px;
+  /* the frame (name, top bar, side nav, gutters) always fills the window and grows with it. The case-study
+     body doesn't: it gives up columns as the window widens (--n below), so its text stays a readable size.
+     Sizes: see TYPE.md */
+  --max: 100vw;
   --vw: min(100vw, var(--max));
   --edge: max(0px, (100vw - var(--max)) / 2);
   --size: max(14px, calc(var(--vw) * .0116));
@@ -218,18 +219,25 @@ a.lnk { display: block; width: 100%; height: 100%; color: inherit; text-decorati
 :root {
   --side-w: calc(var(--vw) * .22 + var(--edge));
   --colw: calc((var(--vw) - 2 * var(--gutter) - 11 * var(--gap)) / 12);    /* one column of the top bar's grid */
-  --cu: calc((9 * var(--colw) + 8 * var(--gap)) / 936);                     /* one page unit when the content fills columns 4-12 */
+  /* the case-study body ends on column 12 (under "resume") and spans --n columns:
+     9 (cols 4-12) below 1900px wide, 8 (5-12) up to 2199, 7 (6-12) from 2200. Body text stays about 13-20px. */
+  --n: 9;
+  --cu: calc((var(--n) * var(--colw) + (var(--n) - 1) * var(--gap)) / 936);   /* one page unit of the body */
 }
+@media (min-width: 1900px) { :root { --n: 8; } }
+@media (min-width: 2200px) { :root { --n: 7; } }
 body.has-side .stage { margin-left: var(--side-w); }
 .stage { margin-right: var(--edge); }
-/* laptops and up: the page's content (x 32 to 968) lines up with the top bar's columns 4 to 12,
+/* laptops and up: the page's content (x 32 to 968) spans the top bar's last --n columns,
    so its left edge sits on a column and its right edge on the same line as "resume" */
 @media (min-width: 1200px) {
-  body.has-side .stage { margin-left: calc(var(--gx) + 3 * (var(--colw) + var(--gap)) - 32 * var(--cu)); width: calc(1000 * var(--cu)); margin-right: 0; }
+  body.has-side .stage { margin-left: calc(var(--gx) + (12 - var(--n)) * (var(--colw) + var(--gap)) - 32 * var(--cu)); width: calc(1000 * var(--cu)); margin-right: 0; }
   body.has-side .next { margin-left: 0; }
   body.has-side .next span { grid-column: 4 / span 2; }
   body.has-side .next a { grid-column: 6 / span 7; }
 }
+@media (min-width: 1900px) { body.has-side .next span { grid-column: 5 / span 2; } body.has-side .next a { grid-column: 7 / span 6; } }
+@media (min-width: 2200px) { body.has-side .next span { grid-column: 6 / span 2; } body.has-side .next a { grid-column: 8 / span 5; } }
 body.has-side .cv { --tk: calc(.85 / (1 - .22)); }
 nav.side {
   position: fixed; left: var(--gx); bottom: var(--gutter); z-index: 45;
