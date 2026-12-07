@@ -91,10 +91,38 @@ input[type=range]{width:100%;accent-color:var(--tomato)}
 .tl-row.done .card{opacity:.6}
 .pill{font-size:11px;font-weight:500;padding:3px 8px;border-radius:999px;background:var(--stem-soft);color:var(--stem);white-space:nowrap}
 .pill.red{background:#fff;color:var(--tomato-deep)}
-.glabel{position:absolute;left:12px;top:10px;background:var(--ink);color:#fff;font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;opacity:0;pointer-events:none}
+.glabel{position:absolute;left:12px;top:10px;z-index:2;background:var(--ink);color:#fff;font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;opacity:0;pointer-events:none}
 .side{display:flex;flex-direction:column;gap:16px;min-width:0}
 .cubebox{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:10px 14px 16px;display:flex;flex-direction:column;align-items:center;gap:6px}
-#cube3d{width:100%;height:290px;position:relative;touch-action:pan-y}
+#cube3d{width:100%;height:400px;position:relative;background:#F2E3D9;border-radius:20px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+@media (max-width:780px){#cube3d{height:320px}}
+.cue{position:absolute;left:50%;bottom:12px;transform:translate(-50%,6px);max-width:calc(100% - 24px);width:max-content;background:var(--ink);color:#fff;font-size:13px;line-height:1.35;padding:8px 14px;border-radius:999px;display:flex;gap:9px;align-items:center;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s var(--ease)}
+.cue.on{opacity:1;transform:translate(-50%,0)}
+.cue b{color:#FFB4A3;font-size:15px;line-height:1}
+.holdring{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .15s ease;background:conic-gradient(var(--tomato) calc(var(--p,0)*360deg),rgba(43,21,16,.12) 0);-webkit-mask:radial-gradient(circle,transparent 24px,#000 25px);mask:radial-gradient(circle,transparent 24px,#000 25px)}
+.holdring.on{opacity:1}
+.tline{width:100%;display:flex;gap:10px;align-items:center;padding:4px 2px 0}
+.tline[hidden]{display:none}
+.segs{flex:1;display:flex;gap:3px}
+.segs span{height:26px;border-radius:8px;background:var(--line);font-size:11px;font-weight:500;color:var(--ink-soft);display:grid;place-items:center;overflow:hidden;white-space:nowrap}
+.segs span.past{background:#E9CFC5}
+.segs span.on{background:var(--tomato);color:#fff}
+#skip{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:12px;font-weight:500;white-space:nowrap;transition:transform .16s var(--ease)}
+#skip:active{transform:scale(.97)}#skip:disabled{opacity:.4}
+.volctl{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;background:var(--card);padding:3px;font-size:13px;font-weight:500}
+.volctl button{width:28px;height:28px;border-radius:50%;border:0;background:var(--paper);font-size:16px;line-height:1;transition:transform .16s var(--ease)}
+.volctl button:active{transform:scale(.94)}
+.cheat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 16px}
+.cheat summary{cursor:pointer;font-weight:500;font-size:14px}
+.cheat summary span{font-weight:400;color:var(--ink-soft)}
+.cheat table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+.cheat th{text-align:left;font-size:11px;font-weight:500;color:var(--ink-soft);padding:4px 6px}
+.cheat td{padding:7px 6px;border-top:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}
+.cheat td b{display:block;color:var(--ink);font-weight:500}
+.cheat td span{font-size:12px}
+.cheat tr.now td{background:var(--tomato-soft)}
+.cheat tr.now td:first-child{border-radius:8px 0 0 8px}.cheat tr.now td:last-child{border-radius:0 8px 8px 0}
+.cheat kbd{font-family:inherit;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:1px 6px;background:var(--paper);white-space:nowrap}
 #cube3d canvas{display:block}
 .cubestate{font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
 .hint{font-size:12px;color:var(--ink-soft);margin:0}
@@ -126,18 +154,26 @@ input[type=range]{width:100%;accent-color:var(--tomato)}
     </div></div>
     <div class="side">
       <div class="cubebox">
-        <div id="cube3d" aria-label="3D model of the Tomatone cube"></div>
+        <div id="cube3d" aria-label="3D desk with the Tomatone cube. Drag the cube, click its button, the phone or the dock.">
+          <div class="cue" id="cue" aria-live="polite"></div>
+          <div class="holdring" id="holdring" aria-hidden="true"><i></i><em></em></div>
+        </div>
         <div class="cubestate" id="cubestate">Docked</div>
-        <p class="hint" id="hint"></p>
+        <div class="tline" id="tline" hidden>
+          <div class="segs"><span data-ph="0" style="flex:1">Prep</span><span data-ph="1" style="flex:6">Simmer</span><span data-ph="2" style="flex:2.5">Boil</span><span data-ph="3" style="flex:1.3">Plate</span></div>
+          <button id="skip" title="Demo only: speeds up time">Skip ahead ›</button>
+        </div>
       </div>
-      <div class="gestures" id="gestures"></div>
       <div class="caption" id="caption" aria-live="polite">Tap the juice box to open the app.</div>
       <div class="util">
         <button id="restartBtn">Restart prototype</button>
         <button id="soundBtn">Sound demo: off</button>
-        <button id="silentBtn">Double-press button: silent mode</button>
-        <button id="volBtn">Spin flat: volume <span class="num" id="vol">6</span></button>
+        <span class="volctl" title="Stands in for spinning the cube flat"><button id="volDn" aria-label="Volume down">−</button><span>Volume <span class="num" id="vol">6</span></span><button id="volUp" aria-label="Volume up">+</button></span>
       </div>
+      <details class="cheat" id="cheat"><summary>All gestures <span>and how to do them here</span></summary>
+        <table><thead><tr><th>On the cube</th><th>In this prototype</th><th>Key</th></tr></thead><tbody id="cheatRows"></tbody></table>
+        <p class="sub">Highlighted gestures do something right now.</p>
+      </details>
     </div>
   </div>
 </div>
@@ -164,7 +200,7 @@ const J=[
 ];
 const STEPS=['Onboard','Kitchen','Pantry','Setup','Prep','Simmer','Boil','Plate','Notebook'];
 const PH=['Prep','Simmer','Boil'],PHV=['Prepping','Simmering','Boiling'],TOM=['#93B23F','#EE8F2A','#E0391F'],HEAT=['Low','Medium','High'],BPM=[64,70,96];
-const fresh=()=>({cooking:false,s:'splash',paired:false,music:true,cal:false,m:90,heat:2,ph:0,rev:false,g:70,jar:0,from:'kitchen',seeds:['Rain on tin roofs','Late library'],sound:S0.sound,silent:false,vol:6,dip:false,nudge:true,hide:true,guessFirst:true,pairStage:0,guide:false,_r:false});
+const fresh=()=>({cooking:false,s:'splash',paired:false,music:true,cal:false,m:90,heat:2,ph:0,rev:false,g:70,jar:0,from:'kitchen',seeds:['Rain on tin roofs','Late library'],sound:S0.sound,silent:false,vol:6,dip:false,nudge:true,hide:true,guessFirst:true,pairStage:0,guide:false,_r:false,done:{}});
 const S0={sound:false};let S=fresh();
 const HIST=[{t:'Reading',a:45,g:40},{t:'Lab report',a:120,g:90},{t:'Problem set',a:60,g:52}];
 const fmt=m=>{const h=Math.floor(m/60),r=m%60;return ((h?h+' h ':'')+(r?r+' min':'')).trim()||'0 min';};
@@ -181,43 +217,64 @@ function startBeat(){stopBeat();const ms=60000/bpm();beatTimer=setInterval(()=>{
 function stopBeat(){if(beatTimer)clearInterval(beatTimer);beatTimer=null;}
 function chimes(n){let t=0,gap=420;for(let i=0;i<n;i++){setTimeout(()=>blip(880+i*30,0.35,0.18),t);t+=gap;gap*=0.85;}}
 
-/* ---------- 3D cube ---------- */
-const C3={ok:false,tl:null,lift:0,fz:0};
+/* ---------- 3D desk + cube (direct manipulation) ---------- */
+const C3={ok:false,tl:null,lift:0,drag:{rx:0,rz:0,py:0},dv:{rx:0,rz:0,py:0},x:-2.55,z:0.35,phoneUp:0,idle:0,hold:null};
+const DOCK=[-2.55,0.35];
+let D=null,DIRECT=false,lastClick=0,clickTimer=null,btnClicks=0,btnTimer=null;
 function init3D(){
  const host=$('cube3d');
- if(!window.THREE){host.innerHTML='<p class="sub" style="padding:40px 0;text-align:center">The 3D view could not load. The gesture buttons still work.</p>';return;}
- const W=()=>host.clientWidth,H=290;
- const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(W(),H);r.outputEncoding=THREE.sRGBEncoding;host.appendChild(r.domElement);
+ if(!window.THREE){host.insertAdjacentHTML('afterbegin','<p class="sub" style="padding:40px 0;text-align:center">The 3D view could not load. Use the keyboard shortcuts in the cheat sheet.</p>');return;}
+ const W=()=>host.clientWidth,H=()=>host.clientHeight;
+ const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(W(),H());r.outputEncoding=THREE.sRGBEncoding;host.prepend(r.domElement);
  const scene=new THREE.Scene();
- const cam=new THREE.PerspectiveCamera(28,W()/H,0.1,100);cam.position.set(4.4,3.1,6.4);cam.lookAt(0,0.15,0);
+ const cam=new THREE.PerspectiveCamera(30,W()/H(),0.1,100);cam.position.set(0,4.6,9.2);cam.lookAt(0,-0.35,0);
  scene.add(new THREE.HemisphereLight(0xfff4ee,0x7a4436,0.95));
  const d1=new THREE.DirectionalLight(0xffffff,0.85);d1.position.set(3,6,5);scene.add(d1);
  const d2=new THREE.DirectionalLight(0xffd9cc,0.35);d2.position.set(-5,2,-1);scene.add(d2);
- const sc=document.createElement('canvas');sc.width=sc.height=128;const sg=sc.getContext('2d');const grd=sg.createRadialGradient(64,64,4,64,64,62);grd.addColorStop(0,'rgba(43,21,16,.32)');grd.addColorStop(1,'rgba(43,21,16,0)');sg.fillStyle=grd;sg.fillRect(0,0,128,128);
- const shadow=new THREE.Mesh(new THREE.PlaneGeometry(3.8,3.8),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc),transparent:true,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.position.y=-1.2;scene.add(shadow);
- shadow.position.y=-1.02;
+ const lin=h=>new THREE.Color(h).convertSRGBToLinear();
+ const radial=(inner,outer,mid)=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');const gr=g.createRadialGradient(128,128,8,128,128,126);gr.addColorStop(0,inner);if(mid)gr.addColorStop(mid,inner);gr.addColorStop(1,outer);g.fillStyle=gr;g.fillRect(0,0,256,256);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t;};
+ // desk
+ const desk=new THREE.Mesh(new THREE.PlaneGeometry(120,120),new THREE.MeshBasicMaterial({color:lin(0xF2E3D9),depthWrite:false}));
+ desk.rotation.x=-Math.PI/2;desk.position.y=-1.03;desk.userData.kind='desk';scene.add(desk);
+ // dock
+ const dock=new THREE.Group();dock.userData.kind='dock';dock.position.set(DOCK[0],-1.0,DOCK[1]);
+ const dockTop=new THREE.Mesh(new THREE.CylinderGeometry(1.28,1.36,0.08,56),new THREE.MeshStandardMaterial({color:lin(0xF6E9E1),roughness:0.7}));dock.add(dockTop);
+ const dockRing=new THREE.Mesh(new THREE.TorusGeometry(1.3,0.035,8,64),new THREE.MeshStandardMaterial({color:lin(0x66702B),roughness:0.6}));dockRing.rotation.x=Math.PI/2;dockRing.position.y=0.045;dock.add(dockRing);
+ scene.add(dock);
+ // landing ring (set it down)
+ const landMat=new THREE.MeshBasicMaterial({color:lin(0xE0391F),transparent:true,opacity:0,depthWrite:false});
+ const land=new THREE.Mesh(new THREE.RingGeometry(1.5,1.68,72),landMat);land.rotation.x=-Math.PI/2;land.position.set(0,-1.015,0);scene.add(land);
+ const landHit=new THREE.Mesh(new THREE.CircleGeometry(2.1,40),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));landHit.rotation.x=-Math.PI/2;landHit.position.set(0,-1.01,0);landHit.userData.kind='land';scene.add(landHit);
+ // Ira's phone on the desk
+ const phone=new THREE.Group();phone.userData.kind='phone';
+ const rs=(w,h,rr)=>{const s=new THREE.Shape();s.moveTo(-w+rr,-h);s.lineTo(w-rr,-h);s.quadraticCurveTo(w,-h,w,-h+rr);s.lineTo(w,h-rr);s.quadraticCurveTo(w,h,w-rr,h);s.lineTo(-w+rr,h);s.quadraticCurveTo(-w,h,-w,h-rr);s.lineTo(-w,-h+rr);s.quadraticCurveTo(-w,-h,-w+rr,-h);return s;};
+ const pb=new THREE.Mesh(new THREE.ExtrudeGeometry(rs(0.52,1.02,0.16),{depth:0.09,bevelEnabled:false,curveSegments:12}),new THREE.MeshStandardMaterial({color:lin(0x2B1510),roughness:0.4}));
+ const scrMat=new THREE.MeshStandardMaterial({color:lin(0x3A2520),roughness:0.25,emissive:0x000000});
+ const ps=new THREE.Mesh(new THREE.ShapeGeometry(rs(0.46,0.95,0.12)),scrMat);ps.position.z=0.091;
+ const pin=new THREE.Group();pin.add(pb,ps);pin.rotation.x=-Math.PI/2;phone.add(pin);
+ phone.position.set(2.7,-1.02,0.55);phone.rotation.y=-0.35;scene.add(phone);
+ // shadow
+ const shadow=new THREE.Mesh(new THREE.PlaneGeometry(3.8,3.8),new THREE.MeshBasicMaterial({map:radial('rgba(43,21,16,.32)','rgba(43,21,16,0)'),transparent:true,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.position.y=-0.95;scene.add(shadow);
+ // cube
  const root=new THREE.Group();scene.add(root);
  const pivot=new THREE.Group();root.add(pivot);
- const body=new THREE.Group();pivot.add(body);
- const red=new THREE.MeshStandardMaterial({color:new THREE.Color(0xe0391f).convertSRGBToLinear(),roughness:0.66,metalness:0});
- const s=0.82,rr=0.3,sh=new THREE.Shape();
- sh.moveTo(-s+rr,-s);sh.lineTo(s-rr,-s);sh.quadraticCurveTo(s,-s,s,-s+rr);sh.lineTo(s,s-rr);sh.quadraticCurveTo(s,s,s-rr,s);sh.lineTo(-s+rr,s);sh.quadraticCurveTo(-s,s,-s,s-rr);sh.lineTo(-s,-s+rr);sh.quadraticCurveTo(-s,-s,-s+rr,-s);
- const g=new THREE.ExtrudeGeometry(sh,{depth:1.64,bevelEnabled:true,bevelSize:0.18,bevelThickness:0.18,bevelSegments:8,curveSegments:24});g.translate(0,0,-0.82);
+ const body=new THREE.Group();body.userData.kind='cube';pivot.add(body);
+ const red=new THREE.MeshStandardMaterial({color:lin(0xe0391f),roughness:0.66,metalness:0});
+ const g=new THREE.ExtrudeGeometry(rs(0.82,0.82,0.3),{depth:1.64,bevelEnabled:true,bevelSize:0.18,bevelThickness:0.18,bevelSegments:8,curveSegments:24});g.translate(0,0,-0.82);
  body.add(new THREE.Mesh(g,red));
  const gc=document.createElement('canvas');gc.width=gc.height=512;const gx=gc.getContext('2d');
  gx.fillStyle='#C42F18';const R=60;gx.beginPath();gx.moveTo(R,0);gx.arcTo(512,0,512,512,R);gx.arcTo(512,512,0,512,R);gx.arcTo(0,512,0,0,R);gx.arcTo(0,0,512,0,R);gx.fill();
  gx.fillStyle='#2B1510';for(let y=0;y<14;y++)for(let x=0;x<14;x++){gx.beginPath();gx.arc(52+x*31.4,52+y*31.4,7.5,0,Math.PI*2);gx.fill();}
  const gTex=new THREE.CanvasTexture(gc);gTex.encoding=THREE.sRGBEncoding;
  const grille=new THREE.Mesh(new THREE.PlaneGeometry(1.42,1.42),new THREE.MeshStandardMaterial({map:gTex,transparent:true,roughness:0.8}));grille.position.set(0,0.04,1.003);body.add(grille);
- const btnMat=new THREE.MeshStandardMaterial({color:new THREE.Color(0x8a8a45).convertSRGBToLinear(),roughness:0.5,emissive:0x000000});
- const btn=new THREE.Mesh(new THREE.CylinderGeometry(0.22,0.22,0.1,40),btnMat);btn.position.y=1.03;body.add(btn);
+ const btnMat=new THREE.MeshStandardMaterial({color:lin(0x8a8a45),roughness:0.5,emissive:0x000000});
+ const btn=new THREE.Mesh(new THREE.CylinderGeometry(0.24,0.24,0.1,40),btnMat);btn.position.y=1.03;btn.userData.kind='btn';body.add(btn);
  const lab=document.createElement('div');lab.className='glabel';host.appendChild(lab);
- Object.assign(C3,{ok:true,r,scene,cam,root,pivot,body,grille,btn,btnMat,shadow,host,W,H,lab});
+ Object.assign(C3,{ok:true,r,scene,cam,root,pivot,body,grille,btn,btnMat,shadow,host,W,H,lab,land,landMat,phone,scrMat,dock});
  setEdge(0,0);
- addEventListener('resize',()=>{r.setSize(W(),H);cam.aspect=W()/H;cam.updateProjectionMatrix();});
- let lx=null,dir=0,flips=[];
- host.addEventListener('pointermove',e=>{if(lx===null){lx=e.clientX;return;}const dx=e.clientX-lx;lx=e.clientX;if(Math.abs(dx)<3)return;const nd=Math.sign(dx);const now=performance.now();if(nd!==dir){dir=nd;flips.push(now);flips=flips.filter(t=>now-t<700);if(flips.length>=4){flips=[];const i=G.findIndex(x=>x[0]==='Shake');if(i>-1)runG(i);}}});
- host.addEventListener('pointerleave',()=>{lx=null;flips=[];});
+ const fit=()=>{r.setSize(W(),H());cam.aspect=W()/H();cam.position.z=W()/H()<1.2?12.5:9.2;cam.updateProjectionMatrix();};
+ addEventListener('resize',fit);fit();
+ bindCube(r.domElement,[body,btn,phone,dock,landHit,desk]);
  requestAnimationFrame(loop);
 }
 const easeIO=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
@@ -226,7 +283,7 @@ const GL={fwd:'Rock forward',back:'Rock back',left:'Tilt left',right:'Tilt right
 function showLabel(t){if(!C3.ok)return;const l=C3.lab;l.textContent=t;l.getAnimations().forEach(a=>a.cancel());l.animate([{opacity:0,transform:'translateY(-4px)'},{opacity:1,transform:'none',offset:.12},{opacity:1,transform:'none',offset:.85},{opacity:0}],{duration:1800,easing:'ease-out',fill:'forwards'});}
 function cubeAnim(kind){
  const P=Math.PI,K={
-  fwd:[[{},{rx:0.36},{}],700,[0,1]],back:[[{},{rx:-0.36},{}],700,[0,-1]],
+  fwd:[[{},{rx:-0.36},{}],700,[0,-1]],back:[[{},{rx:0.36},{}],700,[0,1]],
   left:[[{},{rz:0.3},{}],700,[-1,0]],right:[[{},{rz:-0.3},{}],700,[1,0]],
   shake:[[{},{px:-0.22,rz2:0.06},{px:0.2,rz2:-0.06},{px:-0.16,rz2:0.05},{px:0.12,rz2:-0.04},{px:-0.06},{}],620,[0,0]],
   tap:[[{},{bp:1,sc:0.98},{},{bp:1,sc:0.98},{}],520,[0,0]],
@@ -236,9 +293,74 @@ function cubeAnim(kind){
   down:[[{py:0.5},{py:-0.02},{}],520,[0,0]],
   flip:[[{},{fz:P},{fz:P},{fz:P},{fz:2*P}],2200,[0,0]]}[kind];
  if(!K||!C3.ok)return;showLabel(GL[kind]||'');
+ if(DIRECT&&['fwd','back','left','right'].includes(kind))return;
  if(!C3.tl||C3.tl.done)setEdge(K[2][0],K[2][1]);
  C3.tl={f:K[0],d:reduce?Math.min(K[1],240):K[1],t0:performance.now(),kind};
 }
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const docked=()=>!['setup','live','plate'].includes(S.s)&&!S.cooking;
+const idleStates=['kitchen','pantry','newjar','notebook','settings'];
+function act(label){const L=gestures(),i=L.findIndex(g=>g[0]===label);if(i<0)return false;G=L;runG(i);return true;}
+
+function bindCube(cv,targets){
+ const ray=new THREE.Raycaster(),pt=new THREE.Vector2();
+ const pick=e=>{const b=cv.getBoundingClientRect();pt.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);ray.setFromCamera(pt,C3.cam);
+  for(const h of ray.intersectObjects(targets,true)){let o=h.object;while(o&&!o.userData.kind)o=o.parent;if(!o)continue;const k=o.userData.kind;if(k==='land'&&S.s!=='setup')continue;if(k==='desk')continue;return k;}return null;};
+ cv.addEventListener('pointermove',e=>{
+  if(!D){const k=pick(e);cv.style.cursor=k==='cube'?'grab':k?'pointer':'default';return;}
+  if(D.type!=='cube'||D.done)return;
+  const dx=e.clientX-D.x0,dy=e.clientY-D.y0;D.moved=Math.max(D.moved,Math.abs(dx)+Math.abs(dy));
+  const ddx=e.clientX-D.lx;D.lx=e.clientX;
+  if(Math.abs(ddx)>3){const nd=Math.sign(ddx),now=performance.now();if(nd!==D.dir){D.dir=nd;D.flips.push(now);D.flips=D.flips.filter(t=>now-t<650);
+   if(D.flips.length>=5&&S.s==='live'){D.done=true;C3.drag={rx:0,rz:0,py:0};DIRECT=false;act('Shake');done('shake');return;}}}
+  if(idleStates.includes(S.s)){C3.drag.py=clamp(-dy*0.007,0,0.75);if(-dy>70){D.done=true;C3.drag.py=0;act('Lift the cube');done('lift');}return;}
+  if(S.s==='setup'){
+   setEdge(0,dy<0?-1:1);C3.drag.rx=clamp(dy*0.006,-0.42,0.42);
+   const steps=Math.trunc(-dy/34);DIRECT=true;
+   while(D.rock<steps){act('Rock forward');D.rock++;done('rock');}
+   while(D.rock>steps){act('Rock back');D.rock--;done('rock');}
+   DIRECT=false;return;}
+  if(S.s==='live'){
+   if(dy>12&&dy>Math.abs(dx)){setEdge(0,1);C3.drag.rz=0;C3.drag.rx=clamp(dy*0.0075,0,1.35);}
+   else{setEdge(dx<0?-1:1,0);C3.drag.rx=0;C3.drag.rz=clamp(-dx*0.0045,-0.34,0.34);}
+  }
+ });
+ cv.addEventListener('pointerdown',e=>{
+  const k=pick(e);if(!k)return;e.preventDefault();cv.setPointerCapture(e.pointerId);C3.idle=performance.now();
+  if(k==='btn'){D={type:'btn',t0:performance.now(),fired2:false,fired5:false};C3.hold=D;return;}
+  if(k==='cube'){C3.tl=null;D={type:'cube',x0:e.clientX,y0:e.clientY,lx:e.clientX,dir:0,flips:[],moved:0,rock:0,done:false};cv.style.cursor='grabbing';
+   if(['splash','onboard','pair'].includes(S.s)&&!(S.s==='pair'&&S.pairStage===2))say('Pair it first: press and hold the olive button on top.');return;}
+  D=null;
+  if(k==='phone'){if(S.s==='live'){C3.phoneT=performance.now();act('Pick up phone');done('phone');}else say('Ira\'s own phone. Pick it up during a session to see what happens.');}
+  if(k==='dock'){if(S.s==='plate'){act('Put it on the dock');done('dock');}else if(S.s==='live')say('The dock is for after the session. Flip the cube over to end early.');else say('The dock charges the cube. Drag the cube up off it to start a session.');}
+  if(k==='land'&&S.s==='setup'){act('Set it down');done('down');}
+ });
+ const up=e=>{
+  if(!D)return;const d=D;D=null;cv.style.cursor='grab';C3.hold=null;
+  if(d.type==='btn'){const dur=performance.now()-d.t0;
+   if(dur<350){btnClicks++;clearTimeout(btnTimer);
+    if(btnClicks>=2){btnClicks=0;toggleSilent();done('silent');}
+    else btnTimer=setTimeout(()=>{btnClicks=0;showLabel('Press');say('One press does nothing. Hold it for 5 s to pair, or double-press for silent mode.');},380);}
+   else if(!d.fired5&&dur<2000)say('Keep holding: 2 s turns it on or off, 5 s pairs.');
+   return;}
+  if(d.type!=='cube'||d.done){C3.drag={rx:0,rz:0,py:0};return;}
+  const dx=d.lx-d.x0,dy=(e.clientY||d.y0)-d.y0;
+  if(d.moved<6){const now=performance.now();
+   if(now-lastClick<380){clearTimeout(clickTimer);lastClick=0;if(act('Double tap'))done('tap');}
+   else{lastClick=now;clickTimer=setTimeout(()=>{say(nextHint()?.[1]||'Drag the cube to use it.');},400);}
+   C3.drag={rx:0,rz:0,py:0};return;}
+  if(S.s==='live'){
+   if(C3.drag.rx>1.0){C3.drag={rx:0,rz:0,py:0};act('Flip over');done('flip');return;}
+   if(Math.abs(C3.drag.rz)>0.22){const L=C3.drag.rz>0;DIRECT=true;act(L?'Tilt left':'Tilt right');DIRECT=false;done('tilt');}
+   else if(C3.drag.rx>0.2)say('Drag further down to flip it over and end early.');
+  }
+  if(idleStates.includes(S.s)&&-dy>10)say('Lift it higher: drag the cube right up off the dock.');
+  C3.drag={rx:0,rz:0,py:0};
+ };
+ cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+}
+function toggleSilent(){S.silent=!S.silent;cubeAnim('silent');cubeState();say(S.silent?'Double-pressed: silent mode. The same curve now arrives as vibrations that quicken.':'Double-pressed again: sound is back.');}
+
 function loop(now){
  const {root,pivot,body,grille,btn,btnMat,shadow}=C3;
  let v={rx:0,ry:0,rz:0,rz2:0,px:0,py:0,sc:1,fz:0,bp:0};
@@ -246,22 +368,99 @@ function loop(now){
   for(const k in v){const def=k==='sc'?1:0,a=f[i][k]??def,b=f[i+1][k]??def;v[k]=a+(b-a)*e;}
   if(reduce)for(const k of ['rx','rz','rz2','px','fz'])v[k]=0;
   if(p>=1){if(C3.tl.kind==='spin')C3.spin=(C3.spin||0)+Math.PI/2;C3.tl=null;}}
- const target=S.s==='setup'?0.5:0;C3.lift+=(target-C3.lift)*0.1;
+ // direct drag, eased
+ const k=D&&D.type==='cube'?0.35:0.18;for(const q of ['rx','rz','py'])C3.dv[q]+=(C3.drag[q]-C3.dv[q])*k;
+ // idle nudge towards the next gesture
+ let nx=0,nrx=0,nrz=0;const h=nextHint();
+ if(!D&&!C3.tl&&!reduce&&h&&now-C3.idle>2500){const ph=((now-C3.idle)%2600)/2600,pul=ph<.3?Math.sin(ph/.3*Math.PI):0;
+  if(h[2]==='up')nx=pul*0.12;if(h[2]==='ud')nrx=-pul*0.08;if(h[2]==='lr')nrz=pul*0.07;if(h[2]==='down')nrx=pul*0.1;}
+ const target=S.s==='setup'?0.8:0;C3.lift+=(target-C3.lift)*0.1;
+ const home=docked()?DOCK:[0,0];C3.x+=(home[0]-C3.x)*0.08;C3.z+=(home[1]-C3.z)*0.08;
+ const onDock=Math.max(0,1-Math.hypot(C3.x-DOCK[0],C3.z-DOCK[1])/1.2)*0.08;
  const live=S.s==='live'||S.cooking;let beat=0;
  if(live){const ms=60000/bpm();beat=Math.exp(-((now%ms)/ms)*6);}
- root.position.set(v.px+(live&&S.silent&&!reduce?Math.sin(now*0.09)*0.015*beat:0),C3.lift+v.py,0);
+ const py=C3.lift+v.py+C3.dv.py+nx+onDock;
+ root.position.set(C3.x+v.px+(live&&S.silent&&!reduce?Math.sin(now*0.09)*0.015*beat:0),py,C3.z);
  root.rotation.set(0,(C3.spin||0)+v.ry,v.rz2);
- pivot.rotation.set(v.rx,0,v.rz);root.scale.setScalar(v.sc);body.rotation.x=v.fz;
- btn.position.y=1.03-v.bp*0.05;
+ pivot.rotation.set(v.rx+C3.dv.rx+nrx,0,v.rz+C3.dv.rz+nrz);root.scale.setScalar(v.sc);body.rotation.x=v.fz;
+ let hp=0;if(C3.hold){hp=(now-C3.hold.t0)/1000;holdTick(hp);}
+ btn.position.y=1.03-(C3.hold?1:v.bp)*0.05;
  grille.scale.setScalar(live&&!S.silent&&!reduce?1+beat*0.025:1);
- const blink=(S.s==='onboard'&&!S.paired)||S.pairStage===1;btnMat.emissive.setRGB(blink?0.25*(0.5+0.5*Math.sin(now/180)):0,blink?0.3*(0.5+0.5*Math.sin(now/180)):0,0);
- const ss=1-C3.lift*0.35;shadow.scale.set(ss,ss,1);shadow.material.opacity=1-C3.lift*0.6;
+ const blink=((S.s==='onboard'&&!S.paired)||(S.s==='pair'&&S.pairStage<2))&&!C3.hold;const bl=blink?0.5+0.5*Math.sin(now/180):0;btnMat.emissive.setRGB(0.25*bl,0.3*bl,0);
+ C3.land.visible=S.s==='setup';C3.landMat.opacity=0.6+0.3*Math.sin(now/260);
+ const pu=C3.phoneT&&now-C3.phoneT<2600?Math.sin(Math.min((now-C3.phoneT)/2600,1)*Math.PI):0;
+ C3.phone.position.y=-1.02+pu*0.9;C3.phone.rotation.x=pu*0.9;C3.scrMat.emissive.setRGB(pu*0.5,pu*0.45,pu*0.42);
+ shadow.position.set(root.position.x,-0.95+onDock,root.position.z);const ss=1-(py)*0.4;shadow.scale.set(ss,ss,1);shadow.material.opacity=1-py*0.6;
+ // ring overlay follows the button
+ const rg=$('holdring');if(rg){if(C3.hold){const p=new THREE.Vector3();btn.getWorldPosition(p);p.project(C3.cam);rg.style.left=((p.x+1)/2*C3.W())+'px';rg.style.top=((1-p.y)/2*C3.H())+'px';rg.style.setProperty('--p',Math.min(hp/5,1));rg.classList.add('on');}else rg.classList.remove('on');}
  C3.r.render(C3.scene,C3.cam);requestAnimationFrame(loop);
 }
+function holdTick(s){const d=C3.hold;
+ if(s>=2&&!d.fired2){d.fired2=true;showLabel('2 s');say(['onboard','pair'].includes(S.s)?'2 s would turn it on or off. Keep holding to pair.':'Held 2 s: this turns the cube on or off. Not simulated here, so it stays on.');}
+ if(s>=5&&!d.fired5){d.fired5=true;if(!act('Hold button 5 s')){showLabel('5 s');say('5 s puts it in pairing mode. It is already paired.');}done('hold');}
+}
+
+/* ---------- hints, cheat sheet, timeline, keys ---------- */
+const HINTS={
+ onboard:[['hold','Press and hold the olive button on top for 5 seconds to pair it','btn']],
+ pair:[['hold','Press and hold the olive button for 5 seconds','btn']],
+ idle:[['lift','Drag the cube up off its dock to start a session','up']],
+ setup:[['rock','Drag up or down to rock it: up adds 5 min, down takes 5 off','ud'],['tap','Double-click the cube to hear the total as chimes',null],['down','Click the red ring on the desk to set the cube down and start',null]],
+ live:[['phone','Click the phone on the desk, as if Ira picked it up',null],['tilt','Drag the cube sideways to tilt it: less or more heat','lr'],['shake','Wiggle the cube quickly from side to side to swap your music',null],['tap','Double-click the cube to hear the current pace',null],['flip','Drag the cube down hard to flip it over and end early','down']],
+ plate:[['dock','Make your guess on the phone, then click the dock to put the cube away',null]]
+};
+function hintSet(){if(S.s==='splash')return [];if(S.s==='onboard')return S.paired?[]:HINTS.onboard;if(S.s==='pair')return S.pairStage===0?HINTS.pair:[];if(idleStates.includes(S.s))return HINTS.idle;return HINTS[S.s]||[];}
+function nextHint(){const L=hintSet();S.done=S.done||{};const h=L.find(x=>!S.done[S.s+':'+x[0]]);if(h)return h;
+ if(S.s==='live')return ['','Skip ahead on the timeline when you are ready, or open the cheat sheet',null];return null;}
+function done(key){S.done=S.done||{};S.done[S.s+':'+key]=true;C3.idle=performance.now();renderCubeUI();}
+const ARW={up:'↑',ud:'↕',lr:'↔',down:'↓',btn:'●'};
+const CHEAT=[
+ ['lift','Lift','Wakes it and opens setup','Drag the cube up','L',()=>idleStates.includes(S.s)],
+ ['rock','Rock forward or back','Adds or takes off 5 minutes','Drag up or down while it is lifted','↑ ↓',()=>S.s==='setup'],
+ ['tap','Double tap','Chimes the total, or plays the current pace','Double-click the cube','T',()=>['setup','live'].includes(S.s)],
+ ['down','Set it down','Starts the session','Click the red ring on the desk','Enter',()=>S.s==='setup'],
+ ['tilt','Tilt left or right','Less or more heat','Drag sideways','← →',()=>S.s==='live'],
+ ['shake','Shake','Swaps to another jar of music','Wiggle it quickly side to side','S',()=>S.s==='live'],
+ ['flip','Flip over','Ends the session early','Drag it down hard','F',()=>S.s==='live'],
+ ['phone','Pick up your phone','The music dips, then comes back','Click the phone on the desk','P',()=>S.s==='live'],
+ ['dock','Put it on the dock','Charges it, goes quiet','Click the dock','D',()=>S.s==='plate'],
+ ['hold','Hold the button','2 s on or off, 5 s to pair','Press and hold the olive button','H',()=>S.s!=='splash'],
+ ['silent','Double press','Silent mode: the same curve as vibration','Double-click the olive button','M',()=>S.s!=='splash'],
+ ['spin','Spin it flat','Volume up or down','Volume buttons below','− +',()=>S.s!=='splash']
+];
+function renderCubeUI(){
+ const h=nextHint(),cue=$('cue');
+ if(cue){if(h){cue.innerHTML=(h[2]?`<b>${ARW[h[2]]}</b>`:'')+h[1];cue.classList.add('on');}else cue.classList.remove('on');}
+ const ch=$('cheatRows');if(ch)ch.innerHTML=CHEAT.map(c=>`<tr class="${c[5]()?'now':''}"><td><b>${c[1]}</b><span>${c[2]}</span></td><td>${c[3]}</td><td><kbd>${c[4]}</kbd></td></tr>`).join('');
+ const tl=$('tline');if(tl){const live=S.s==='live',pl=S.s==='plate';tl.hidden=!(live||pl);
+  const cur=pl?3:S.ph;tl.querySelectorAll('[data-ph]').forEach(el=>{const i=+el.dataset.ph;el.className=i<cur?'past':i===cur?'on':'';});
+  $('skip').disabled=!live;}
+}
+document.addEventListener('keydown',e=>{
+ if(e.metaKey||e.ctrlKey||e.altKey||e.target.closest('input,textarea,select,[role=slider],button,a,summary'))return;
+ const k=e.key,run=(lab,key)=>{if(act(lab)){if(key)done(key);e.preventDefault();}};
+ if(k==='l'||k==='L')run('Lift the cube','lift');
+ else if(k==='ArrowUp'&&S.s==='setup')run('Rock forward','rock');
+ else if(k==='ArrowDown'&&S.s==='setup')run('Rock back','rock');
+ else if(k==='ArrowLeft'&&S.s==='live')run('Tilt left','tilt');
+ else if(k==='ArrowRight'&&S.s==='live')run('Tilt right','tilt');
+ else if(k==='Enter'&&S.s==='setup')run('Set it down','down');
+ else if(k==='t'||k==='T')run('Double tap','tap');
+ else if(k==='s'||k==='S')run('Shake','shake');
+ else if(k==='f'||k==='F')run('Flip over','flip');
+ else if(k==='p'||k==='P'){if(S.s==='live')C3.phoneT=performance.now();run('Pick up phone','phone');}
+ else if(k==='d'||k==='D')run('Put it on the dock','dock');
+ else if(k==='h'||k==='H'){cubeAnim('hold');if(act('Hold button 5 s'))done('hold');}
+ else if(k==='m'||k==='M'){if(S.s!=='splash'){toggleSilent();done('silent');}}
+ else if(k==='n'||k==='N')run('Time passes');
+ else if(k==='-'||k==='_')setVol(-1);
+ else if(k==='+'||k==='=')setVol(1);
+});
+function setVol(d){S.vol=clamp(S.vol+d,0,10);$('vol').textContent=S.vol;cubeAnim('spin');say((d>0?'Spun clockwise':'Spun anticlockwise')+' on the desk. Volume '+S.vol+'.');}
+
 function cubeState(){
  const live=S.s==='live'||S.cooking;
  $('cubestate').textContent=live?(S.silent?'Silent · haptics':'Playing · '+PH[S.ph]):S.s==='setup'?'Lifted · setting time':S.s==='splash'||!S.paired?'Docked · not paired':'Docked';
- $('hint').textContent=live?'Tip: wiggle your mouse quickly over the cube to shake it.':'';
  if(live&&S.sound&&!S.silent)startBeat();else stopBeat();
 }
 
@@ -415,7 +614,7 @@ function gestures(){
  return [];
 }
 let G=[];
-function renderGestures(){G=gestures();$('gestures').innerHTML=G.length?G.map((g,i)=>`<button class="${g[3]?'main':''}" data-g="${i}">${g[0]}<span>${g[1]}</span></button>`).join(''):'<p class="sub">No cube action here. Use the phone.</p>';}
+function renderGestures(){G=gestures();renderCubeUI();}
 function runG(i){S._r=false;G[i][2]();if(!S._r){if(S.s==='setup'){updateDial();cubeState();}else render(false);}renderGestures();}
 
 function toast(t){const el=document.createElement('div');el.className='toast';el.textContent=t;$('screenEl').appendChild(el);if(!reduce)el.animate([{transform:'translateY(-110%)',opacity:0},{transform:'translateY(0)',opacity:1}],{duration:260,easing:'cubic-bezier(0.23,1,0.32,1)'});setTimeout(()=>{const a=el.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-30%)'}],{duration:160,easing:'ease-out',fill:'forwards'});a.onfinish=()=>el.remove();},2400);}
@@ -468,8 +667,8 @@ document.addEventListener('click',e=>{
  })[a.dataset.act]?.();
 });
 $('soundBtn').onclick=()=>{S.sound=S0.sound=!S.sound;if(S.sound)actx()?.resume();$('soundBtn').textContent='Sound demo: '+(S.sound?'on':'off');$('soundBtn').classList.toggle('on',S.sound);cubeState();say(S.sound?'Sound on. This is the pulse that sits under your music. It speeds up across the session, and Boil adds a soft tick.':'Sound off.');};
-$('silentBtn').onclick=()=>{S.silent=!S.silent;cubeAnim('silent');$('silentBtn').classList.toggle('on',S.silent);cubeState();say(S.silent?'Silent mode. The same curve arrives as vibrations that quicken.':'Sound mode back on.');};
-$('volBtn').onclick=()=>{S.vol=S.vol>=10?2:S.vol+2;$('vol').textContent=S.vol;cubeAnim('spin');say('Spun flat on the desk. Volume '+S.vol+'.');};
-$('restartBtn').onclick=()=>{stopBeat();S=fresh();$('silentBtn').classList.remove('on');document.getElementById('splash')?.remove();render(false);splash();say('Tap the juice box to open the app.');};
+$('volDn').onclick=()=>setVol(-1);$('volUp').onclick=()=>setVol(1);
+$('skip').onclick=()=>{act('Time passes');C3.idle=performance.now();};
+$('restartBtn').onclick=()=>{stopBeat();S=fresh();document.getElementById('splash')?.remove();render(false);splash();say('Tap the juice box to open the app.');};
 init3D();render(false);splash();
 </script>
