@@ -121,21 +121,51 @@ window.SideNav = (() => {
     };
     // section names that are words (not pictures or invisible markers) stay pinned level with the
     // top bar while you're in their section, and get pushed up when the next one arrives
+    // While a name is riding along with the top bar it is position:fixed, so the browser holds it still.
+    // (Moving it from the scroll event lands a frame late and makes it shake.) When the next section
+    // pushes it up, it goes back into the page at a fixed offset and simply scrolls away with it.
     const pins = edit ? [] : secs.filter(s => s.el && s.el._item.type === 'text');
+    const abs = el => { let x = 0, y = 0, n = el; while (n) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; } return { x, y }; };   // ignores transforms
+    const rest = el => { const a = abs(el), c = abs(cv); return { x: a.x - c.x, y: a.y - c.y }; };
+    const unfix = el => { if (!el._fixed) return; Object.assign(el.style, el._fixed); el._fixed = null; };
+    const measure = () => pins.forEach(s => { unfix(s.el); s.el.style.translate = ''; s.el._pin = 0; s.el._rest = rest(s.el); });
+    measure();
+    const restTopOf = el => el._rest ? cv.getBoundingClientRect().top + el._rest.y : restTop(el);
     const pin = () => {
       if (!pins.length) return;
       const flow = cv.classList.contains('flow');
       const bar = document.querySelector('.top a, .top span');
       const line = bar ? bar.getBoundingClientRect().top : 24;
-      const ends = secs.map(s => s.el ? restTop(s.el) : -Infinity);
+      const cr = cv.getBoundingClientRect();
+      const ends = secs.map(s => s.el ? restTopOf(s.el) : -Infinity);
+      pins.forEach(s => { if (!s.el._fixed) s.el._rest = rest(s.el); });   // fresh while it sits in the page
+      const ends2 = secs.map(s => s.el ? restTopOf(s.el) : -Infinity);
+      ends.splice(0, ends.length, ...ends2);
       pins.forEach(s => {
-        const el = s.el, top = restTop(el), i = secs.indexOf(s);
+        const el = s.el, top = restTopOf(el), i = secs.indexOf(s);
         const next = ends.slice(i + 1).find(t => t > top);
-        const room = (next == null ? cv.getBoundingClientRect().bottom : next) - top - el.offsetHeight - el.offsetHeight * .8;
-        const d = flow ? 0 : Math.max(0, Math.min(line - top, room));
-        if (d !== (el._pin || 0)) { el._pin = d; el.style.translate = d ? `0 ${d.toFixed(1)}px` : ''; el.classList.toggle('pinned', d > 0); }
+        const room = (next == null ? cr.bottom : next) - top - el.offsetHeight - el.offsetHeight * .8;
+        const want = flow ? 0 : Math.max(0, Math.min(line - top, room));
+        const riding = want > 0 && line - top < room;          // level with the top bar, not yet pushed
+        if (riding) {
+          if (!el._fixed) {
+            el._fixed = { position: el.style.position, top: el.style.top, left: el.style.left, translate: el.style.translate };
+            el.style.translate = '';
+            el.style.position = 'fixed';
+          }
+          el.style.top = line + 'px'; el.style.left = (cr.left + el._rest.x) + 'px';
+          el._pin = line - top;
+        } else {
+          unfix(el);
+          if (want !== (el._pin || 0) || el.style.translate !== (want ? `0 ${want.toFixed(1)}px` : '')) {
+            el._pin = want; el.style.translate = want ? `0 ${want.toFixed(1)}px` : '';
+          }
+        }
+        el.classList.toggle('pinned', want > 0);
       });
     };
+    addEventListener('resize', () => { measure(); pin(); });
+    if (window.ResizeObserver) new ResizeObserver(() => { measure(); pin(); }).observe(cv);
     const both = () => { pin(); spy(); };
     if (secs.length) {
       addEventListener('scroll', both, { passive: true }); addEventListener('resize', both);
