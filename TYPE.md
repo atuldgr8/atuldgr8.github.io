@@ -6,40 +6,29 @@ One typeface (**Inter**), one base size, four steps. If something new needs text
 The numbers live in two places:
 - the four steps: `assets/shared.css`, at the top (`--sz-l`, `--sz-m`, `--sz-s`, `--sz-cap`)
 - the base size and how it grows: `assets/site.css` and `index.html`, at the top (`--size`)
-- how many columns the case-study body takes: `assets/site.css` (`--n`)
 
 ## The base size
 
-The frame (name, top bar, side nav, landing, work list) always fills the window, and its base size grows with it: 1.16% of the window width, never under 14px.
-On phones and tablets (under 1200px wide) it is a fixed 16px.
+Everything (frame and case-study body) grows with the window, 1.16% of its width, and stops at **2048px** wide.
+Past that, the page sits in a 2048px frame in the middle with white bands on the sides. On phones and tablets (under 1200px wide) it is a fixed 16px.
 
-| screen | frame base (medium) |
+| screen | base (medium) |
 |---|---|
 | phone, tablet | 16px |
 | 1280 laptop | 14.8px |
 | 1440 laptop | 16.7px |
-| 2048 (Atul's laptop) | 23.8px |
-| 2560 monitor | 29.7px |
+| 1728 laptop | 20px |
+| 2048 and wider (Atul's laptop) | 23.8px |
 
-## The case-study body and its columns
+## The case-study body
 
-Case studies are drawn on a 1000-unit page. On laptops and up (1200px+) that page **always ends on column 12, under "resume"**,
-and takes fewer columns as the window gets wider, so its text stays readable instead of ballooning:
-
-| window | body sits on | body text (small) |
-|---|---|---|
-| 1200–1899 | columns 4–12 (9) | 12.8–19px |
-| 1900–2199 | columns 5–12 (8) | 17–19.5px |
-| 2200+ | columns 6–12 (7) | 17.8px at 2300, 19.8px at 2560 |
-
-Columns 1–3 always belong to the side nav, so the body never starts before column 4.
-Line length inside the body is about 65 characters at every width (the text column is 460 of 1000 units). To be fixed: aim for 45–60.
+On laptops and up the case-study body always sits on the top bar's **columns 4–12** (it ends under "resume"); columns 1–3 belong to the side nav.
+Because it always has the same share of the width, its text is the same four sizes as everything else (a hair under).
+Line length: about 65 characters per line at most.
 
 ## The four steps
 
-The px columns are for the frame. Inside a case study the same steps apply to the body's own size (table above).
-
-| step | × base | at 1440 | at 2048 (frame) | phone | used for |
+| step | × base | at 1440 | at 2048+ | phone | used for |
 |---|---|---|---|---|---|
 | **large** `l` | 2.2 | 35px | 52px | 30px | page titles, big statements, big numbers |
 | **medium** `m` | 1 | 16px | 24px | 16px | headings in case studies (in bold), top bar, side nav, landing text, work list, buttons |
