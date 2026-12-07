@@ -139,6 +139,8 @@ Press **Ctrl + Shift + R** (Mac: **⌘ + Shift + R**) on the page once. That mak
 
 ## Kick-ups (the game)
 
-- On the landing, in the dark: drag the bulb onto the figure and hold the light on it for about 3 seconds. The #OPENTOWORK ring turns into a ball and the figure starts kicking it to you. Click (or tap) the ball to send it back. Each of your touches changes the room's colour. Let it drop and the card says "guess you'll have to hire me". After 8 touches the figure can slip up too, so visitors can win.
-- The page stays on screen; each touch repaints the background. What it says sits on the right, set like the landing text; change the lines under `SAY` at the top of `assets/kickups.js`.
-- The game only loads when someone starts it. Esc or "done" to stop.
+- On the landing, in the dark: drag the bulb onto the figure and hold the light on it for about 3 seconds. The figure turns into pixel you (`assets/me-pixel.png`) with the #OPENTOWORK ring round your head; the ring drops and becomes the ball (it stays that size).
+- Click (or tap) the ball to keep it up. Where you hit it decides where it goes: hit its left side and it flies right, hit underneath and it goes higher. Pixel-you runs under it and kicks it back. If he can't reach it, or slips (possible after 8 touches), the visitor wins; if the visitor drops it, he cheers.
+- Every touch repaints the room in one of six bright colours (red, yellow, blue, orange, green, purple, at the top of `assets/kickups.js` as `PAL`); the words flip black or white to stay readable. The ball's letters jump about when it's kicked, and each of your touches boings a little higher.
+- He's one picture cut into parts that turn at the neck, shoulders and hips. To change his look, replace `assets/me-pixel.png` with a new picture of the same size (42 × 137 pixels, transparent background, same pose) and the poses still work.
+- What it says sits on the right; change the lines under `SAY` at the top of `assets/kickups.js`. The game only loads when someone starts it. Esc, "stop" (phones) or "done" ends it.
