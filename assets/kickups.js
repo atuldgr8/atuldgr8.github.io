@@ -38,7 +38,7 @@ window.Kickups = (() => {
   // 5 peace, 6 shrug, 7–10 running, 11 kick, 12 arms up, 13 slip
   const SW = 40, SH = 56;                          // one frame's size in its own pixels
   const FRAME = { idle: [0], blink: [1], wait: [2], cross: [3], thumbs: [4], peace: [5], shrug: [6], run: [7, 8, 9, 10], kick: [11], cheer: [12], slip: [13] };
-  const RING = 11.5, HEADY = 9;                   // the ring round his head and its centre, in sprite pixels (same as the landing figure)
+  const RING = 11.5, HEADY = 9.5;                  // the ring round his head and its centre, in sprite pixels (same as the landing figure)
   const img = new Image();
   const ready = new Promise(res => { img.onload = res; img.onerror = res; });
   img.src = 'assets/me-sheet.png';
