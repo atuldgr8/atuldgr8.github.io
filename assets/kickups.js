@@ -15,11 +15,13 @@ window.Kickups = (() => {
   const touchWord = matchMedia('(pointer: coarse)').matches ? 'tap' : 'click';
   const SAY = {
     start: `your turn. ${touchWord} the ball before it lands. hit its side to send it the other way`,
+    hired: 'congrats! you are hired',                 // the email subject behind "hire me"
+    leave: 'i’ll think about it',                     // the "close" option on the end screen
     count: (n, best) => `${n} touch${n === 1 ? '' : 'es'}${best ? ' · best ' + best : ''}`,
     lost: n => n === 0 ? ['not even one?', 'that’s a hire-me in any league.']
                        : [`you dropped it after ${n}.`, 'house rules say whoever drops it hires the other one.'],
-    won: (n, slipped) => [slipped ? `i slipped. ${n} touches, you win.` : `couldn’t reach it. ${n} touches, you win.`,
-                          'house rules say i hire you, but i’m a student. so, hire me?'],
+    won: (n, slipped) => [`${slipped ? 'i slipped' : 'couldn’t reach it'}. ${n} touch${n === 1 ? '' : 'es'}, you win.`,
+                          'house rules say i hire you, but i’m a student.', 'so, hire me?'],
   };
 
   // the room's colours: the primaries and their mixes. Text goes black or white, whichever reads better.
@@ -36,7 +38,7 @@ window.Kickups = (() => {
   // 5 peace, 6 shrug, 7–10 running, 11 kick, 12 arms up, 13 slip
   const SW = 40, SH = 56;                          // one frame's size in its own pixels
   const FRAME = { idle: [0], blink: [1], wait: [2], cross: [3], thumbs: [4], peace: [5], shrug: [6], run: [7, 8, 9, 10], kick: [11], cheer: [12], slip: [13] };
-  const RING = 11.5, HEADY = 9.5;                   // the ring round his head and its centre, in sprite pixels (same as the landing figure)
+  const RING = 11.5, HEADY = 9;                   // the ring round his head and its centre, in sprite pixels (same as the landing figure)
   const img = new Image();
   const ready = new Promise(res => { img.onload = res; img.onerror = res; });
   img.src = 'assets/me-sheet.png';
@@ -312,15 +314,19 @@ window.Kickups = (() => {
       requestAnimationFrame(idle);
     });
 
+    // "hire me" opens an email to Atul with the subject already filled in
+    const hireMail = () => {
+      const m = (o.mail || 'mailto:atul_s@nid.edu').split('?')[0];
+      return m + '?subject=' + encodeURIComponent(SAY.hired);
+    };
     function end(won) {
       state = 'over';
       if (touches > best) { best = touches; try { localStorage.setItem(BEST, best); } catch (e) {} }
       const lines = won ? SAY.won(touches, slipped) : SAY.lost(touches);
       words([...lines, SAY.count(touches, best)], [
-        ['again', again],
-        ['say hi', null, o.mail || 'mailto:atul_s@nid.edu'],
-        ['resume', null, o.resume || 'resume/Atul-Suresh-Resume.pdf'],
-        ['done', () => close()],
+        ['hire me', null, hireMail()],
+        ['rematch', again],
+        [SAY.leave, () => close()],
       ]);
       // he keeps cheering, shrugging or lying there for a bit; the ball rolls to a stop
       const after = now => {
