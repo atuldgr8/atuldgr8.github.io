@@ -130,7 +130,7 @@ window.Canvas = (() => {
       case 'text': {
         const t = h('div', 'txt', inner);
         if (it.weight == 700) t.classList.add('w-700');
-        if (it.size === 's' || it.size === 'l') t.classList.add('sz-' + it.size);
+        if (it.size === 's' || it.size === 'l' || it.size === 'c') t.classList.add('sz-' + it.size);   // c = caption size
         if (it.bg) { t.classList.add('has-bg'); t.style.background = it.bg === 'faint' ? 'var(--ghost)' : 'var(--accent, var(--fg))'; if (it.bg === 'accent' && !it.color) t.style.color = 'var(--bg)'; }
         if (palCss(it.color)) t.style.color = palCss(it.color);
         else if (it.color && it.color !== 'fg') t.classList.add('c-' + it.color);
@@ -192,7 +192,7 @@ window.Canvas = (() => {
         break;
       }
       case 'button': {
-        const b = h('div', 'btn b-' + (it.look || 'line') + (it.size === 's' || it.size === 'l' ? ' sz-' + it.size : '') + (it.weight == 700 ? ' w-700' : ''), inner);
+        const b = h('div', 'btn b-' + (it.look || 'line') + (it.size === 's' || it.size === 'l' || it.size === 'c' ? ' sz-' + it.size : '') + (it.weight == 700 ? ' w-700' : ''), inner);
         if (palCss(it.color)) b.style.color = palCss(it.color);
         h('span', '', b).innerHTML = it.text || 'Button';
         break;

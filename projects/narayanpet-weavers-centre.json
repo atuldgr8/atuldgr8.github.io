@@ -38,7 +38,7 @@
       "w": 698,
       "h": 19.3,
       "text": "Architectural Design · Ethnographic Research",
-      "size": "s",
+      "size": "c",
       "color": "mute",
       "anim": {}
     },
@@ -81,7 +81,7 @@
           "w": 460,
           "h": 19.3,
           "text": "my role",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -114,7 +114,7 @@
           "w": 222,
           "h": 19.3,
           "text": "team",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -146,7 +146,7 @@
           "w": 222,
           "h": 19.3,
           "text": "time",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -179,7 +179,7 @@
           "w": 222,
           "h": 19.3,
           "text": "client",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -212,7 +212,7 @@
           "w": 222,
           "h": 19.3,
           "text": "where",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -388,7 +388,7 @@
       "w": 460,
       "h": 19.3,
       "text": "Sarojini Naidu, <em>Indian Weavers</em>. The presentation opened with it.",
-      "size": "s",
+      "size": "c",
       "color": "mute",
       "anim": {}
     },
@@ -515,7 +515,7 @@
       "w": 460,
       "h": 19.3,
       "text": "Weavers and townspeople of Narayanpet.",
-      "size": "s",
+      "size": "c",
       "color": "mute",
       "anim": {}
     },
@@ -560,7 +560,7 @@
       "w": 341,
       "h": 38.5,
       "text": "Homes in Narayanpet are built around the loom, which is where the architecture starts.",
-      "size": "s",
+      "size": "c",
       "color": "mute",
       "anim": {}
     },
@@ -593,7 +593,7 @@
       "w": 460,
       "h": 19.3,
       "text": "Two people, the same story: the young are leaving the loom for the city.",
-      "size": "s",
+      "size": "c",
       "color": "mute",
       "anim": {}
     },
@@ -617,7 +617,7 @@
       "w": 619,
       "h": 19.3,
       "text": "How the weavers described where the craft stands today.",
-      "size": "s",
+      "size": "c",
       "color": "mute",
       "align": "right",
       "anim": {}
@@ -640,7 +640,7 @@
       "w": 460,
       "h": 19.3,
       "text": "What would bring them back.",
-      "size": "s",
+      "size": "c",
       "color": "mute",
       "anim": {}
     },
@@ -856,7 +856,7 @@
           "w": 222,
           "h": 19.3,
           "text": "01",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -888,7 +888,7 @@
           "w": 222,
           "h": 19.3,
           "text": "02",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -920,7 +920,7 @@
           "w": 222,
           "h": 19.3,
           "text": "03",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -952,7 +952,7 @@
           "w": 222,
           "h": 19.3,
           "text": "04",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -984,7 +984,7 @@
           "w": 222,
           "h": 19.3,
           "text": "05",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -1016,7 +1016,7 @@
           "w": 222,
           "h": 19.3,
           "text": "06",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -1058,7 +1058,7 @@
           "w": 222,
           "h": 19.3,
           "text": "07",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -1177,7 +1177,7 @@
           "w": 222,
           "h": 19.3,
           "text": "01",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -1219,7 +1219,7 @@
           "w": 222,
           "h": 19.3,
           "text": "02",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -1261,7 +1261,7 @@
           "w": 222,
           "h": 19.3,
           "text": "03",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -1293,7 +1293,7 @@
           "w": 222,
           "h": 19.3,
           "text": "04",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -1335,7 +1335,7 @@
           "w": 222,
           "h": 19.3,
           "text": "05",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -1377,7 +1377,7 @@
           "w": 222,
           "h": 19.3,
           "text": "06",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -1409,7 +1409,7 @@
           "w": 222,
           "h": 19.3,
           "text": "07",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -1451,7 +1451,7 @@
           "w": 222,
           "h": 19.3,
           "text": "08",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -1483,7 +1483,7 @@
           "w": 222,
           "h": 19.3,
           "text": "09",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -1525,7 +1525,7 @@
           "w": 222,
           "h": 19.3,
           "text": "10",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -1712,7 +1712,7 @@
           "w": 222,
           "h": 19.3,
           "text": "01",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -1754,7 +1754,7 @@
           "w": 222,
           "h": 19.3,
           "text": "02",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -1796,7 +1796,7 @@
           "w": 222,
           "h": 19.3,
           "text": "03",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -1838,7 +1838,7 @@
           "w": 222,
           "h": 19.3,
           "text": "04",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -1880,7 +1880,7 @@
           "w": 222,
           "h": 19.3,
           "text": "05",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -1922,7 +1922,7 @@
           "w": 222,
           "h": 19.3,
           "text": "06",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -1964,7 +1964,7 @@
           "w": 222,
           "h": 19.3,
           "text": "07",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -2006,7 +2006,7 @@
           "w": 222,
           "h": 19.3,
           "text": "08",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -2040,7 +2040,7 @@
       "w": 460,
       "h": 19.3,
       "text": "Numbers are the buildings on the plan. Total area 3,900 sqm.",
-      "size": "s",
+      "size": "c",
       "color": "mute",
       "anim": {}
     },

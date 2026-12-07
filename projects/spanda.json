@@ -25,7 +25,7 @@
      "h": 19.3,
      "text": "my role",
      "anim": {},
-     "size": "s",
+     "size": "c",
      "color": "mute"
     },
     {
@@ -59,7 +59,7 @@
      "h": 19.3,
      "text": "team",
      "anim": {},
-     "size": "s",
+     "size": "c",
      "color": "mute"
     },
     {
@@ -93,7 +93,7 @@
      "h": 19.3,
      "text": "time",
      "anim": {},
-     "size": "s",
+     "size": "c",
      "color": "mute"
     },
     {
@@ -127,7 +127,7 @@
      "h": 19.3,
      "text": "course",
      "anim": {},
-     "size": "s",
+     "size": "c",
      "color": "mute"
     },
     {
@@ -161,7 +161,7 @@
      "h": 19.3,
      "text": "where",
      "anim": {},
-     "size": "s",
+     "size": "c",
      "color": "mute"
     },
     {
@@ -288,7 +288,7 @@
    "h": 19.3,
    "text": "The working prototype.",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "mute"
   },
   {
@@ -398,7 +398,7 @@
    "h": 38.6,
    "text": "Cross-species · young children · differently abled · shock and trauma · high stakes · power display · intimacy · digital · environmental",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "mute"
   },
   {
@@ -481,7 +481,7 @@
    "h": 19.3,
    "text": "Times of India, Jan 2026.",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "mute"
   },
   {
@@ -541,7 +541,7 @@
    "h": 19.3,
    "text": "Dogster 2026; Gujarat Samachar 2026.",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "mute"
   },
   {
@@ -601,7 +601,7 @@
    "h": 19.3,
    "text": "Sources: MDPI Animals 2023; ResearchGate 2025; PIB Delhi, Feb 2026.",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "mute"
   },
   {
@@ -650,7 +650,7 @@
    "h": 19.3,
    "text": "insight",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "accent"
   },
   {
@@ -717,7 +717,7 @@
      "h": 19.3,
      "text": "01",
      "anim": {},
-     "size": "s",
+     "size": "c",
      "color": "mute"
     },
     {
@@ -762,7 +762,7 @@
      "h": 19.3,
      "text": "02",
      "anim": {},
-     "size": "s",
+     "size": "c",
      "color": "mute"
     },
     {
@@ -807,7 +807,7 @@
      "h": 19.3,
      "text": "03",
      "anim": {},
-     "size": "s",
+     "size": "c",
      "color": "mute"
     },
     {
@@ -994,7 +994,7 @@
    "h": 57.9,
    "text": "About 5,500 visitors on a weekday. Entry is ₹20 for adults and ₹10 for children, which positions it as a cheap “outing” more than an educational visit.",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "mute"
   },
   {
@@ -1083,7 +1083,7 @@
    "h": 19.3,
    "text": "Source: PIB Delhi.",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "mute"
   },
   {
@@ -1187,7 +1187,7 @@
    "h": 19.3,
    "text": "insight",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "accent"
   },
   {
@@ -1222,7 +1222,7 @@
    "h": 19.3,
    "text": "what you see",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "mute"
   },
   {
@@ -1234,7 +1234,7 @@
    "h": 19.3,
    "text": "what is actually happening",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "mute"
   },
   {
@@ -1466,7 +1466,7 @@
    "h": 19.3,
    "text": "Typical visitor remarks, and the tiger’s umwelt behind them.",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "mute"
   },
   {
@@ -1478,7 +1478,7 @@
    "h": 19.3,
    "text": "insight",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "accent"
   },
   {
@@ -1502,7 +1502,7 @@
    "h": 19.3,
    "text": "Felid Sensory Biology.",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "mute"
   },
   {
@@ -1514,7 +1514,7 @@
    "h": 19.3,
    "text": "insight",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "accent"
   },
   {
@@ -1538,7 +1538,7 @@
    "h": 19.3,
    "text": "Umwelt, von Uexküll.",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "mute"
   },
   {
@@ -1582,7 +1582,7 @@
      "h": 19.3,
      "text": "01",
      "anim": {},
-     "size": "s",
+     "size": "c",
      "color": "mute"
     },
     {
@@ -1627,7 +1627,7 @@
      "h": 19.3,
      "text": "02",
      "anim": {},
-     "size": "s",
+     "size": "c",
      "color": "mute"
     },
     {
@@ -1672,7 +1672,7 @@
      "h": 19.3,
      "text": "03",
      "anim": {},
-     "size": "s",
+     "size": "c",
      "color": "mute"
     },
     {
@@ -1717,7 +1717,7 @@
      "h": 19.3,
      "text": "04",
      "anim": {},
-     "size": "s",
+     "size": "c",
      "color": "mute"
     },
     {
@@ -1762,7 +1762,7 @@
      "h": 19.3,
      "text": "05",
      "anim": {},
-     "size": "s",
+     "size": "c",
      "color": "mute"
     },
     {
@@ -1807,7 +1807,7 @@
      "h": 19.3,
      "text": "06",
      "anim": {},
-     "size": "s",
+     "size": "c",
      "color": "mute"
     },
     {
@@ -1935,7 +1935,7 @@
    "h": 19.3,
    "text": "At the tiger enclosure, Kankaria.",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "mute",
    "align": "right"
   },
@@ -1979,7 +1979,7 @@
      "h": 19.3,
      "text": "01",
      "anim": {},
-     "size": "s",
+     "size": "c",
      "color": "mute"
     },
     {
@@ -2024,7 +2024,7 @@
      "h": 19.3,
      "text": "02",
      "anim": {},
-     "size": "s",
+     "size": "c",
      "color": "mute"
     },
     {
@@ -2069,7 +2069,7 @@
      "h": 19.3,
      "text": "03",
      "anim": {},
-     "size": "s",
+     "size": "c",
      "color": "mute"
     },
     {
@@ -2116,7 +2116,7 @@
    "h": 19.3,
    "text": "insight",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "accent"
   },
   {
@@ -2287,7 +2287,7 @@
    "h": 19.3,
    "text": "dimension",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "mute"
   },
   {
@@ -2299,7 +2299,7 @@
    "h": 19.3,
    "text": "the spectator",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "mute"
   },
   {
@@ -2311,7 +2311,7 @@
    "h": 19.3,
    "text": "the kin",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "mute"
   },
   {
@@ -2344,7 +2344,7 @@
      "h": 19.3,
      "text": "“It’s a lion.”",
      "anim": {},
-     "size": "s",
+     "size": "c",
      "color": "mute"
     },
     {
@@ -2400,7 +2400,7 @@
      "h": 19.3,
      "text": "Spectacle: waiting for a roar",
      "anim": {},
-     "size": "s",
+     "size": "c",
      "color": "mute"
     },
     {
@@ -2456,7 +2456,7 @@
      "h": 19.3,
      "text": "Consumer: photo and leave",
      "anim": {},
-     "size": "s",
+     "size": "c",
      "color": "mute"
     },
     {
@@ -2512,7 +2512,7 @@
      "h": 19.3,
      "text": "Background prop",
      "anim": {},
-     "size": "s",
+     "size": "c",
      "color": "mute"
     },
     {
@@ -2547,7 +2547,7 @@
    "h": 19.3,
    "text": "design question",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "mute"
   },
   {
@@ -2572,7 +2572,7 @@
    "h": 19.3,
    "text": "design principles",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "mute"
   },
   {
@@ -2593,7 +2593,7 @@
      "h": 19.3,
      "text": "01",
      "anim": {},
-     "size": "s",
+     "size": "c",
      "color": "mute"
     },
     {
@@ -2638,7 +2638,7 @@
      "h": 19.3,
      "text": "02",
      "anim": {},
-     "size": "s",
+     "size": "c",
      "color": "mute"
     },
     {
@@ -2683,7 +2683,7 @@
      "h": 19.3,
      "text": "03",
      "anim": {},
-     "size": "s",
+     "size": "c",
      "color": "mute"
     },
     {
@@ -2728,7 +2728,7 @@
      "h": 19.3,
      "text": "04",
      "anim": {},
-     "size": "s",
+     "size": "c",
      "color": "mute"
     },
     {
@@ -2764,7 +2764,7 @@
    "h": 19.3,
    "text": "defining the interaction",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "mute"
   },
   {
@@ -2939,7 +2939,7 @@
    "h": 19.3,
    "text": "McGlone et al., 2014.",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "mute"
   },
   {
@@ -3147,7 +3147,7 @@
    "h": 19.3,
    "text": "Seifi & MacLean, 2013; Shim & Tan, 2020.",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "mute"
   },
   {
@@ -3190,7 +3190,7 @@
      "h": 19.3,
      "text": "01",
      "anim": {},
-     "size": "s",
+     "size": "c",
      "color": "mute"
     },
     {
@@ -3235,7 +3235,7 @@
      "h": 19.3,
      "text": "02",
      "anim": {},
-     "size": "s",
+     "size": "c",
      "color": "mute"
     },
     {
@@ -3280,7 +3280,7 @@
      "h": 19.3,
      "text": "03",
      "anim": {},
-     "size": "s",
+     "size": "c",
      "color": "mute"
     },
     {
@@ -3347,7 +3347,7 @@
      "h": 19.3,
      "text": "01",
      "anim": {},
-     "size": "s",
+     "size": "c",
      "color": "mute"
     },
     {
@@ -3392,7 +3392,7 @@
      "h": 19.3,
      "text": "02",
      "anim": {},
-     "size": "s",
+     "size": "c",
      "color": "mute"
     },
     {
@@ -3437,7 +3437,7 @@
      "h": 19.3,
      "text": "03",
      "anim": {},
-     "size": "s",
+     "size": "c",
      "color": "mute"
     },
     {
@@ -3482,7 +3482,7 @@
      "h": 19.3,
      "text": "04",
      "anim": {},
-     "size": "s",
+     "size": "c",
      "color": "mute"
     },
     {
@@ -3527,7 +3527,7 @@
      "h": 19.3,
      "text": "05",
      "anim": {},
-     "size": "s",
+     "size": "c",
      "color": "mute"
     },
     {
@@ -3572,7 +3572,7 @@
      "h": 19.3,
      "text": "06",
      "anim": {},
-     "size": "s",
+     "size": "c",
      "color": "mute"
     },
     {
@@ -3642,7 +3642,7 @@
    "h": 19.3,
    "text": "insight",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "accent"
   },
   {
@@ -3758,7 +3758,7 @@
    "h": 19.3,
    "text": "The cardboard paw and its Wizard of Oz panel.",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "mute"
   },
   {
@@ -3792,7 +3792,7 @@
    "h": 19.3,
    "text": "insight",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "accent"
   },
   {
@@ -3849,7 +3849,7 @@
    "h": 19.3,
    "text": "insight",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "accent"
   },
   {
@@ -4050,7 +4050,7 @@
    "h": 19.3,
    "text": "Curing, printing, and the finished prototype.",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "mute"
   },
   {
@@ -4157,7 +4157,7 @@
    "h": 19.3,
    "text": "link",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "mute"
   },
   {
@@ -4169,7 +4169,7 @@
    "h": 19.3,
    "text": "claim and source",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "mute"
   },
   {
@@ -5503,7 +5503,7 @@
    "h": 19.3,
    "text": "insight",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "accent"
   },
   {
@@ -5575,7 +5575,7 @@
    "h": 19.3,
    "text": "insight",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "accent"
   },
   {
@@ -5599,7 +5599,7 @@
    "h": 19.3,
    "text": "Seifi & MacLean, 2013; Shim & Tan, 2020; McGlone et al., 2014.",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "mute"
   },
   {
@@ -5666,7 +5666,7 @@
    "h": 19.3,
    "text": "insight",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "accent"
   },
   {
@@ -5690,7 +5690,7 @@
    "h": 19.3,
    "text": "von Uexküll, 1934; Felid Sensory Biology.",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "mute"
   },
   {
@@ -5725,7 +5725,7 @@
    "h": 19.3,
    "text": "Haptic Design · Human-Animal Interaction · Machine Learning · Physical Computing · Design Research",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "mute"
   },
   {
@@ -5831,7 +5831,7 @@
    "h": 19.3,
    "text": "insight",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "accent"
   },
   {
@@ -5992,7 +5992,7 @@
    "h": 19.3,
    "text": "insight",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "accent"
   },
   {
@@ -6027,7 +6027,7 @@
    "h": 19.3,
    "text": "insight",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "accent"
   },
   {
@@ -6073,7 +6073,7 @@
    "h": 19.3,
    "text": "insight",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "accent"
   },
   {
@@ -6130,7 +6130,7 @@
    "h": 19.3,
    "text": "insight",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "accent"
   },
   {
@@ -6154,7 +6154,7 @@
    "h": 19.3,
    "text": "Chen et al., IJHCI 2025.",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "mute"
   },
   {
@@ -6188,7 +6188,7 @@
    "h": 19.3,
    "text": "insight",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "accent"
   },
   {
@@ -6212,7 +6212,7 @@
    "h": 19.3,
    "text": "Chen et al., IJHCI 2025, among others.",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "mute"
   },
   {

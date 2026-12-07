@@ -89,7 +89,7 @@ Never change an existing item's `id` (comments and links point at it).
 
 | type | fields |
 |---|---|
-| `text` | `text` (HTML: `<br>`, `<b>`, `<i>`, `<a href>`, `<span class="c-mute|c-faint|c-accent sz-s|sz-l">`), `size` (`s` / omit for medium / `l`), `weight` (700 = bold), `color` (`mute`, `faint`, `accent` = the project's colour), `bg` (`accent`/`faint`), `align` |
+| `text` | `text` (HTML: `<br>`, `<b>`, `<i>`, `<a href>`, `<span class="c-mute|c-faint|c-accent sz-s|sz-l">`), `size` (`c` caption / `s` / omit for medium / `l`: pick by role, see TYPE.md), `weight` (700 = bold), `color` (`mute`, `faint`, `accent` = the project's colour), `bg` (`accent`/`faint`), `align` |
 | `image` | `src` (`projects/media/<slug>/file.webp`), `fit` (`cover`/`contain`), `alt`, `round`, `zoom: true` (visitors can click to enlarge) |
 | `video` | `src` (mp4 in media; plays muted on loop) |
 | `embed` | `src` (YouTube / Vimeo / Google Drive / Figma link) |

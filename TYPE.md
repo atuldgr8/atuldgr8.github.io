@@ -33,8 +33,28 @@ Case studies are drawn on a 1000-unit page that scales with the window, so their
 
 Nothing is ever smaller than **12px**.
 
-In the editor these are the **S / M / L** text sizes. Captions get the caption size by themselves.
+In the editor a text box's **size** is caption / small / medium / large. Captions under pictures get the caption size by themselves.
 Selected words inside a text box can also be set S / M / L (the word bar). They use the same steps.
+
+## Which style for what (the roles)
+
+Every case study uses the same handful of combinations. Pick the role, and the size/weight/colour come with it.
+
+| role | size | weight | colour | examples |
+|---|---|---|---|---|
+| page title | large | bold | project | "Spanda", "The Weave" |
+| lead (the one line under the title) | medium | regular | black | "A haptic device that turns zoo visitors…" |
+| big statement / HMW / research question | large | bold or regular | project, or black on a project block | "How might we…" |
+| big number | large | bold | project | "40", "2M+" |
+| heading | medium | bold | black | "What SPANDA is", "Process" |
+| key line / insight | medium | bold | project | "Stillness is vigilant mapping." |
+| pull quote | medium | regular | black | "“Juries are more stressful than exams.”" |
+| body copy | small | regular | black | paragraphs |
+| small heading inside a diagram or card | small | bold | black | "Shell", "Energy Orientation" |
+| label / caption / source line | caption | regular | grey (or project) | "my role", "insight", "The working prototype." |
+| section name (beside each section) | medium | regular | grey | "overview", "problem framing" |
+
+If something doesn't fit a role, it is probably one of these in disguise. Ask before inventing a new combination.
 
 ## Weight
 

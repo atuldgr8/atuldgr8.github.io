@@ -1566,7 +1566,7 @@
 
     const S = keyed(sec(c ? 'Component' : NAMES[it.type]), 'kind');
     if (it.type === 'text') {
-      seg(S, 'size', { s: 'small', m: 'medium', l: 'large' }, () => it.size || 'm', v => { if (v === 'm') delete it.size; else it.size = v; });
+      seg(S, 'size', { c: 'caption', s: 'small', m: 'medium', l: 'large' }, () => it.size || 'm', v => { if (v === 'm') delete it.size; else it.size = v; });
       seg(S, 'weight', { 400: 'regular', 700: 'bold' }, () => it.weight || 400, v => it.weight = +v);
       colourField(S, 'colour', { fg: 'ink', mute: 'grey', faint: 'faint', accent: 'project' }, () => it.color || 'fg', v => it.color = v);
       seg(S, 'background', { none: 'none', accent: 'project', faint: 'grey' }, () => it.bg || 'none', v => { if (v === 'none') delete it.bg; else it.bg = v; });
@@ -1575,7 +1575,7 @@
     }
     if (it.type === 'button') {
       seg(S, 'look', { line: 'outline', fill: 'filled', text: 'just text' }, () => it.look || 'line', v => it.look = v);
-      seg(S, 'size', { s: 'small', m: 'medium', l: 'large' }, () => it.size || 'm', v => { if (v === 'm') delete it.size; else it.size = v; });
+      seg(S, 'size', { c: 'caption', s: 'small', m: 'medium', l: 'large' }, () => it.size || 'm', v => { if (v === 'm') delete it.size; else it.size = v; });
       seg(S, 'weight', { 400: 'regular', 700: 'bold' }, () => it.weight || 400, v => { if (v == 400) delete it.weight; else it.weight = +v; });
       colourField(S, 'colour', { fg: 'ink', mute: 'grey', accent: 'project' }, () => it.color || 'fg', v => { if (v === 'fg') delete it.color; else it.color = v; });
       actions(S, [['edit label  ↵', () => startText(elOf(it.id), it)]]);

@@ -29,7 +29,7 @@
    "text": "Speculative Design · Design Research · Interaction Design",
    "anim": {},
    "color": "mute",
-   "size": "s"
+   "size": "c"
   },
   {
    "id": "cb004t",
@@ -81,7 +81,7 @@
      "w": 460,
      "h": 19.3,
      "text": "my role",
-     "size": "s",
+     "size": "c",
      "color": "mute",
      "anim": {}
     },
@@ -115,7 +115,7 @@
      "w": 222,
      "h": 19.3,
      "text": "team",
-     "size": "s",
+     "size": "c",
      "color": "mute",
      "anim": {}
     },
@@ -149,7 +149,7 @@
      "w": 222,
      "h": 19.3,
      "text": "time",
-     "size": "s",
+     "size": "c",
      "color": "mute",
      "anim": {}
     },
@@ -183,7 +183,7 @@
      "w": 222,
      "h": 19.3,
      "text": "theme",
-     "size": "s",
+     "size": "c",
      "color": "mute",
      "anim": {}
     },
@@ -217,7 +217,7 @@
      "w": 222,
      "h": 19.3,
      "text": "where",
-     "size": "s",
+     "size": "c",
      "color": "mute",
      "anim": {}
     },
@@ -433,7 +433,7 @@
      "text": "01",
      "anim": {},
      "color": "mute",
-     "size": "s"
+     "size": "c"
     },
     {
      "id": "cc005t",
@@ -478,7 +478,7 @@
      "text": "02",
      "anim": {},
      "color": "mute",
-     "size": "s"
+     "size": "c"
     },
     {
      "id": "cc009t",
@@ -523,7 +523,7 @@
      "text": "03",
      "anim": {},
      "color": "mute",
-     "size": "s"
+     "size": "c"
     },
     {
      "id": "cc013t",
@@ -568,7 +568,7 @@
      "text": "04",
      "anim": {},
      "color": "mute",
-     "size": "s"
+     "size": "c"
     },
     {
      "id": "cc017t",
@@ -615,7 +615,7 @@
    "text": "Sources referred: Harvard Business School, Pew Research Center, UNESCO, OECD, Stanford HAI and the World Economic Forum.",
    "anim": {},
    "color": "mute",
-   "size": "s"
+   "size": "c"
   },
   {
    "id": "cc022t",
@@ -703,7 +703,7 @@
      "w": 222,
      "h": 19.3,
      "text": "survey responses",
-     "size": "s",
+     "size": "c",
      "color": "mute",
      "anim": {}
     }
@@ -719,7 +719,7 @@
    "text": "axis",
    "anim": {},
    "color": "mute",
-   "size": "s"
+   "size": "c"
   },
   {
    "id": "cc056t",
@@ -731,7 +731,7 @@
    "text": "why it matters",
    "anim": {},
    "color": "mute",
-   "size": "s"
+   "size": "c"
   },
   {
    "id": "cc062g",
@@ -773,7 +773,7 @@
      "w": 150,
      "h": 19.3,
      "text": "Drained",
-     "size": "s",
+     "size": "c",
      "color": "mute",
      "anim": {}
     },
@@ -795,7 +795,7 @@
      "w": 150,
      "h": 19.3,
      "text": "Energized",
-     "size": "s",
+     "size": "c",
      "color": "mute",
      "align": "right",
      "anim": {}
@@ -842,7 +842,7 @@
      "w": 150,
      "h": 19.3,
      "text": "Think or sketch quietly",
-     "size": "s",
+     "size": "c",
      "color": "mute",
      "anim": {}
     },
@@ -864,7 +864,7 @@
      "w": 150,
      "h": 19.3,
      "text": "Talk them through aloud",
-     "size": "s",
+     "size": "c",
      "color": "mute",
      "align": "right",
      "anim": {}
@@ -911,7 +911,7 @@
      "w": 150,
      "h": 19.3,
      "text": "Quiet and contained",
-     "size": "s",
+     "size": "c",
      "color": "mute",
      "anim": {}
     },
@@ -933,7 +933,7 @@
      "w": 150,
      "h": 19.3,
      "text": "Lively and social",
-     "size": "s",
+     "size": "c",
      "color": "mute",
      "align": "right",
      "anim": {}
@@ -980,7 +980,7 @@
      "w": 150,
      "h": 19.3,
      "text": "Written / structured",
-     "size": "s",
+     "size": "c",
      "color": "mute",
      "anim": {}
     },
@@ -1002,7 +1002,7 @@
      "w": 150,
      "h": 19.3,
      "text": "Verbal / spontaneous",
-     "size": "s",
+     "size": "c",
      "color": "mute",
      "align": "right",
      "anim": {}
@@ -1049,7 +1049,7 @@
      "w": 150,
      "h": 19.3,
      "text": "Making or writing",
-     "size": "s",
+     "size": "c",
      "color": "mute",
      "anim": {}
     },
@@ -1071,7 +1071,7 @@
      "w": 150,
      "h": 19.3,
      "text": "Speaking or performing",
-     "size": "s",
+     "size": "c",
      "color": "mute",
      "align": "right",
      "anim": {}
@@ -1118,7 +1118,7 @@
      "w": 150,
      "h": 19.3,
      "text": "Listening and absorbing",
-     "size": "s",
+     "size": "c",
      "color": "mute",
      "anim": {}
     },
@@ -1140,7 +1140,7 @@
      "w": 150,
      "h": 19.3,
      "text": "Speaking and debating",
-     "size": "s",
+     "size": "c",
      "color": "mute",
      "align": "right",
      "anim": {}
@@ -1187,7 +1187,7 @@
      "w": 150,
      "h": 38.6,
      "text": "The space is calm and predictable",
-     "size": "s",
+     "size": "c",
      "color": "mute",
      "anim": {}
     },
@@ -1209,7 +1209,7 @@
      "w": 150,
      "h": 38.6,
      "text": "There's energy and activity around",
-     "size": "s",
+     "size": "c",
      "color": "mute",
      "align": "right",
      "anim": {}
@@ -1226,7 +1226,7 @@
    "text": "Grey: the reflective and expressive ends of each axis (the first of its two questions).",
    "anim": {},
    "color": "mute",
-   "size": "s"
+   "size": "c"
   },
   {
    "id": "cc100t",
@@ -1280,7 +1280,7 @@
      "w": 222,
      "h": 19.3,
      "text": "learner archetypes",
-     "size": "s",
+     "size": "c",
      "color": "mute",
      "anim": {}
     }
@@ -1375,7 +1375,7 @@
      "w": 222,
      "h": 19.3,
      "text": "students interviewed",
-     "size": "s",
+     "size": "c",
      "color": "mute",
      "anim": {}
     }
@@ -1411,7 +1411,7 @@
      "w": 222,
      "h": 19.3,
      "text": "quotes",
-     "size": "s",
+     "size": "c",
      "color": "mute",
      "anim": {}
     }
@@ -1447,7 +1447,7 @@
      "w": 222,
      "h": 19.3,
      "text": "emotional zones",
-     "size": "s",
+     "size": "c",
      "color": "mute",
      "anim": {}
     }
@@ -1483,7 +1483,7 @@
      "text": "01",
      "anim": {},
      "color": "mute",
-     "size": "s"
+     "size": "c"
     },
     {
      "id": "cc119t",
@@ -1528,7 +1528,7 @@
      "text": "02",
      "anim": {},
      "color": "mute",
-     "size": "s"
+     "size": "c"
     },
     {
      "id": "cc123t",
@@ -1573,7 +1573,7 @@
      "text": "03",
      "anim": {},
      "color": "mute",
-     "size": "s"
+     "size": "c"
     },
     {
      "id": "cc127t",
@@ -1618,7 +1618,7 @@
      "text": "04",
      "anim": {},
      "color": "mute",
-     "size": "s"
+     "size": "c"
     },
     {
      "id": "cc131t",
@@ -1663,7 +1663,7 @@
      "text": "05",
      "anim": {},
      "color": "mute",
-     "size": "s"
+     "size": "c"
     },
     {
      "id": "cc135t",
@@ -1708,7 +1708,7 @@
      "text": "06",
      "anim": {},
      "color": "mute",
-     "size": "s"
+     "size": "c"
     },
     {
      "id": "cc139t",
@@ -2138,7 +2138,7 @@
      "text": "01",
      "anim": {},
      "color": "mute",
-     "size": "s"
+     "size": "c"
     },
     {
      "id": "cc184t",
@@ -2173,7 +2173,7 @@
      "text": "02",
      "anim": {},
      "color": "mute",
-     "size": "s"
+     "size": "c"
     },
     {
      "id": "cc187t",
@@ -2208,7 +2208,7 @@
      "text": "03",
      "anim": {},
      "color": "mute",
-     "size": "s"
+     "size": "c"
     },
     {
      "id": "cc190t",
@@ -2243,7 +2243,7 @@
      "text": "04",
      "anim": {},
      "color": "mute",
-     "size": "s"
+     "size": "c"
     },
     {
      "id": "cc193t",
@@ -2278,7 +2278,7 @@
      "text": "05",
      "anim": {},
      "color": "mute",
-     "size": "s"
+     "size": "c"
     },
     {
      "id": "cc196t",
@@ -2405,7 +2405,7 @@
      "text": "P",
      "anim": {},
      "color": "mute",
-     "size": "s"
+     "size": "c"
     },
     {
      "id": "cc217t",
@@ -2450,7 +2450,7 @@
      "text": "I",
      "anim": {},
      "color": "mute",
-     "size": "s"
+     "size": "c"
     },
     {
      "id": "cc221t",
@@ -2495,7 +2495,7 @@
      "text": "E",
      "anim": {},
      "color": "mute",
-     "size": "s"
+     "size": "c"
     },
     {
      "id": "cc225t",
@@ -2599,7 +2599,7 @@
      "text": "Prototype 1.0",
      "anim": {},
      "color": "mute",
-     "size": "s"
+     "size": "c"
     },
     {
      "id": "cc233t",
@@ -2633,7 +2633,7 @@
      "text": "Prototype 1.1",
      "anim": {},
      "color": "mute",
-     "size": "s"
+     "size": "c"
     },
     {
      "id": "cc236t",
@@ -2667,7 +2667,7 @@
      "text": "Prototype 1.2",
      "anim": {},
      "color": "mute",
-     "size": "s"
+     "size": "c"
     },
     {
      "id": "cc239t",
@@ -2898,7 +2898,7 @@
      "text": "01",
      "anim": {},
      "color": "mute",
-     "size": "s"
+     "size": "c"
     },
     {
      "id": "cc253t",
@@ -2932,7 +2932,7 @@
      "text": "02",
      "anim": {},
      "color": "mute",
-     "size": "s"
+     "size": "c"
     },
     {
      "id": "cc256t",
@@ -2966,7 +2966,7 @@
      "text": "03",
      "anim": {},
      "color": "mute",
-     "size": "s"
+     "size": "c"
     },
     {
      "id": "cc259t",
@@ -3067,7 +3067,7 @@
      "w": 222,
      "h": 38.6,
      "text": "students with varied learner archetypes took part in the test",
-     "size": "s",
+     "size": "c",
      "color": "mute",
      "anim": {}
     }
@@ -3332,7 +3332,7 @@
    "h": 19.3,
    "text": "a student",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "mute"
   },
   {
@@ -3355,7 +3355,7 @@
    "h": 19.3,
    "text": "another student",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "mute",
    "align": "right"
   },
@@ -3368,7 +3368,7 @@
    "h": 19.3,
    "text": "Views on juries and critique were just as split.",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "mute"
   },
   {
@@ -3392,7 +3392,7 @@
    "h": 19.3,
    "text": "a student",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "mute",
    "align": "right"
   },
@@ -3405,7 +3405,7 @@
    "h": 19.3,
    "text": "Some students were already tired of group projects.",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "mute",
    "align": "right"
   },
@@ -3428,7 +3428,7 @@
    "h": 19.3,
    "text": "a student",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "mute"
   },
   {
@@ -3451,7 +3451,7 @@
    "h": 19.3,
    "text": "another student",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "mute",
    "align": "right"
   },
@@ -3464,7 +3464,7 @@
    "h": 19.3,
    "text": "Student opinions varied across the spectrum.",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "mute"
   },
   {
@@ -3487,7 +3487,7 @@
    "h": 19.3,
    "text": "Harvard Business School, 2018. A headline from our literature review.",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "mute",
    "align": "right"
   },
@@ -3522,7 +3522,7 @@
    "h": 19.3,
    "text": "a student, on group work",
    "anim": {},
-   "size": "s",
+   "size": "c",
    "color": "mute"
   },
   {

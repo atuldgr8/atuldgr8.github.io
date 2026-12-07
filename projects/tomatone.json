@@ -36,7 +36,7 @@
       "w": 698,
       "h": 19.3,
       "text": "Calm Technology · Interaction Design · Physical Computing · Sensory Augmentation · Design Assessment",
-      "size": "s",
+      "size": "c",
       "color": "mute"
     },
     {
@@ -80,7 +80,7 @@
           "w": 460,
           "h": 19.3,
           "text": "my role",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -111,7 +111,7 @@
           "w": 222,
           "h": 19.3,
           "text": "team",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -142,7 +142,7 @@
           "w": 222,
           "h": 19.3,
           "text": "time",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -173,7 +173,7 @@
           "w": 222,
           "h": 19.3,
           "text": "context",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -204,7 +204,7 @@
           "w": 222,
           "h": 19.3,
           "text": "where",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -308,7 +308,7 @@
       "w": 460,
       "h": 57.9,
       "text": "Why a tomato? The name, the red colour, and the kitchen vocabulary come from the Pomodoro Technique, which was originally named after a tomato-shaped kitchen timer.",
-      "size": "s",
+      "size": "c",
       "color": "mute"
     },
     {
@@ -358,7 +358,7 @@
           "w": 222,
           "h": 19.3,
           "text": "01 / Noun",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -399,7 +399,7 @@
           "w": 222,
           "h": 19.3,
           "text": "02 / Verb",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -440,7 +440,7 @@
           "w": 222,
           "h": 19.3,
           "text": "03 / Adjective",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -596,7 +596,7 @@
           "w": 341,
           "h": 19.3,
           "text": "Droit-Volet et al. (2013), Frontiers in Psychology",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         }
       ]
@@ -637,7 +637,7 @@
           "w": 341,
           "h": 19.3,
           "text": "Marx et al. (2021), JAACAP",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         }
       ]
@@ -678,7 +678,7 @@
           "w": 341,
           "h": 19.3,
           "text": "Lachance, Pelland-Goulet & Gosselin (2024)",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         }
       ]
@@ -719,7 +719,7 @@
           "w": 341,
           "h": 19.3,
           "text": "Hellier, Edworthy & Dennis (1993), Ergonomics",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         }
       ]
@@ -772,7 +772,7 @@
           "w": 222,
           "h": 19.3,
           "text": "01 / Takt (CHI 2016)",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -813,7 +813,7 @@
           "w": 222,
           "h": 19.3,
           "text": "02 / Endel & Brain.fm",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -854,7 +854,7 @@
           "w": 222,
           "h": 19.3,
           "text": "03 / Time Timer",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -927,7 +927,7 @@
           "w": 222,
           "h": 19.3,
           "text": "01",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -968,7 +968,7 @@
           "w": 222,
           "h": 19.3,
           "text": "02",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -1009,7 +1009,7 @@
           "w": 222,
           "h": 19.3,
           "text": "03",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -1042,7 +1042,7 @@
       "w": 460,
       "h": 38.6,
       "text": "The parking-sensor insight: steady signals disappear. The change itself must be the signal, quickening as the deadline approaches.",
-      "size": "s",
+      "size": "c",
       "color": "mute"
     },
     {
@@ -1092,7 +1092,7 @@
           "w": 222,
           "h": 19.3,
           "text": "Setting up",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -1133,7 +1133,7 @@
           "w": 222,
           "h": 19.3,
           "text": "During session",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -1174,7 +1174,7 @@
           "w": 222,
           "h": 19.3,
           "text": "Anytime",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -1236,7 +1236,7 @@
           "w": 341,
           "h": 19.3,
           "text": "01",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -1277,7 +1277,7 @@
           "w": 341,
           "h": 19.3,
           "text": "02",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -1318,7 +1318,7 @@
           "w": 341,
           "h": 19.3,
           "text": "03",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -1359,7 +1359,7 @@
           "w": 341,
           "h": 19.3,
           "text": "04",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -1400,7 +1400,7 @@
           "w": 222,
           "h": 19.3,
           "text": "Layer 1",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -1441,7 +1441,7 @@
           "w": 222,
           "h": 19.3,
           "text": "Layer 2",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -1482,7 +1482,7 @@
           "w": 222,
           "h": 19.3,
           "text": "Layer 3",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -1515,7 +1515,7 @@
       "w": 460,
       "h": 19.3,
       "text": "Too much, or too subtle? Tilt left to lower the heat, tilt right to push.",
-      "size": "s",
+      "size": "c",
       "color": "mute"
     },
     {
@@ -1555,7 +1555,7 @@
           "w": 341,
           "h": 19.3,
           "text": "01 · Her day",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -1596,7 +1596,7 @@
           "w": 341,
           "h": 19.3,
           "text": "02 · Pick it up",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -1637,7 +1637,7 @@
           "w": 341,
           "h": 19.3,
           "text": "03 · Set it down",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -1678,7 +1678,7 @@
           "w": 341,
           "h": 19.3,
           "text": "04 · Simmer & distraction",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -1719,7 +1719,7 @@
           "w": 341,
           "h": 19.3,
           "text": "05 · Boil",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -1760,7 +1760,7 @@
           "w": 341,
           "h": 19.3,
           "text": "06 · Plate",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -1801,7 +1801,7 @@
           "w": 698,
           "h": 19.3,
           "text": "07 · Notebook",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -1943,7 +1943,7 @@
           "w": 222,
           "h": 19.3,
           "text": "01",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -1984,7 +1984,7 @@
           "w": 222,
           "h": 19.3,
           "text": "02",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -2025,7 +2025,7 @@
           "w": 222,
           "h": 19.3,
           "text": "03",
-          "size": "s",
+          "size": "c",
           "color": "mute"
         },
         {
@@ -2058,7 +2058,7 @@
       "w": 460,
       "h": 57.9,
       "text": "Next steps include testing the Notebook estimation curve across a longitudinal 4-week cohort, and exploring licensed adaptive audio partnerships with calm soundscape platforms.",
-      "size": "s",
+      "size": "c",
       "color": "mute"
     },
     {
@@ -2090,7 +2090,7 @@
       "w": 698,
       "h": 271.5,
       "text": "Droit-Volet, S., Ramos, D., Bueno, J. L., & Bigand, E. (2013). Music, emotion, and time perception. <i>Frontiers in Psychology</i>.<br><br>Marx, I. et al. (2021). Time perception in children and adolescents with ADHD: A meta-analysis. <i>JAACAP</i>.<br><br>Lachance, M., Pelland-Goulet, P., & Gosselin, N. (2024). Background music preferences and studying in ADHD. <i>Frontiers in Psychology</i>.<br><br>Hellier, E. J., Edworthy, J., & Dennis, I. (1993). Improving auditory warning design: Quantifying acoustic parameters. <i>Ergonomics</i>.<br><br>Muranaka, Y. et al. (2021). Peripheral auditory displays for task awareness. <i>ICAD</i>.<br><br>Takt (2016). A wearable timepiece for sensing time through the body. <i>CHI '16 Extended Abstracts</i>.",
-      "size": "s",
+      "size": "c",
       "color": "mute"
     }
   ]
