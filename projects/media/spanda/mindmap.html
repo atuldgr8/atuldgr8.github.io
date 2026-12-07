@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mind map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0a0a0a;--pink:#e00083;--pinkbg:#fdebf5;--mute:#8a8a8a;--line:#cfcfcf;--bg:#fff}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--bg);overflow:hidden;font-family:Inter,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#stage{position:absolute;inset:0;cursor:grab;touch-action:none}
+#stage.drag{cursor:grabbing}
+#world{position:absolute;left:0;top:0;transform-origin:0 0}
+svg{position:absolute;left:0;top:0;overflow:visible}
+.n{position:absolute;padding:6px 12px;border-radius:8px;line-height:1.3;font-size:16px;font-weight:600;border:1.5px solid var(--ink);background:#fff;transition:opacity .7s}
+.n.leaf{border-color:transparent;font-weight:400;padding:3px 6px;font-size:15px;background:transparent}
+.n.root{background:var(--ink);color:#fff;font-size:22px;padding:10px 18px}
+.n.path{background:var(--pink);border-color:var(--pink);color:#fff}
+.n.ctx{border:2px solid var(--pink);color:var(--pink)}
+.note{position:absolute;padding:8px 12px;border:1.5px dashed var(--pink);background:var(--pinkbg);color:var(--pink);font-weight:600;font-size:15px;line-height:1.3;border-radius:4px;transition:opacity .6s}
+.notehead{position:absolute;font-size:13px;color:var(--mute);transition:opacity .6s}
+path{transition:opacity .7s}
+.dim{opacity:.18}
+#fade{position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(#fff 55%,rgba(255,255,255,0));pointer-events:none}
+#hud{position:absolute;left:24px;top:20px;pointer-events:none;max-width:70%}
+#hud .k{font-size:13px;color:var(--mute)}
+#hud .t{font-size:24px;font-weight:700;letter-spacing:-.01em;margin-top:2px}
+#hud .s{font-size:15px;color:#444;margin-top:6px;max-width:560px;line-height:1.4}
+#bar{position:absolute;right:20px;bottom:18px;display:flex;gap:6px;align-items:center;font-size:13px}
+#bar button{font:inherit;background:#fff;border:1.5px solid var(--ink);color:var(--ink);border-radius:999px;height:34px;min-width:34px;padding:0 12px;cursor:pointer}
+#bar button:hover{background:var(--ink);color:#fff}
+#bar .c{min-width:52px;text-align:center;color:var(--mute)}
+#hint{position:absolute;left:24px;bottom:22px;font-size:12px;color:var(--mute)}
+@media (max-width:900px){#bar button{height:28px;min-width:28px;padding:0 10px;font-size:12px}#bar .c{min-width:44px;font-size:12px}#hud .t{font-size:19px}#hud .s{font-size:13px;max-width:440px}#hint{display:none}#fade{height:100px}}
+body.emb{box-shadow:inset 0 0 0 1px #e4e4e4}
+@media (max-width:600px){#hud .t{font-size:18px}#hud .s{display:none}#hint{display:none}}
+</style></head><body>
+<div id="stage"><div id="world"><svg id="edges"></svg></div></div>
+<div id="fade"></div><div id="hud"><div class="k">Mind map</div><div class="t" id="ht"></div><div class="s" id="hs"></div></div>
+<div id="hint"></div>
+<div id="bar"><button id="ov" title="Whole map">Whole map</button><button id="pv" aria-label="Previous">←</button><span class="c" id="ct"></span><button id="nx" aria-label="Next">→</button><button id="fs" title="Full screen">⤢</button></div>
+<script>
+const MAP={"t": "Non-verbal communication", "c": [{"t": "Language limited or unavailable", "c": [{"t": "Cross-species", "c": [{"t": "Animal-human", "c": [{"t": "Zoos, wildlife tourism", "c": [{"t": "lack of knowledge about stress signals", "c": [{"t": "tourists getting close for photos", "c": []}, {"t": "noise levels stressing animals", "c": []}, {"t": "disconnect due to enclosures", "c": []}, {"t": "tourists’ expectation of spectacle", "c": [{"t": "animals become attractions", "c": []}]}]}, {"t": "feeding behaviour", "c": []}]}, {"t": "Food", "c": [{"t": "livestock", "c": [{"t": "consumers do not empathise, respect", "c": [{"t": "people separate animal from product", "c": []}, {"t": "people eat animals they’ve never met", "c": []}, {"t": "saying ‘beef’ instead of ‘cow’", "c": []}, {"t": "kids don’t know nuggets = chicken", "c": []}, {"t": "meat doesn’t look like an animal", "c": []}, {"t": "love some animals, eat others", "c": []}, {"t": "animal disappears before it reaches the plate", "c": []}]}, {"t": "inhumane slaughterhouses", "c": [{"t": "slaughterhouses sit outside the city", "c": []}, {"t": "marketing shows green fields, not factory floors", "c": []}]}, {"t": "food waste", "c": []}, {"t": "environmental harm", "c": [{"t": "lack of knowledge", "c": []}, {"t": "myths", "c": []}]}]}]}, {"t": "Companions", "c": [{"t": "pets: dogs, cats", "c": [{"t": "vets see problems owners ignored", "c": []}, {"t": "breed aesthetics override welfare", "c": [{"t": "shopping prevails over adoption", "c": []}]}, {"t": "leashes control movement", "c": []}, {"t": "elevators become tension zones", "c": []}, {"t": "children pull tails, animals tolerate", "c": []}, {"t": "apartments aren’t built for animals", "c": []}, {"t": "owners misread body language", "c": []}, {"t": "pets don’t understand human rules", "c": []}, {"t": "dogs get anxious when left alone all day", "c": []}, {"t": "pets absorb human stress", "c": []}, {"t": "emotional support animals", "c": []}, {"t": "social media advice", "c": []}]}]}, {"t": "Intruders", "c": [{"t": "rats", "c": []}, {"t": "monkeys", "c": []}, {"t": "snakes", "c": []}, {"t": "stray dogs", "c": [{"t": "streets", "c": [{"t": "nighttime streets", "c": [{"t": "bikes provoke territorial reaction", "c": []}, {"t": "poor lighting increases fear", "c": []}]}, {"t": "pack behaviour", "c": []}, {"t": "jogger fears", "c": []}, {"t": "pets vs strays tension", "c": []}]}, {"t": "construction sites", "c": []}, {"t": "garbage dumps", "c": [{"t": "open waste attracts dogs", "c": []}, {"t": "dogs defend food zones", "c": []}]}, {"t": "children", "c": [{"t": "misreading signals", "c": []}]}, {"t": "apartments, societies", "c": [{"t": "feeders vs residents", "c": []}]}, {"t": "parks", "c": []}, {"t": "sterilised dogs", "c": [{"t": "public doesn’t understand the ear mark", "c": []}, {"t": "communication gap around what the mark means", "c": []}, {"t": "people assume sterilised = safe, and vice versa", "c": []}, {"t": "ABC (Animal Birth Control)", "c": []}]}, {"t": "media, public panic", "c": [{"t": "viral bite videos", "c": []}, {"t": "city-wide outrage", "c": []}, {"t": "calls for culling", "c": []}, {"t": "NGOs push back", "c": []}]}, {"t": "legal framework", "c": [{"t": "Indian law protects strays", "c": []}, {"t": "feeding is legal", "c": []}]}, {"t": "municipal failure", "c": [{"t": "garbage mismanagement increases dog population", "c": []}, {"t": "citizens blame dogs, not infrastructure", "c": []}]}, {"t": "adoption, empathy", "c": [{"t": "people prefer breed dogs", "c": []}, {"t": "people assume strays are aggressive", "c": []}, {"t": "strays don’t “look cute” in the same way", "c": []}, {"t": "social status attached to certain breeds", "c": []}, {"t": "adoption is seen as charity, not desire", "c": []}, {"t": "shelters are overcrowded", "c": []}, {"t": "people want puppies, not adult dogs", "c": []}, {"t": "unknown medical history", "c": []}]}]}, {"t": "pigeons", "c": [{"t": "heritage sites: damage", "c": [{"t": "droppings", "c": []}, {"t": "tourists feeding", "c": []}]}, {"t": "apartment balconies", "c": [{"t": "hygiene, health concerns", "c": []}, {"t": "spikes installation", "c": []}]}, {"t": "public squares", "c": []}]}, {"t": "cows", "c": [{"t": "traffic", "c": [{"t": "cows stand in the middle of roads", "c": []}, {"t": "drivers slow down, honk, swerve", "c": []}, {"t": "no formal right-of-way", "c": []}, {"t": "traffic systems ignore their presence", "c": []}]}, {"t": "waste and plastic", "c": [{"t": "cows eat from garbage piles", "c": []}, {"t": "plastic ingestion", "c": []}]}, {"t": "ownership ambiguity", "c": [{"t": "“owned” but roaming freely", "c": []}, {"t": "dairy economics declining", "c": []}, {"t": "gaushalas overcrowded", "c": []}]}]}]}, {"t": "Sacred beings", "c": [{"t": "cows", "c": [{"t": "political symbolism", "c": [{"t": "cow as identity marker", "c": []}, {"t": "violence in the name of protection", "c": []}, {"t": "policy shaped by sentiment", "c": []}]}]}]}]}, {"t": "Animal-animal", "c": [{"t": "stray dogs vs pet dogs", "c": [{"t": "territory conflicts", "c": []}, {"t": "pet owners blaming strays", "c": []}]}, {"t": "pigeons vs native birds", "c": [{"t": "invasive dominance", "c": []}, {"t": "urban feeding altering ecosystem", "c": []}]}, {"t": "wildlife displacement due to urbanisation", "c": [{"t": "construction pushing species into each other", "c": []}]}]}, {"t": "Animal-computer interaction", "c": []}]}, {"t": "Young children", "c": [{"t": "therapy", "c": [{"t": "child won’t speak to doctor", "c": []}, {"t": "medical tools look threatening", "c": []}, {"t": "adults speaking over child", "c": []}, {"t": "stress shows physically, not verbally", "c": []}]}, {"t": "bullying", "c": []}, {"t": "screen interaction", "c": [{"t": "child glued to device", "c": []}, {"t": "gaming as emotional outlet", "c": []}, {"t": "online bullying without visible cues", "c": []}]}, {"t": "home environment", "c": [{"t": "parents’ stress", "c": []}, {"t": "children mirror emotional climate", "c": []}, {"t": "sibling power dynamics", "c": []}]}]}, {"t": "Differently abled", "c": [{"t": "Augmentative and Alternative Communication (AAC)", "c": []}, {"t": "deaf, hard of hearing", "c": [{"t": "conversations happen without them noticing", "c": []}, {"t": "masks block lip-reading", "c": []}, {"t": "public announcements are audio-only", "c": []}, {"t": "sirens are sound-based", "c": []}, {"t": "emergency signals not visual enough", "c": []}, {"t": "signing space not respected in crowds", "c": []}]}, {"t": "blind, low vision", "c": [{"t": "facial expressions inaccessible", "c": []}, {"t": "visual signage useless", "c": []}, {"t": "non-verbal cues like “looks” missed entirely", "c": []}]}, {"t": "neurodivergent (autism, ADHD etc.)", "c": [{"t": "overstimulating environments", "c": []}, {"t": "tone misinterpretation", "c": []}, {"t": "sensory overload in classrooms", "c": []}, {"t": "body stimming judged", "c": []}]}, {"t": "physical disabilities", "c": [{"t": "architecture communicates exclusion", "c": []}]}]}, {"t": "Cross-lingual tourists", "c": []}, {"t": "Shock, trauma", "c": []}, {"t": "Emotionally shut-down people", "c": []}]}, {"t": "High stakes", "c": [{"t": "stampedes", "c": []}, {"t": "disaster zones", "c": []}, {"t": "stray dog encounters", "c": []}]}, {"t": "Power display", "c": [{"t": "government architecture", "c": []}, {"t": "monument scale", "c": []}, {"t": "museum narratives", "c": []}]}, {"t": "Intimacy, vulnerability", "c": [{"t": "eye contact", "c": []}, {"t": "hugging", "c": []}, {"t": "gift giving", "c": []}, {"t": "masculinity norms", "c": []}, {"t": "parent-child affection", "c": []}, {"t": "romantic body language", "c": []}]}, {"t": "Digital non-verbal", "c": [{"t": "read receipts", "c": []}, {"t": "emojis", "c": []}, {"t": "typing dots", "c": []}, {"t": "Zoom call behaviours", "c": []}, {"t": "ghosting", "c": []}, {"t": "sharing content", "c": []}]}, {"t": "Environmental communication", "c": [{"t": "urban planning", "c": [{"t": "bench placement", "c": []}, {"t": "street lights", "c": []}, {"t": "garbage disposal systems", "c": []}, {"t": "traffic lights", "c": []}]}, {"t": "architecture", "c": [{"t": "scale", "c": []}, {"t": "texture", "c": []}]}, {"t": "wayfinding and signage", "c": []}]}]};
+const PATH=['Non-verbal communication','Language limited or unavailable','Cross-species','Animal-human'];
+const CTX=['Zoos, wildlife tourism','Companions','Intruders','stray dogs','pets: dogs, cats'];
+const NOTES={'stray dogs':['Coexistence conflict','Systems and state tension','Empathy gap'],
+ 'Zoos, wildlife tourism':['Enclosure design: perceived distance','Distance systems','Misreading animal signals','Information vs embodied understanding: framing the narrative']};
+const world=document.getElementById('world'),svg=document.getElementById('edges'),stage=document.getElementById('stage');
+const all=[];let id=0;
+(function walk(n,d,p){n.id=id++;n.d=d;n.p=p;all.push(n);n.c.forEach(c=>walk(c,d+1,n))})(MAP,0,null);
+const find=t=>all.find(n=>n.t===t);
+// make nodes
+all.forEach(n=>{const e=document.createElement('div');e.className='n'+(n.c.length?'':' leaf')+(n.d===0?' root':'')+(PATH.includes(n.t)&&n.d>0&&n.d<4?' path':'')+(CTX.includes(n.t)?' ctx':'');
+ e.textContent=n.t;e.style.maxWidth=(n.c.length?240:260)+'px';e.style.width='max-content';world.appendChild(e);n.e=e;n.w=e.offsetWidth;n.h=e.offsetHeight});
+// columns (fixed for every frame)
+const maxd=Math.max(...all.map(n=>n.d)),colX=[];let cx0=0;
+for(let d=0;d<=maxd;d++){colX[d]=cx0;cx0+=Math.max(...all.filter(n=>n.d===d).map(n=>n.w))+64}
+(function px(n,x){n.x=x;n.c.forEach(c=>px(c,x+n.w+(n.d===0?72:52)))})(MAP,0);
+const NS='http://www.w3.org/2000/svg';
+all.forEach(n=>{if(!n.p)return;const pa=document.createElementNS(NS,'path');
+ const hot=(PATH.includes(n.t)&&n.d>0&&n.d<4)||(CTX.includes(n.t)&&(PATH.includes(n.p.t)||CTX.includes(n.p.t)));
+ pa.setAttribute('stroke',hot?'#e00083':'#cfcfcf');pa.setAttribute('stroke-width',hot?2.5:1.5);pa.setAttribute('fill','none');svg.appendChild(pa);n.edge=pa});
+// notes
+const noteEls={};
+Object.entries(NOTES).forEach(([t,list])=>{const hd=document.createElement('div');hd.className='notehead';hd.textContent='Notes';world.appendChild(hd);
+ const els=list.map(txt=>{const e=document.createElement('div');e.className='note';e.textContent=txt;e.style.maxWidth='280px';e.style.width='max-content';world.appendChild(e);return e});
+ noteEls[t]=[hd,...els].map(e=>({e,w:e.offsetWidth,h:e.offsetHeight}))});
+// layout for a given set of open nodes
+function layout(open,closed){closed=closed||new Set();const ex=n=>(open==='all'||open.has(n))&&!closed.has(n);const vis=new Set();
+ (function v(n){vis.add(n);if(ex(n))n.c.forEach(v)})(MAP);
+ const kids=n=>ex(n)?n.c:[];
+ function lay(n,top){const c=kids(n);if(!c.length){n.ty=top;return n.h}
+  let y=top;c.forEach((k,i)=>{if(i)y+=(kids(k).length||kids(c[i-1]).length)?22:4;y+=lay(k,y)});
+  const a=c[0],b=c[c.length-1];n.ty=((a.ty+a.h/2)+(b.ty+b.h/2))/2-n.h/2;
+  if(n.ty<top){const s=top-n.ty;(function sh(m){m.ty+=s;kids(m).forEach(sh)})(n)} return Math.max(y,n.ty+n.h)-top}
+ lay(MAP,0);
+ all.forEach(n=>{if(!vis.has(n)){let p=n.p;while(!vis.has(p))p=p.p;n.ty=p.ty+p.h/2-n.h/2;n.tx=p.x}else n.tx=n.x});
+ const notes=[];
+ Object.entries(noteEls).forEach(([t,l])=>{const n=find(t);const on=vis.has(n)&&kids(n).length;
+  const bb=bbox(sub(n).filter(m=>vis.has(m)),'t');
+  if(bb.w>bb.h*1.4){const x0=n.x+n.w+52,maxX=Math.max(bb.x+bb.w,x0+520);let x=x0,y=0,rowH=0;
+   l.slice(1).forEach(o=>{if(x+o.w>maxX&&x>x0){x=x0;y+=rowH+10;rowH=0}o.tx=x;o.ty=y;x+=o.w+10;rowH=Math.max(rowH,o.h)});
+   const off=bb.y-40-(y+rowH);l.forEach((o,i)=>{o.on=on;if(on)notes.push(o);if(!i){o.tx=x0;o.ty=off-22}else o.ty+=off})}
+  else{const tot=l.slice(1).reduce((s,o)=>s+o.h+10,0);let y=bb.y+bb.h/2-tot/2,x=bb.x+bb.w+70;
+   l.forEach((o,i)=>{o.tx=x;o.ty=i?y:y-22;if(i)y+=o.h+10;o.on=on;if(on)notes.push(o)})}});
+ return {vis,notes}}
+function sub(n,k=99,o=[]){o.push(n);if(k>0)n.c.forEach(c=>sub(c,k-1,o));return o}
+function bbox(ns,pre){const X=pre?'tx':'x',Y=pre?'ty':'y';let a=1e9,b=1e9,c=-1e9,d=-1e9;ns.forEach(n=>{const x=n[X]??n.x,y=n[Y];a=Math.min(a,x);b=Math.min(b,y);c=Math.max(c,x+n.w);d=Math.max(d,y+n.h)});return{x:a,y:b,w:c-a,h:d-b}}
+// frames
+const L=find('Language limited or unavailable'),X=find('Cross-species'),AH=find('Animal-human'),SD=find('stray dogs'),CO=find('Companions'),ZO=find('Zoos, wildlife tourism'),IN=find('Intruders');
+const FR=[
+ {t:'The whole map',s:'I started wide, with every place communication happens without words.',open:'all'},
+ {t:'Started wide: non-verbal communication',s:'Six branches. The one I followed was where language is limited or unavailable.',open:[MAP],focus:()=>sub(MAP,1)},
+ {t:'Where language is limited or unavailable',s:'Children, differently abled people, tourists, trauma. And other species.',open:[MAP,L],focus:()=>sub(L,1)},
+ {t:'Cross-species',s:'Animal-animal, animal-computer, and animal-human, which is where it opened up.',open:[MAP,L,X],focus:()=>sub(X,1)},
+ {t:'Animal-human',s:'Food, companions, intruders, sacred beings, zoos. Three became contexts: the street, the home and the zoo.',open:[MAP,L,X,AH,ZO,CO,IN],focus:()=>sub(AH,2)},
+ {t:'Context 1: the street',s:'Stray dogs, and everything around them.',open:'all',closed:()=>SD.c,focus:()=>sub(SD,1),notes:['stray dogs']},
+ {t:'The street, in detail',s:'Stray dogs.',open:'all',focus:()=>sub(SD),notes:['stray dogs']},
+ {t:'Context 2: the home',s:'Companions: pets, dogs and cats.',open:'all',focus:()=>sub(CO)},
+ {t:'Context 3: the zoo',s:'Zoos and wildlife tourism.',open:'all',focus:()=>sub(ZO),notes:['Zoos, wildlife tourism']},
+ {t:'The whole map',s:'All of it, to arrive at one place: the zoo.',open:'all'}];
+let cur=0,cam={x:0,y:0,s:1},raf=0;
+function apply(){world.style.transform=`translate(${cam.x}px,${cam.y}px) scale(${cam.s})`}
+function draw(){all.forEach(n=>{n.e.style.left=n.x+'px';n.e.style.top=n.y+'px';if(n.edge){const p=n.p,x1=p.x+p.w,y1=p.y+p.h/2,x2=n.x,y2=n.y+n.h/2,m=x1+(x2-x1)*.5;n.edge.setAttribute('d',`M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}`)}});
+ Object.values(noteEls).flat().forEach(o=>{o.e.style.left=o.cx+'px';o.e.style.top=o.cy+'px'})}
+function fitCam(bb){const W=stage.clientWidth,H=stage.clientHeight,top=W<600?70:(W<900?96:110),pad=W<600?16:56;
+ const s=Math.min((W-pad*2)/bb.w,(H-top-pad-40)/bb.h,1.9);return{s,x:(W-bb.w*s)/2-bb.x*s,y:top+(H-top-40-bb.h*s)/2-bb.y*s}}
+let first=true;
+function go(i){cur=(i+FR.length)%FR.length;const f=FR[cur];const open=f.open==='all'?'all':new Set(f.open);
+ const {vis,notes}=layout(open,f.closed?new Set(f.closed()):null);const fo=f.focus?f.focus().filter(n=>vis.has(n)):null,set=fo?new Set(fo):null;
+ const fnotes=(f.notes||[]).flatMap(t=>noteEls[t]).filter(o=>o.on);
+ all.forEach(n=>{const on=vis.has(n)&&(!set||set.has(n));n.e.style.opacity=vis.has(n)?(on?1:.16):0;n.e.style.pointerEvents=vis.has(n)?'':'none';
+  if(n.edge)n.edge.style.opacity=vis.has(n)?((!set||(set.has(n)&&set.has(n.p)))?1:.16):0});
+ Object.entries(noteEls).forEach(([t,l])=>l.forEach(o=>o.e.style.opacity=o.on?((!set||(f.notes||[]).includes(t))?1:.16):0));
+ const tb=fo?bbox([...fo,...fnotes],'t'):bbox([...[...vis],...notes],'t');const to=fitCam(tb);
+ const from={c:{...cam},n:all.map(n=>[n.x,n.y]),o:Object.values(noteEls).flat().map(o=>[o.cx??o.tx,o.cy??o.ty])};
+ cancelAnimationFrame(raf);const T=first?0:1050,t0=performance.now();first=false;
+ const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+ (function step(now){const k=T?Math.min(1,(now-t0)/T):1,e=ease(k);
+  all.forEach((n,j)=>{n.y=from.n[j][1]+(n.ty-from.n[j][1])*e});
+  Object.values(noteEls).flat().forEach((o,j)=>{o.cx=from.o[j][0]+(o.tx-from.o[j][0])*e;o.cy=from.o[j][1]+(o.ty-from.o[j][1])*e});
+  // camera: zoom in log space
+  const ls=Math.log(from.c.s)+(Math.log(to.s)-Math.log(from.c.s))*e;cam.s=Math.exp(ls);
+  cam.x=from.c.x+(to.x-from.c.x)*e;cam.y=from.c.y+(to.y-from.c.y)*e;draw();apply();
+  if(k<1)raf=requestAnimationFrame(step)})(t0);
+ document.getElementById('ht').textContent=f.t;document.getElementById('hs').textContent=f.s;document.getElementById('ct').textContent=(cur+1)+' / '+FR.length}
+all.forEach(n=>{n.y=0});
+const full={w:1,h:1};
+document.getElementById('nx').onclick=()=>go(cur+1);document.getElementById('pv').onclick=()=>go(cur-1);
+document.getElementById('ov').onclick=()=>go(0);
+document.getElementById('fs').onclick=()=>{const d=document.documentElement;document.fullscreenElement?document.exitFullscreen():(d.requestFullscreen||d.webkitRequestFullscreen).call(d)};
+addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(e.key)){e.preventDefault();go(cur+1)}
+ else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(cur-1)}else if(e.key==='Escape'||e.key==='0')go(0);else if(e.key==='f')document.getElementById('fs').click()});
+svg.setAttribute('width',8000);svg.setAttribute('height',12000);
+// free pan and zoom
+let drag=null;
+stage.addEventListener('pointerdown',e=>{cancelAnimationFrame(raf);drag={x:e.clientX,y:e.clientY,cx:cam.x,cy:cam.y};stage.classList.add('drag');stage.setPointerCapture(e.pointerId)});
+stage.addEventListener('pointermove',e=>{if(!drag)return;cam.x=drag.cx+e.clientX-drag.x;cam.y=drag.cy+e.clientY-drag.y;apply()});
+stage.addEventListener('pointerup',()=>{drag=null;stage.classList.remove('drag')});
+const embedded=window!==window.top;if(embedded)document.body.classList.add('emb');
+stage.addEventListener('wheel',e=>{if(embedded&&!e.ctrlKey&&!document.fullscreenElement)return;e.preventDefault();const k=Math.exp(-e.deltaY*.0015),r=stage.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+ const s=Math.max(.05,Math.min(4,cam.s*k));cam.x=mx-(mx-cam.x)*s/cam.s;cam.y=my-(my-cam.y)*s/cam.s;cam.s=s;cancelAnimationFrame(raf);apply()},{passive:false});
+addEventListener('resize',()=>{first=true;go(cur)});
+const start=parseInt(new URLSearchParams(location.search).get('step')||'1')-1;
+document.getElementById('hint').textContent=embedded?'Arrows to step · drag to move · pinch or ⌘/Ctrl + scroll to zoom':'Arrow keys or the buttons to step · drag and scroll to explore';
+document.fonts.ready.then(()=>{go(start)});
+</script></body></html>
