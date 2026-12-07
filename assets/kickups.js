@@ -6,7 +6,7 @@
      - him: he runs under it and kicks it back to you. If he can't get there in time, or slips, you win.
    Every touch of yours repaints the room in a bright colour; the words flip black or white to stay readable.
    What it says sits on the right, set like the rest of the landing text. Lines are DRAFT.
-   He is drawn from one picture cut into parts (head, body, arms, legs) that turn at the neck, shoulders and hips.
+   He is one pixel picture that hops, leans and turns to face where he runs.
    Loaded only when someone starts a game. */
 window.Kickups = (() => {
   let on = false;
@@ -30,36 +30,10 @@ window.Kickups = (() => {
   };
   const inkOn = hex => ((lum(hex) + .05) / .05 > 1.05 / (lum(hex) + .05) ? '#000000' : '#ffffff');
 
-  // ---------- the sprite: one picture, cut into parts that turn at the joints ----------
-  const SW = 42, SH = 137;                         // the picture's size in its own pixels
-  const PAD = 34, TOP = 34, BOT = 6;               // room around him for arms going up and legs kicking out
-  const CW = SW + PAD * 2, CH = SH + TOP + BOT;
-  const J = { neck: [20, 25], shL: [8, 33], shR: [33, 33], hipL: [11, 72], hipR: [27, 72] };
-  const armL = (x, y) => (y >= 30 && y <= 70 && x <= 9) || (y > 70 && y <= 82 && x <= 5);
-  const armR = (x, y) => (y >= 29 && y <= 70 && x >= 32) || (y > 70 && y <= 82 && x >= 29);
-  const PART = (x, y) => y <= 25 ? 'head' : armL(x, y) ? 'armL' : armR(x, y) ? 'armR'
-                       : y >= 71 ? (x <= 18 ? 'legL' : 'legR') : 'body';
-  let parts = null;
+  // ---------- the sprite: one picture, moved as a whole (no cut-up limbs). A sprite sheet with drawn poses can replace it later.
+  const SW = 22, SH = 55;                          // the picture's size in its own pixels
   const img = new Image();
-  const ready = new Promise(res => {
-    img.onload = () => {
-      const src = document.createElement('canvas'); src.width = SW; src.height = SH;
-      const sx = src.getContext('2d'); sx.drawImage(img, 0, 0);
-      const data = sx.getImageData(0, 0, SW, SH);
-      parts = {};
-      for (const name of ['legL', 'legR', 'body', 'armL', 'armR', 'head']) {
-        const c = document.createElement('canvas'); c.width = SW; c.height = SH;
-        const cx = c.getContext('2d'), out = cx.createImageData(SW, SH);
-        for (let y = 0; y < SH; y++) for (let x = 0; x < SW; x++) {
-          if (PART(x, y) !== name) continue;
-          const i = (y * SW + x) * 4; for (let k = 0; k < 4; k++) out.data[i + k] = data.data[i + k];
-        }
-        cx.putImageData(out, 0, 0); parts[name] = c;
-      }
-      res();
-    };
-    img.onerror = () => res();
-  });
+  const ready = new Promise(res => { img.onload = res; img.onerror = res; });
   img.src = 'assets/me-pixel.png';
 
   function start(o = {}) {
@@ -76,7 +50,7 @@ window.Kickups = (() => {
 
     const h = (tag, cls, parent, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; };
     const ov = h('div', 'ku', body);
-    const me = h('canvas', 'ku-me dark', ov); me.width = CW; me.height = CH;
+    const me = h('canvas', 'ku-me dark', ov); me.width = SW; me.height = SH;
     const ctx = me.getContext('2d'); ctx.imageSmoothingEnabled = false;
 
     // the ball: the hollow #OPENTOWORK frame. Its letters are separate so they can jump about when it's kicked.
@@ -120,68 +94,38 @@ window.Kickups = (() => {
 
     // ---------- sizes: whole pixels only, so he stays crisp ----------
     const W = () => innerWidth, H = () => innerHeight;
-    let s = 3;
-    const fit = () => { s = Math.max(2, Math.round((W() <= 700 ? Math.min(H() * .32, W() * .7) : Math.min(H() * .5, 540)) / SH)); };
+    let s = 6;                                                    // screen pixels per sprite pixel
+    const fit = () => { s = Math.max(3, Math.round((W() <= 700 ? Math.min(H() * .3, W() * .6) : Math.min(H() * .46, 500)) / SH)); };
     fit();
+    const tall = () => SH * s;                                    // his height on screen
     const floor = () => H() - 8;
-    const R = () => 15 * s;                                       // the ball: the size of the ring round his head, always
-    const kickY = () => floor() - 34 * s;                         // where his foot meets the ball
-    const reach = () => 26 * s;
-    const vmax = () => Math.max(300 * s, W() * .7);                                   // how fast he can run
+    const R = () => tall() * .16;                                 // the ball: the size of the ring round his head, always
+    const kickY = () => floor() - tall() * .22;                   // where his foot meets the ball
+    const reach = () => tall() * .28;
+    const vmax = () => Math.max(tall() * 2.2, W() * .7);          // how fast he can run
     let fx = o.from ? o.from.left + o.from.width / 2 : W() * .6;  // his middle, in screen px
-    fx = Math.min(W() - 30 * s, Math.max(30 * s, fx));
+    fx = Math.min(W() - tall() * .3, Math.max(tall() * .3, fx));
     let fvx = 0, lean = 0;
 
     // ---------- his poses ----------
-    let pose = 'idle', poseT = 0, kickFoot = 'R', runPhase = 0, slipped = false;
-    function drawMe(t) {
-      if (!parts) return;
-      ctx.clearRect(0, 0, CW, CH);
-      const P = { neck: 0, armL: 0, armR: 0, legL: 0, legR: 0, dy: 0 };
-      const sp = Math.min(1, Math.abs(fvx) / vmax());
-      if (pose === 'run' || (pose === 'idle' && sp > .05)) {
-        const sw = Math.sin(runPhase);
-        P.legL = sw * 20 * sp; P.legR = -sw * 20 * sp; P.armL = -sw * 24 * sp; P.armR = sw * 24 * sp;
-        P.dy = -Math.round(Math.abs(Math.cos(runPhase)) * 2 * sp);
-      } else if (pose === 'idle') {
-        P.dy = Math.round(Math.sin(t * 3) * .6); P.armL = Math.sin(t * 2) * 3; P.armR = -Math.sin(t * 2) * 3;
-      }
-      if (pose === 'kick') {
-        const k = Math.sin(Math.PI * Math.min(1, poseT / .34));
-        if (kickFoot === 'L') P.legL = 52 * k; else P.legR = -52 * k;
-        P.armL += 18 * k; P.armR -= 18 * k; P.dy = Math.round(k);
-      }
-      if (pose === 'cheer') {
-        const wave = Math.sin(poseT * 12) * 10;
-        P.armL = 155 + wave; P.armR = -155 - wave; P.dy = -Math.round(Math.abs(Math.sin(poseT * 7)) * 12);
-        P.neck = Math.sin(poseT * 7) * 4;
-      }
-      if (pose === 'shrug') {
-        const k = Math.min(1, poseT / .25);
-        P.armL = 38 * k; P.armR = -38 * k; P.neck = 9 * k; P.dy = -Math.round(k);
-      }
-      if (pose === 'slip') {
-        const k = Math.min(1, poseT / .3);
-        P.legL = 28 * k; P.legR = -40 * k; P.armL = 70 * k; P.armR = -95 * k;
-      }
-      const part = (name, j, deg, dy = P.dy) => {
-        ctx.save();
-        ctx.translate(PAD + j[0], TOP + j[1] + dy);
-        ctx.rotate(deg * Math.PI / 180);
-        ctx.drawImage(parts[name], -j[0], -j[1]);
-        ctx.restore();
-      };
-      part('legL', J.hipL, P.legL, 0); part('legR', J.hipR, P.legR, 0);
-      part('body', [0, 0], 0); part('head', J.neck, P.neck);
-      part('armL', J.shL, P.armL); part('armR', J.shR, P.armR);
+    let pose = 'idle', poseT = 0, kickFoot = 'R', runPhase = 0, slipped = false, face = 1;
+    function drawMe() {
+      ctx.clearRect(0, 0, SW, SH);
+      if (img.complete && img.naturalWidth) ctx.drawImage(img, 0, 0);
     }
-    function placeMe() {
-      me.style.width = CW * s + 'px'; me.style.height = CH * s + 'px';
-      let tr = `translate(${fx - (PAD + SW / 2) * s}px, ${floor() - (TOP + SH) * s}px)`;
-      if (pose === 'slip') tr += ` rotate(${-78 * Math.min(1, poseT / .3)}deg)`;
-      else tr += ` rotate(${lean}deg)`;
-      me.style.transform = tr;
-      me.style.transformOrigin = `${(PAD + SW / 2) * s}px ${(TOP + SH) * s}px`;
+    function placeMe(t = 0) {
+      me.style.width = SW * s + 'px'; me.style.height = SH * s + 'px';
+      let dy = 0, rot = lean, sx = 1, sy = 1;
+      const sp = Math.min(1, Math.abs(fvx) / vmax());
+      if (Math.abs(fvx) > 30) face = fvx < 0 ? -1 : 1;
+      if (pose === 'run' || (pose === 'idle' && sp > .05)) dy = -Math.abs(Math.sin(runPhase)) * s * 3 * sp;        // little hops as he runs
+      else if (pose === 'idle') dy = Math.round(Math.sin(t * 3)) * s * .5;
+      if (pose === 'kick') { const k = Math.sin(Math.PI * Math.min(1, poseT / .3)); dy = -k * s * 4; rot = (kickFoot === 'L' ? -1 : 1) * 10 * k; sy = 1 + .06 * k; sx = 1 - .04 * k; }
+      if (pose === 'cheer') { dy = -Math.abs(Math.sin(poseT * 8)) * s * 8; sy = 1 + .05 * Math.cos(poseT * 16); }
+      if (pose === 'shrug') { rot = Math.sin(poseT * 9) * 6 * Math.max(0, 1 - poseT / 1.2); }
+      if (pose === 'slip') rot = -80 * Math.min(1, poseT / .3);
+      me.style.transformOrigin = `${SW * s / 2}px ${SH * s}px`;
+      me.style.transform = `translate(${Math.round(fx - SW * s / 2)}px, ${Math.round(floor() - SH * s + dy)}px) rotate(${rot}deg) scale(${face * sx}, ${sy})`;
     }
     const setPose = p => { pose = p; poseT = 0; };
 
@@ -270,7 +214,7 @@ window.Kickups = (() => {
       if (b.y < r && b.vy < 0) { b.vy = -b.vy * .6; b.y = r; squash(0); }
       // him: run to where it will come down, kick it if it's within reach
       if (state === 'him' || state === 'intro-drop') {
-        const L = landing(), tgt = Math.min(W() - 22 * s, Math.max(22 * s, L.x));
+        const L = landing(), tgt = Math.min(W() - tall() * .2, Math.max(tall() * .2, L.x));
         const want = Math.max(-vmax(), Math.min(vmax(), (tgt - fx) * 6));
         fvx += (want - fvx) * Math.min(1, dt * 7);
         if (pose !== 'kick' && pose !== 'cheer') setPose(Math.abs(fvx) > 30 ? 'run' : 'idle');
@@ -290,8 +234,8 @@ window.Kickups = (() => {
         if (pose === 'run' && Math.abs(fvx) < 30) setPose('idle');
       } else fvx *= Math.pow(.02, dt);
       if (pose === 'kick' && poseT > .34 && state !== 'him') setPose('idle');
-      fx = Math.min(W() - 22 * s, Math.max(22 * s, fx + fvx * dt));
-      runPhase += Math.abs(fvx) * dt / (9 * s);
+      fx = Math.min(W() - tall() * .2, Math.max(tall() * .2, fx + fvx * dt));
+      runPhase += Math.abs(fvx) * dt / (tall() * .09);
       lean = Math.max(-7, Math.min(7, fvx / vmax() * 7));
       // the floor
       if (b.y >= floor() - r) {
@@ -308,7 +252,7 @@ window.Kickups = (() => {
           else { b.vy = 0; return end(state === 'drop-his'); }
         }
       }
-      drawMe(t); placeMe(); drawBall();
+      placeMe(t); drawBall();
       raf = requestAnimationFrame(step);
     }
 
@@ -328,12 +272,12 @@ window.Kickups = (() => {
     ready.then(() => {
       if (!on) return;
       t0 = performance.now();
-      drawMe(0); placeMe();
+      drawMe(); placeMe(0);
       requestAnimationFrame(() => { ov.classList.add('in'); me.classList.remove('dark'); });
       // the ring round his head becomes the ball, the same size it already is
       setTimeout(() => {
         if (!on) return;
-        b.x = fx; b.y = floor() - (SH - 13) * s; b.vx = 0; b.vy = 0;
+        b.x = fx; b.y = floor() - tall() * .83; b.vx = 0; b.vy = 0;
         ball.hidden = false; ball.classList.add('pop'); drawBall();
         setTimeout(() => {
           if (!on) return;
@@ -344,7 +288,7 @@ window.Kickups = (() => {
         }, 900);
       }, reduce ? 200 : 900);
       // idle until then
-      const idle = now => { if (!on || state !== 'intro') return; drawMe((now - t0) / 1000); placeMe(); requestAnimationFrame(idle); };
+      const idle = now => { if (!on || state !== 'intro') return; placeMe((now - t0) / 1000); requestAnimationFrame(idle); };
       requestAnimationFrame(idle);
     });
 
@@ -366,7 +310,7 @@ window.Kickups = (() => {
         if ((b.x < R() && b.vx < 0) || (b.x > W() - R() && b.vx > 0)) b.vx = -b.vx * .5;
         fvx *= Math.pow(.02, dt); fx += fvx * dt; lean = 0;
         if (pose === 'cheer' && poseT > 2.4) setPose('idle');
-        drawMe((now - t0) / 1000); placeMe(); drawBall();
+        placeMe((now - t0) / 1000); drawBall();
         raf = requestAnimationFrame(after);
       };
       raf = requestAnimationFrame(after);
@@ -383,7 +327,7 @@ window.Kickups = (() => {
       o.onClose && o.onClose();
     }
     const key = e => { if (e.key === 'Escape') close(); };
-    const place = () => { fit(); fx = Math.min(W() - 22 * s, Math.max(22 * s, fx)); placeMe(); drawBall(); placeSay(); };
+    const place = () => { fit(); fx = Math.min(W() - tall() * .2, Math.max(tall() * .2, fx)); placeMe(); drawBall(); placeSay(); };
     addEventListener('keydown', key); addEventListener('resize', place);
   }
 
