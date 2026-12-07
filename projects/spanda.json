@@ -221,7 +221,12 @@
    "h": 57.9,
    "text": "A paw-shaped object for school children at the zoo, held against the chest. While a guide talks about the animal in front of them, the child receives the animal’s state as a sensation.",
    "anim": {},
-   "size": "s"
+   "size": "s",
+   "modes": [
+    "full",
+    "quick",
+    "tldr"
+   ]
   },
   {
    "id": "sp023t",
@@ -342,7 +347,12 @@
     "newTab": true
    },
    "anim": {},
-   "size": "s"
+   "size": "s",
+   "modes": [
+    "full",
+    "quick",
+    "tldr"
+   ]
   },
   {
    "id": "sp044t",
@@ -433,7 +443,11 @@
    "h": 25.2,
    "text": "The Street and stray animals",
    "anim": {},
-   "weight": 700
+   "weight": 700,
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp052t",
@@ -444,7 +458,11 @@
    "h": 57.9,
    "text": "Ahmedabad has about 1.5 lakh street dogs by current AMC estimates. Anti-rabies vaccinations have surged to 7,500 a month. The AMC has notified only 126 designated feeding spots for the entire city.",
    "anim": {},
-   "size": "s"
+   "size": "s",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp053t",
@@ -456,7 +474,11 @@
    "text": "Times of India, Jan 2026.",
    "anim": {},
    "size": "c",
-   "color": "mute"
+   "color": "mute",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp061p",
@@ -468,7 +490,11 @@
    "src": "projects/media/spanda/tour.html?c=board-street",
    "caption": "The street board. Use the arrows to step through it, or drag around.",
    "capShow": true,
-   "anim": {}
+   "anim": {},
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp062t",
@@ -479,7 +505,11 @@
    "h": 25.2,
    "text": "The urban house and pets",
    "anim": {},
-   "weight": 700
+   "weight": 700,
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp063t",
@@ -490,7 +520,11 @@
    "h": 77.9,
    "text": "India’s pet dog population is projected to hit 43.9 million by late 2026, with 63% of urban households owning at least one dog. Ahmedabad sees only a 38% registration rate. 70% of the city’s new pet owners live in high-rises, where the service lift is the primary interface.",
    "anim": {},
-   "size": "s"
+   "size": "s",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp064t",
@@ -502,7 +536,11 @@
    "text": "Dogster 2026; Gujarat Samachar 2026.",
    "anim": {},
    "size": "c",
-   "color": "mute"
+   "color": "mute",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp071p",
@@ -514,7 +552,11 @@
    "src": "projects/media/spanda/tour.html?c=board-home",
    "caption": "The urban house board. Use the arrows to step through it, or drag around.",
    "capShow": true,
-   "anim": {}
+   "anim": {},
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp072t",
@@ -607,7 +649,11 @@
    "text": "secondary research",
    "anim": {},
    "color": "mute",
-   "nav": "secondary research"
+   "nav": "secondary research",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp081t",
@@ -618,7 +664,11 @@
    "h": 25.2,
    "text": "How people visit zoos",
    "anim": {},
-   "weight": 700
+   "weight": 700,
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp082t",
@@ -629,7 +679,11 @@
    "h": 57.9,
    "text": "Zoo visits are mostly about recognising and identifying animals, and not relating to them. This creates a distance where visitors disengage, provoke animals to trigger a reaction, and treat them as objects of spectacle.",
    "anim": {},
-   "size": "s"
+   "size": "s",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp092g",
@@ -674,6 +728,10 @@
      "anim": {},
      "size": "s"
     }
+   ],
+   "modes": [
+    "full",
+    "quick"
    ]
   },
   {
@@ -719,6 +777,10 @@
      "anim": {},
      "size": "s"
     }
+   ],
+   "modes": [
+    "full",
+    "quick"
    ]
   },
   {
@@ -764,6 +826,10 @@
      "anim": {},
      "size": "s"
     }
+   ],
+   "modes": [
+    "full",
+    "quick"
    ]
   },
   {
@@ -938,91 +1004,116 @@
    "h": 25.2,
    "text": "Policy",
    "anim": {},
-   "weight": 700
+   "weight": 700,
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp110t",
    "type": "text",
    "x": 351.15,
-   "y": 7210.54,
+   "y": 7281.18,
    "w": 404.08,
    "h": 25.2,
    "text": "Learning and empathy",
    "anim": {},
-   "weight": 700
+   "weight": 700,
+   "modes": [
+    "full"
+   ]
   },
   {
    "id": "sp111t",
    "type": "text",
    "x": 351.15,
-   "y": 7239.49,
+   "y": 7258.99,
    "w": 404.08,
    "h": 38.6,
    "text": "The 43rd CZA meeting (3 Feb 2026) mandated that zoos transition from “display centres” to spaces for “research, learning, and inspiring empathy.”",
    "anim": {},
-   "size": "s"
+   "size": "s",
+   "modes": [
+    "full"
+   ]
   },
   {
    "id": "sp112t",
    "type": "text",
    "x": 351.15,
-   "y": 7344.47,
+   "y": 7415.11,
    "w": 404.08,
    "h": 25.2,
    "text": "Student feedback",
    "anim": {},
-   "weight": 700
+   "weight": 700,
+   "modes": [
+    "full"
+   ]
   },
   {
    "id": "sp113t",
    "type": "text",
    "x": 351.15,
-   "y": 7373.42,
+   "y": 7444.06,
    "w": 404.08,
    "h": 57.9,
    "text": "The 44th CZA meeting (28 Feb 2026) instructed schools to hold “exclusive classes” to seek “collective suggestions for strengthening zoos” following visits.",
    "anim": {},
-   "size": "s"
+   "size": "s",
+   "modes": [
+    "full"
+   ]
   },
   {
    "id": "sp114t",
    "type": "text",
    "x": 351.15,
-   "y": 7478.4,
+   "y": 7549.04,
    "w": 404.08,
    "h": 25.2,
    "text": "The viewer’s perspective",
    "anim": {},
-   "weight": 700
+   "weight": 700,
+   "modes": [
+    "full"
+   ]
   },
   {
    "id": "sp115t",
    "type": "text",
    "x": 351.15,
-   "y": 7507.35,
+   "y": 7577.99,
    "w": 404.08,
    "h": 57.9,
    "text": "MoS Shri Kirti Vardhan Singh called for technology and stakeholder collaboration to improve zoos from the “viewer’s perspective”, to counter the “loss of sensitivity” in younger generations.",
    "anim": {},
-   "size": "s"
+   "size": "s",
+   "modes": [
+    "full"
+   ]
   },
   {
    "id": "sp116t",
    "type": "text",
    "x": 351.15,
-   "y": 7572.33,
+   "y": 7642.97,
    "w": 404.08,
    "h": 19.3,
    "text": "Source: PIB Delhi.",
    "anim": {},
    "size": "c",
-   "color": "mute"
+   "color": "mute",
+   "modes": [
+    "full"
+   ]
   },
   {
    "id": "sp117t",
    "type": "text",
    "x": 351.15,
-   "y": 7636.7,
+   "y": 7707.34,
    "w": 404.08,
    "h": 25.2,
    "text": "The user",
@@ -1033,7 +1124,7 @@
    "id": "sp120g",
    "type": "group",
    "x": 351.15,
-   "y": 7665.66,
+   "y": 7736.3,
    "w": 191.31,
    "h": 127.05,
    "anim": {},
@@ -1068,7 +1159,7 @@
    "id": "sp123g",
    "type": "group",
    "x": 563.92,
-   "y": 7665.66,
+   "y": 7736.3,
    "w": 191.31,
    "h": 127.05,
    "anim": {},
@@ -1103,7 +1194,7 @@
    "id": "sp124t",
    "type": "text",
    "x": 351.15,
-   "y": 7808.71,
+   "y": 7879.35,
    "w": 404.08,
    "h": 57.9,
    "text": "School-aged children. 6 to 14. Organised group visits. Highest provocation rate of any visitor group. Lowest biodiversity literacy. First and often only direct encounter with these animals.",
@@ -1114,7 +1205,7 @@
    "id": "sp125t",
    "type": "text",
    "x": 32,
-   "y": 7884.68,
+   "y": 7955.32,
    "w": 297.7,
    "h": 19.3,
    "text": "insight",
@@ -1126,7 +1217,7 @@
    "id": "sp126t",
    "type": "text",
    "x": 351.15,
-   "y": 7881.68,
+   "y": 7952.32,
    "w": 404.08,
    "h": 25.2,
    "text": "What lands here lands for life.",
@@ -1138,42 +1229,54 @@
    "id": "sp127t",
    "type": "text",
    "x": 351.15,
-   "y": 8393.4,
+   "y": 8464.04,
    "w": 404.08,
    "h": 25.2,
    "text": "What the tiger is actually doing",
    "anim": {},
-   "weight": 700
+   "weight": 700,
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp128t",
    "type": "text",
    "x": 351.15,
-   "y": 8462.36,
+   "y": 8533.0,
    "w": 191.31,
    "h": 19.3,
    "text": "what you see",
    "anim": {},
    "size": "c",
-   "color": "mute"
+   "color": "mute",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp129t",
    "type": "text",
    "x": 563.92,
-   "y": 8462.36,
+   "y": 8533.0,
    "w": 404.08,
    "h": 19.3,
    "text": "what is actually happening",
    "anim": {},
    "size": "c",
-   "color": "mute"
+   "color": "mute",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp133g",
    "type": "group",
    "x": 351.15,
-   "y": 8494.73,
+   "y": 8565.37,
    "w": 616.85,
    "h": 39.8,
    "anim": {},
@@ -1201,6 +1304,10 @@
      "anim": {},
      "size": "s"
     }
+   ],
+   "modes": [
+    "full",
+    "quick"
    ]
   },
   {
@@ -1208,16 +1315,20 @@
    "type": "box",
    "fill": "faint",
    "x": 351.15,
-   "y": 8546.53,
+   "y": 8617.17,
    "w": 616.85,
    "h": 1,
-   "anim": {}
+   "anim": {},
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp137g",
    "type": "group",
    "x": 351.15,
-   "y": 8560.53,
+   "y": 8631.17,
    "w": 616.85,
    "h": 56.97,
    "anim": {},
@@ -1245,6 +1356,10 @@
      "anim": {},
      "size": "s"
     }
+   ],
+   "modes": [
+    "full",
+    "quick"
    ]
   },
   {
@@ -1252,16 +1367,20 @@
    "type": "box",
    "fill": "faint",
    "x": 351.15,
-   "y": 8629.36,
+   "y": 8700.0,
    "w": 616.85,
    "h": 1,
-   "anim": {}
+   "anim": {},
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp141g",
    "type": "group",
    "x": 351.15,
-   "y": 8643.36,
+   "y": 8714.0,
    "w": 616.85,
    "h": 56.97,
    "anim": {},
@@ -1289,6 +1408,10 @@
      "anim": {},
      "size": "s"
     }
+   ],
+   "modes": [
+    "full",
+    "quick"
    ]
   },
   {
@@ -1296,16 +1419,20 @@
    "type": "box",
    "fill": "faint",
    "x": 351.15,
-   "y": 8712.19,
+   "y": 8782.83,
    "w": 616.85,
    "h": 1,
-   "anim": {}
+   "anim": {},
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp145g",
    "type": "group",
    "x": 351.15,
-   "y": 8726.19,
+   "y": 8796.83,
    "w": 616.85,
    "h": 56.97,
    "anim": {},
@@ -1333,6 +1460,10 @@
      "anim": {},
      "size": "s"
     }
+   ],
+   "modes": [
+    "full",
+    "quick"
    ]
   },
   {
@@ -1340,16 +1471,20 @@
    "type": "box",
    "fill": "faint",
    "x": 351.15,
-   "y": 8795.01,
+   "y": 8865.65,
    "w": 616.85,
    "h": 1,
-   "anim": {}
+   "anim": {},
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp149g",
    "type": "group",
    "x": 351.15,
-   "y": 8809.01,
+   "y": 8879.65,
    "w": 616.85,
    "h": 56.97,
    "anim": {},
@@ -1377,6 +1512,10 @@
      "anim": {},
      "size": "s"
     }
+   ],
+   "modes": [
+    "full",
+    "quick"
    ]
   },
   {
@@ -1384,100 +1523,132 @@
    "type": "box",
    "fill": "faint",
    "x": 351.15,
-   "y": 8877.84,
+   "y": 8948.48,
    "w": 616.85,
    "h": 1,
-   "anim": {}
+   "anim": {},
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp150t",
    "type": "text",
    "x": 351.15,
-   "y": 8891.84,
+   "y": 8962.48,
    "w": 404.08,
    "h": 19.3,
    "text": "Typical visitor remarks, and the tiger’s umwelt behind them.",
    "anim": {},
    "size": "c",
-   "color": "mute"
+   "color": "mute",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp151t",
    "type": "text",
    "x": 32,
-   "y": 8927.21,
+   "y": 8997.85,
    "w": 297.7,
    "h": 19.3,
    "text": "insight",
    "anim": {},
    "size": "c",
-   "color": "accent"
+   "color": "accent",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp152t",
    "type": "text",
    "x": 351.15,
-   "y": 8924.21,
+   "y": 8994.85,
    "w": 404.08,
    "h": 25.2,
    "text": "Stillness is vigilant mapping.",
    "anim": {},
    "weight": 700,
-   "color": "accent"
+   "color": "accent",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp153t",
    "type": "text",
    "x": 351.15,
-   "y": 8953.17,
+   "y": 9023.81,
    "w": 404.08,
    "h": 19.3,
    "text": "Felid Sensory Biology.",
    "anim": {},
    "size": "c",
-   "color": "mute"
+   "color": "mute",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp154t",
    "type": "text",
    "x": 32,
-   "y": 8988.54,
+   "y": 9059.18,
    "w": 297.7,
    "h": 19.3,
    "text": "insight",
    "anim": {},
    "size": "c",
-   "color": "accent"
+   "color": "accent",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp155t",
    "type": "text",
    "x": 351.15,
-   "y": 8985.54,
+   "y": 9056.18,
    "w": 404.08,
    "h": 49.7,
    "text": "Big cats operate in infrasound and spatial acoustic maps imperceptible to humans. The gap is hardware.",
    "anim": {},
    "weight": 700,
-   "color": "accent"
+   "color": "accent",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp156t",
    "type": "text",
    "x": 351.15,
-   "y": 9036.11,
+   "y": 9106.75,
    "w": 404.08,
    "h": 19.3,
    "text": "Umwelt, von Uexküll.",
    "anim": {},
    "size": "c",
-   "color": "mute"
+   "color": "mute",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp157t",
    "type": "text",
    "x": 32,
-   "y": 10018.35,
+   "y": 10088.99,
    "w": 297.7,
    "h": 25.2,
    "text": "primary research",
@@ -1489,7 +1660,7 @@
    "id": "sp158t",
    "type": "text",
    "x": 351.15,
-   "y": 10018.35,
+   "y": 10088.99,
    "w": 404.08,
    "h": 25.2,
    "text": "At the enclosure",
@@ -1500,7 +1671,7 @@
    "id": "sp171g",
    "type": "group",
    "x": 351.15,
-   "y": 10678.77,
+   "y": 10749.41,
    "w": 191.31,
    "h": 140,
    "anim": {},
@@ -1539,13 +1710,17 @@
      "anim": {},
      "size": "s"
     }
+   ],
+   "modes": [
+    "full",
+    "quick"
    ]
   },
   {
    "id": "sp172g",
    "type": "group",
    "x": 563.92,
-   "y": 10678.77,
+   "y": 10749.41,
    "w": 191.31,
    "h": 140,
    "anim": {},
@@ -1584,13 +1759,17 @@
      "anim": {},
      "size": "s"
     }
+   ],
+   "modes": [
+    "full",
+    "quick"
    ]
   },
   {
    "id": "sp173g",
    "type": "group",
    "x": 776.69,
-   "y": 10678.77,
+   "y": 10749.41,
    "w": 191.31,
    "h": 140,
    "anim": {},
@@ -1629,13 +1808,17 @@
      "anim": {},
      "size": "s"
     }
+   ],
+   "modes": [
+    "full",
+    "quick"
    ]
   },
   {
    "id": "sp183g",
    "type": "group",
    "x": 351.15,
-   "y": 10870.42,
+   "y": 10941.06,
    "w": 191.31,
    "h": 183.37,
    "anim": {},
@@ -1674,13 +1857,17 @@
      "anim": {},
      "size": "s"
     }
+   ],
+   "modes": [
+    "full",
+    "quick"
    ]
   },
   {
    "id": "sp184g",
    "type": "group",
    "x": 563.92,
-   "y": 10870.42,
+   "y": 10941.06,
    "w": 191.31,
    "h": 183.37,
    "anim": {},
@@ -1719,13 +1906,17 @@
      "anim": {},
      "size": "s"
     }
+   ],
+   "modes": [
+    "full",
+    "quick"
    ]
   },
   {
    "id": "sp185g",
    "type": "group",
    "x": 776.69,
-   "y": 10870.42,
+   "y": 10941.06,
    "w": 191.31,
    "h": 183.37,
    "anim": {},
@@ -1764,13 +1955,17 @@
      "anim": {},
      "size": "s"
     }
+   ],
+   "modes": [
+    "full",
+    "quick"
    ]
   },
   {
    "id": "sp186p",
    "type": "image",
    "x": 351.15,
-   "y": 11069.79,
+   "y": 11140.43,
    "w": 404.08,
    "h": 345,
    "src": "projects/media/spanda/field-signage-snake.jpg",
@@ -1790,13 +1985,17 @@
    "alt": "An Indian rat snake in a painted glass enclosure, with an information plaque below",
    "zoom": true,
    "caption": "An Indian rat snake and its plaque.",
-   "capShow": true
+   "capShow": true,
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp187p",
    "type": "image",
    "x": 776.69,
-   "y": 11069.79,
+   "y": 11140.43,
    "w": 191.31,
    "h": 345,
    "src": "projects/media/spanda/field-tiger.jpg",
@@ -1822,7 +2021,7 @@
    "id": "sp188p",
    "type": "image",
    "x": 351.15,
-   "y": 11430.91,
+   "y": 11501.55,
    "w": 616.85,
    "h": 300,
    "src": "projects/media/spanda/field-leopard.jpg",
@@ -1842,13 +2041,17 @@
    "alt": "Visitors teasing the leopard at Indroda Nature Park. A common sighting.",
    "zoom": true,
    "caption": "Visitors teasing the leopard at Indroda Nature Park. A common sighting.",
-   "capShow": true
+   "capShow": true,
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp189t",
    "type": "text",
    "x": 457.54,
-   "y": 11778.91,
+   "y": 11849.55,
    "w": 510.46,
    "h": 83.1,
    "text": "The animal is reading the room but nobody in the room knew that.",
@@ -1862,7 +2065,7 @@
    "id": "sp190t",
    "type": "text",
    "x": 457.54,
-   "y": 11857.64,
+   "y": 11928.28,
    "w": 510.46,
    "h": 19.3,
    "text": "At the tiger enclosure, Kankaria.",
@@ -1875,7 +2078,7 @@
    "id": "sp194t",
    "type": "text",
    "x": 351.15,
-   "y": 13288.28,
+   "y": 13358.92,
    "w": 404.08,
    "h": 25.2,
    "text": "Insights",
@@ -1886,7 +2089,7 @@
    "id": "sp195t",
    "type": "text",
    "x": 351.15,
-   "y": 13317.24,
+   "y": 13387.88,
    "w": 404.08,
    "h": 57.9,
    "text": "The zoo’s How Might We questions clustered into three groups. Each group named a different kind of illiteracy. Each of them fed into each other, creating a loop of illiteracy. ",
@@ -1897,7 +2100,7 @@
    "id": "sp205g",
    "type": "group",
    "x": 351.15,
-   "y": 13483.61,
+   "y": 13554.25,
    "w": 191.31,
    "h": 95.7,
    "anim": {},
@@ -1942,7 +2145,7 @@
    "id": "sp206g",
    "type": "group",
    "x": 563.92,
-   "y": 13483.61,
+   "y": 13554.25,
    "w": 191.31,
    "h": 95.7,
    "anim": {},
@@ -1987,7 +2190,7 @@
    "id": "sp207g",
    "type": "group",
    "x": 776.69,
-   "y": 13483.61,
+   "y": 13554.25,
    "w": 191.31,
    "h": 95.7,
    "anim": {},
@@ -2032,7 +2235,7 @@
    "id": "sp208t",
    "type": "text",
    "x": 351.15,
-   "y": 13595.31,
+   "y": 13665.95,
    "w": 404.08,
    "h": 38.6,
    "text": "Signs, guides, and plaques address biographical illiteracy at best. Behavioural and sensorial remain mostly unattended to.",
@@ -2043,7 +2246,7 @@
    "id": "sp209t",
    "type": "text",
    "x": 32,
-   "y": 13652.3,
+   "y": 13722.94,
    "w": 297.7,
    "h": 19.3,
    "text": "insight",
@@ -2055,7 +2258,7 @@
    "id": "sp210t",
    "type": "text",
    "x": 351.15,
-   "y": 13649.3,
+   "y": 13719.94,
    "w": 404.08,
    "h": 49.7,
    "text": "The gap is the ability to receive what the animal is already broadcasting.",
@@ -2067,7 +2270,7 @@
    "id": "sp211t",
    "type": "text",
    "x": 32,
-   "y": 13891.86,
+   "y": 13962.5,
    "w": 297.7,
    "h": 25.2,
    "text": "design direction",
@@ -2079,95 +2282,127 @@
    "id": "sp212t",
    "type": "text",
    "x": 351.15,
-   "y": 13891.86,
+   "y": 13962.5,
    "w": 404.08,
    "h": 25.2,
    "text": "How some traditions relate to animals",
    "anim": {},
-   "weight": 700
+   "weight": 700,
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp213t",
    "type": "text",
    "x": 351.15,
-   "y": 13920.82,
+   "y": 13991.46,
    "w": 404.08,
    "h": 38.6,
    "text": "This knowledge exists (Traditional Ecological Knowledge), but has been lost in modern societies. Indigenous and traditional communities did not have this gap.",
    "anim": {},
-   "size": "s"
+   "size": "s",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp214t",
    "type": "text",
    "x": 351.15,
-   "y": 14025.79,
+   "y": 14096.43,
    "w": 404.08,
    "h": 25.2,
    "text": "Warli tradition",
    "anim": {},
-   "weight": 700
+   "weight": 700,
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp215t",
    "type": "text",
    "x": 351.15,
-   "y": 14054.75,
+   "y": 14125.39,
    "w": 404.08,
    "h": 38.6,
    "text": "Humans and animals depicted at equal scale, in shared ecological space — cohabitation.",
    "anim": {},
-   "size": "s"
+   "size": "s",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp216t",
    "type": "text",
    "x": 351.15,
-   "y": 14140.73,
+   "y": 14211.37,
    "w": 404.08,
    "h": 25.2,
    "text": "Waghoba",
    "anim": {},
-   "weight": 700
+   "weight": 700,
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp217t",
    "type": "text",
    "x": 351.15,
-   "y": 14169.69,
+   "y": 14240.33,
    "w": 404.08,
    "h": 38.6,
    "text": "Western Ghats leopard deity. The animal is a presence to be respected. Territorial boundaries acknowledged before approach. Elaborate rituals are performed in reverence to the deity.",
    "anim": {},
-   "size": "s"
+   "size": "s",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp218t",
    "type": "text",
    "x": 351.15,
-   "y": 14274.66,
+   "y": 14345.3,
    "w": 404.08,
    "h": 25.2,
    "text": "Shamanic soul-transfer",
    "anim": {},
-   "weight": 700
+   "weight": 700,
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "ipo47b7p0",
    "type": "text",
    "x": 351.15,
-   "y": 14303.62,
+   "y": 14374.26,
    "w": 404.08,
    "h": 38.6,
    "text": "A cross-cultural practice of temporarily inhabiting an animal’s body schema to understand its state. Embodied empathy as a method.",
    "anim": {},
-   "size": "s"
+   "size": "s",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp219t",
    "type": "text",
    "x": 351.15,
-   "y": 14608.1,
+   "y": 14678.74,
    "w": 404.08,
    "h": 38.6,
    "text": "The goal of the project then became to turn visitors from passive spectators, to actively engaged kin.",
@@ -2178,7 +2413,7 @@
    "id": "sp220p",
    "type": "image",
    "x": 351.15,
-   "y": 14357.6,
+   "y": 14428.24,
    "w": 404.08,
    "h": 173.3,
    "src": "projects/media/spanda/warli.jpg",
@@ -2197,13 +2432,17 @@
     }
    },
    "caption": "Warli painting.",
-   "capShow": true
+   "capShow": true,
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp221t",
    "type": "text",
    "x": 351.15,
-   "y": 14579.15,
+   "y": 14649.79,
    "w": 404.08,
    "h": 25.2,
    "text": "From spectator to kin",
@@ -2214,7 +2453,7 @@
    "id": "sp222t",
    "type": "text",
    "x": 351.15,
-   "y": 14694.08,
+   "y": 14764.72,
    "w": 191.31,
    "h": 19.3,
    "text": "dimension",
@@ -2226,7 +2465,7 @@
    "id": "sp223t",
    "type": "text",
    "x": 563.92,
-   "y": 14694.08,
+   "y": 14764.72,
    "w": 191.31,
    "h": 19.3,
    "text": "the spectator",
@@ -2238,7 +2477,7 @@
    "id": "sp224t",
    "type": "text",
    "x": 776.69,
-   "y": 14694.08,
+   "y": 14764.72,
    "w": 191.31,
    "h": 19.3,
    "text": "the kin",
@@ -2250,7 +2489,7 @@
    "id": "sp229g",
    "type": "group",
    "x": 351.15,
-   "y": 14726.46,
+   "y": 14797.1,
    "w": 616.85,
    "h": 39.8,
    "anim": {},
@@ -2297,7 +2536,7 @@
    "type": "box",
    "fill": "faint",
    "x": 351.15,
-   "y": 14778.26,
+   "y": 14848.9,
    "w": 616.85,
    "h": 1,
    "anim": {}
@@ -2306,7 +2545,7 @@
    "id": "sp234g",
    "type": "group",
    "x": 351.15,
-   "y": 14792.26,
+   "y": 14862.9,
    "w": 616.85,
    "h": 37.98,
    "anim": {},
@@ -2353,7 +2592,7 @@
    "type": "box",
    "fill": "faint",
    "x": 351.15,
-   "y": 14842.34,
+   "y": 14912.98,
    "w": 616.85,
    "h": 1,
    "anim": {}
@@ -2362,7 +2601,7 @@
    "id": "sp239g",
    "type": "group",
    "x": 351.15,
-   "y": 14856.34,
+   "y": 14926.98,
    "w": 616.85,
    "h": 20.4,
    "anim": {},
@@ -2409,7 +2648,7 @@
    "type": "box",
    "fill": "faint",
    "x": 351.15,
-   "y": 14888.74,
+   "y": 14959.38,
    "w": 616.85,
    "h": 1,
    "anim": {}
@@ -2418,7 +2657,7 @@
    "id": "sp244g",
    "type": "group",
    "x": 351.15,
-   "y": 14902.74,
+   "y": 14973.38,
    "w": 616.85,
    "h": 39.8,
    "anim": {},
@@ -2465,7 +2704,7 @@
    "type": "box",
    "fill": "faint",
    "x": 351.15,
-   "y": 14954.54,
+   "y": 15025.18,
    "w": 616.85,
    "h": 1,
    "anim": {}
@@ -2474,7 +2713,7 @@
    "id": "sp245t",
    "type": "text",
    "x": 32,
-   "y": 15026.54,
+   "y": 15097.18,
    "w": 297.7,
    "h": 19.3,
    "text": "design question",
@@ -2486,7 +2725,7 @@
    "id": "sp246t",
    "type": "text",
    "x": 351.15,
-   "y": 15018.54,
+   "y": 15089.18,
    "w": 616.85,
    "h": 250,
    "text": "“How might we bridge the communication divide in zoos to move from the ‘passive consumption’ of a display toward a visceral encounter with an individual’s presence, triggering a sense of interspecies kinship?”",
@@ -2499,7 +2738,7 @@
    "id": "sp247t",
    "type": "text",
    "x": 32,
-   "y": 15858.01,
+   "y": 15928.65,
    "w": 297.7,
    "h": 19.3,
    "text": "design principles",
@@ -2511,7 +2750,7 @@
    "id": "sp257g",
    "type": "group",
    "x": 351.15,
-   "y": 15855.01,
+   "y": 15925.65,
    "w": 191.31,
    "h": 112.64,
    "anim": {},
@@ -2556,7 +2795,7 @@
    "id": "sp258g",
    "type": "group",
    "x": 563.92,
-   "y": 15855.01,
+   "y": 15925.65,
    "w": 191.31,
    "h": 112.64,
    "anim": {},
@@ -2601,7 +2840,7 @@
    "id": "sp259g",
    "type": "group",
    "x": 776.69,
-   "y": 15855.01,
+   "y": 15925.65,
    "w": 191.31,
    "h": 112.64,
    "anim": {},
@@ -2646,7 +2885,7 @@
    "id": "sp267g",
    "type": "group",
    "x": 351.15,
-   "y": 15983.65,
+   "y": 16054.29,
    "w": 191.31,
    "h": 115.1,
    "anim": {},
@@ -2691,7 +2930,7 @@
    "id": "sp268t",
    "type": "text",
    "x": 32,
-   "y": 15416.62,
+   "y": 15487.26,
    "w": 297.7,
    "h": 19.3,
    "text": "defining the interaction",
@@ -2702,7 +2941,7 @@
   {
    "id": "sp269p",
    "x": 351.15,
-   "y": 15246.72,
+   "y": 15317.36,
    "type": "embed",
    "w": 616.85,
    "h": 500,
@@ -2715,7 +2954,7 @@
    "id": "sp270t",
    "type": "text",
    "x": 32,
-   "y": 16298.91,
+   "y": 16369.55,
    "w": 297.7,
    "h": 25.2,
    "text": "the object",
@@ -2727,7 +2966,7 @@
    "id": "sp271t",
    "type": "text",
    "x": 351.15,
-   "y": 16298.91,
+   "y": 16369.55,
    "w": 404.08,
    "h": 25.2,
    "text": "Held against the chest",
@@ -2738,7 +2977,7 @@
    "id": "sp272p",
    "type": "image",
    "x": 351.15,
-   "y": 16327.87,
+   "y": 16398.51,
    "w": 297.7,
    "h": 230,
    "src": "projects/media/spanda/paw-yellow.jpg",
@@ -2761,7 +3000,7 @@
    "id": "sp273p",
    "type": "image",
    "x": 670.3,
-   "y": 16327.87,
+   "y": 16398.51,
    "w": 297.7,
    "h": 230,
    "src": "projects/media/spanda/paw-blue.jpg",
@@ -2784,7 +3023,7 @@
    "id": "sp274p",
    "type": "image",
    "x": 351.15,
-   "y": 16573.87,
+   "y": 16644.51,
    "w": 297.7,
    "h": 230,
    "src": "projects/media/spanda/paw-pink.jpg",
@@ -2801,13 +3040,17 @@
      "ease": "out"
     }
    },
-   "alt": "The pink paw"
+   "alt": "The pink paw",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp275p",
    "type": "image",
    "x": 670.3,
-   "y": 16573.87,
+   "y": 16644.51,
    "w": 297.7,
    "h": 230,
    "src": "projects/media/spanda/paw-lanyard.jpg",
@@ -2824,35 +3067,47 @@
      "ease": "out"
     }
    },
-   "alt": "The clear paw on its lanyard"
+   "alt": "The clear paw on its lanyard",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp276t",
    "type": "text",
    "x": 351.15,
-   "y": 16851.87,
+   "y": 16922.51,
    "w": 404.08,
    "h": 25.2,
    "text": "Why the chest",
    "anim": {},
-   "weight": 700
+   "weight": 700,
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp277t",
    "type": "text",
    "x": 351.15,
-   "y": 16880.82,
+   "y": 16951.46,
    "w": 404.08,
    "h": 57.9,
    "text": "The chest contains CT afferents that route to the interoceptive cortex. The body reads the signal as coming from within. The wrist is informational touch. The chest is affective touch.",
    "anim": {},
-   "size": "s"
+   "size": "s",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp278t",
    "type": "text",
    "x": 351.15,
-   "y": 16945.8,
+   "y": 17016.44,
    "w": 404.08,
    "h": 19.3,
    "text": "McGlone et al., 2014.",
@@ -2864,7 +3119,7 @@
    "id": "sp279t",
    "type": "text",
    "x": 351.15,
-   "y": 17010.17,
+   "y": 17080.81,
    "w": 404.08,
    "h": 25.2,
    "text": "Form and parts",
@@ -2875,7 +3130,7 @@
    "id": "sp280p",
    "type": "image",
    "x": 351.15,
-   "y": 17039.12,
+   "y": 17109.76,
    "w": 297.7,
    "h": 472.4,
    "src": "projects/media/spanda/exploded-view.jpg",
@@ -2901,110 +3156,146 @@
    "id": "sp281t",
    "type": "text",
    "x": 670.3,
-   "y": 17039.12,
+   "y": 17109.76,
    "w": 297.7,
    "h": 19.3,
    "text": "Shell",
    "anim": {},
    "size": "s",
-   "weight": 700
+   "weight": 700,
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp282t",
    "type": "text",
    "x": 670.3,
-   "y": 17063.52,
+   "y": 17134.16,
    "w": 297.7,
    "h": 38.5,
    "text": "Translucent tinted polycarbonate, satin finish. Electronics visible inside.",
    "anim": {},
-   "size": "s"
+   "size": "s",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp283t",
    "type": "text",
    "x": 670.3,
-   "y": 17117.32,
+   "y": 17187.96,
    "w": 297.7,
    "h": 19.3,
    "text": "Pads",
    "anim": {},
    "size": "s",
-   "weight": 700
+   "weight": 700,
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp284t",
    "type": "text",
    "x": 670.3,
-   "y": 17141.72,
+   "y": 17212.36,
    "w": 297.7,
    "h": 38.5,
    "text": "Soft-touch silicone rubber. 5 contact points, 5 actuators.",
    "anim": {},
-   "size": "s"
+   "size": "s",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp285t",
    "type": "text",
    "x": 670.3,
-   "y": 17214.51,
+   "y": 17285.15,
    "w": 297.7,
    "h": 19.3,
    "text": "Lanyard",
    "anim": {},
    "size": "s",
-   "weight": 700
+   "weight": 700,
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp286t",
    "type": "text",
    "x": 670.3,
-   "y": 17238.91,
+   "y": 17309.55,
    "w": 297.7,
    "h": 38.5,
    "text": "Braided nylon. Secure handling in high-density environments.",
    "anim": {},
-   "size": "s"
+   "size": "s",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp287t",
    "type": "text",
    "x": 670.3,
-   "y": 17292.71,
+   "y": 17363.35,
    "w": 297.7,
    "h": 19.3,
    "text": "Inside",
    "anim": {},
    "size": "s",
-   "weight": 700
+   "weight": 700,
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp288t",
    "type": "text",
    "x": 670.3,
-   "y": 17317.11,
+   "y": 17387.75,
    "w": 297.7,
    "h": 116.4,
    "text": "DA7280 LRA: central pad, heartbeat + resonance.<br>4× ERM: toe pads, directional rhythm.<br>NeoPixel strip: edge, valence layer.<br>ESP32-C3: wireless control.<br>Neo6M GPS: locator.<br>TTP223: touch sensor for activation.",
    "anim": {},
-   "size": "s"
+   "size": "s",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp289t",
    "type": "text",
    "x": 670.3,
-   "y": 17467.51,
+   "y": 17538.15,
    "w": 297.7,
    "h": 38.5,
    "text": "Translucent by design. The child sees it working.",
    "anim": {},
-   "size": "s"
+   "size": "s",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp290t",
    "type": "text",
    "x": 32,
-   "y": 17711.52,
+   "y": 17782.16,
    "w": 297.7,
    "h": 25.2,
    "text": "haptic language",
@@ -3016,18 +3307,21 @@
    "id": "sp291t",
    "type": "text",
    "x": 351.15,
-   "y": 17711.52,
+   "y": 17782.16,
    "w": 404.08,
    "h": 25.2,
    "text": "How haptics carry feeling",
    "anim": {},
-   "weight": 700
+   "weight": 700,
+   "modes": [
+    "full"
+   ]
   },
   {
    "id": "sp292t",
    "type": "text",
    "x": 351.15,
-   "y": 17740.48,
+   "y": 17811.12,
    "w": 404.08,
    "h": 57.9,
    "text": "Most educational media routes through the brain first; signs, screens, audio guides land in the cognitive layer, the same layer where we project narratives onto what we see. Haptics bypass that layer entirely.",
@@ -3038,7 +3332,7 @@
    "id": "sp293t",
    "type": "text",
    "x": 351.15,
-   "y": 17832.45,
+   "y": 17903.09,
    "w": 404.08,
    "h": 77.9,
    "text": "Two approaches. Where a biological rhythm exists, such as a heartbeat or a breath, we mirror it directly. Where it doesn’t, we use rhythm rate and envelope shape as the emotional lever. Slow and smooth reads as calm. Fast and jagged reads as threat. The body already knows this.",
@@ -3049,7 +3343,7 @@
    "id": "sp294t",
    "type": "text",
    "x": 351.15,
-   "y": 17943.4,
+   "y": 18014.04,
    "w": 404.08,
    "h": 57.9,
    "text": "Rhythm is the single parameter that independently modulates valence, arousal, and perceived roughness. Only naturalistic, biomimetic patterns reliably reach calm-pleasant states in children.",
@@ -3060,41 +3354,52 @@
    "id": "sp295t",
    "type": "text",
    "x": 351.15,
-   "y": 18008.38,
+   "y": 18079.02,
    "w": 404.08,
    "h": 19.3,
    "text": "Seifi & MacLean, 2013; Shim & Tan, 2020.",
    "anim": {},
    "size": "c",
-   "color": "mute"
+   "color": "mute",
+   "modes": [
+    "full"
+   ]
   },
   {
    "id": "sp296t",
    "type": "text",
    "x": 351.15,
-   "y": 18072.75,
+   "y": 18143.39,
    "w": 404.08,
    "h": 25.2,
    "text": "What the research said",
    "anim": {},
-   "weight": 700
+   "weight": 700,
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp297t",
    "type": "text",
    "x": 351.15,
-   "y": 18101.71,
+   "y": 18172.35,
    "w": 404.08,
    "h": 19.3,
    "text": "Every pattern decision was checked against research on affective haptics.",
    "anim": {},
-   "size": "s"
+   "size": "s",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp307g",
    "type": "group",
    "x": 351.15,
-   "y": 18155.69,
+   "y": 18226.33,
    "w": 191.31,
    "h": 153.9,
    "anim": {},
@@ -3133,13 +3438,17 @@
      "anim": {},
      "size": "s"
     }
+   ],
+   "modes": [
+    "full",
+    "quick"
    ]
   },
   {
    "id": "sp308g",
    "type": "group",
    "x": 563.92,
-   "y": 18155.69,
+   "y": 18226.33,
    "w": 191.31,
    "h": 153.9,
    "anim": {},
@@ -3178,13 +3487,17 @@
      "anim": {},
      "size": "s"
     }
+   ],
+   "modes": [
+    "full",
+    "quick"
    ]
   },
   {
    "id": "sp309g",
    "type": "group",
    "x": 776.69,
-   "y": 18155.69,
+   "y": 18226.33,
    "w": 191.31,
    "h": 153.9,
    "anim": {},
@@ -3223,13 +3536,17 @@
      "anim": {},
      "size": "s"
     }
+   ],
+   "modes": [
+    "full",
+    "quick"
    ]
   },
   {
    "id": "sp310t",
    "type": "text",
    "x": 351.15,
-   "y": 18357.59,
+   "y": 18428.23,
    "w": 404.08,
    "h": 25.2,
    "text": "Choosing behaviours",
@@ -3240,7 +3557,7 @@
    "id": "sp311t",
    "type": "text",
    "x": 351.15,
-   "y": 18490.55,
+   "y": 18561.19,
    "w": 404.08,
    "h": 57.9,
    "text": "I scored candidate behaviours on Frequency (how often it happens), Gap (how invisible or misread it is to visitors) and Viability (whether it can be sensed and felt). ",
@@ -3251,7 +3568,7 @@
    "id": "sp321g",
    "type": "group",
    "x": 351.15,
-   "y": 18563.52,
+   "y": 18634.16,
    "w": 191.31,
    "h": 76.3,
    "anim": {},
@@ -3296,7 +3613,7 @@
    "id": "sp322g",
    "type": "group",
    "x": 563.92,
-   "y": 18563.52,
+   "y": 18634.16,
    "w": 191.31,
    "h": 76.3,
    "anim": {},
@@ -3341,7 +3658,7 @@
    "id": "sp323g",
    "type": "group",
    "x": 776.69,
-   "y": 18563.52,
+   "y": 18634.16,
    "w": 191.31,
    "h": 76.3,
    "anim": {},
@@ -3386,7 +3703,7 @@
    "id": "sp333g",
    "type": "group",
    "x": 351.15,
-   "y": 18671.82,
+   "y": 18742.46,
    "w": 191.31,
    "h": 76.3,
    "anim": {},
@@ -3431,7 +3748,7 @@
    "id": "sp334g",
    "type": "group",
    "x": 563.92,
-   "y": 18671.82,
+   "y": 18742.46,
    "w": 191.31,
    "h": 76.3,
    "anim": {},
@@ -3476,7 +3793,7 @@
    "id": "sp335g",
    "type": "group",
    "x": 776.69,
-   "y": 18671.82,
+   "y": 18742.46,
    "w": 191.31,
    "h": 76.3,
    "anim": {},
@@ -3521,7 +3838,7 @@
    "id": "sp336t",
    "type": "text",
    "x": 32,
-   "y": 18948.44,
+   "y": 19019.08,
    "w": 297.7,
    "h": 25.2,
    "text": "prototyping and testing",
@@ -3533,7 +3850,7 @@
    "id": "sp337t",
    "type": "text",
    "x": 351.15,
-   "y": 18948.44,
+   "y": 19019.08,
    "w": 404.08,
    "h": 25.2,
    "text": "Pointing a phone at the animal",
@@ -3544,7 +3861,7 @@
    "id": "sp338t",
    "type": "text",
    "x": 351.15,
-   "y": 18977.4,
+   "y": 19048.04,
    "w": 404.08,
    "h": 57.9,
    "text": "My first test was a phone app: point the camera at an animal, and I would Wizard-of-Oz a haptic response from a laptop. The visitors who used this seemed disconnected, the phone gets in the way. ",
@@ -3555,7 +3872,7 @@
    "id": "sp339t",
    "type": "text",
    "x": 32,
-   "y": 19053.37,
+   "y": 19124.01,
    "w": 297.7,
    "h": 19.3,
    "text": "insight",
@@ -3567,7 +3884,7 @@
    "id": "sp340t",
    "type": "text",
    "x": 351.15,
-   "y": 19050.37,
+   "y": 19121.01,
    "w": 404.08,
    "h": 74.9,
    "text": "A screen pulls the eyes away from the animal. The children need to be watching the animal in the moment, so I moved away from anything screen-based.",
@@ -3579,7 +3896,7 @@
    "id": "sp341t",
    "type": "text",
    "x": 351.15,
-   "y": 19161.9,
+   "y": 19232.54,
    "w": 404.08,
    "h": 25.2,
    "text": "A cardboard paw",
@@ -3590,7 +3907,7 @@
    "id": "sp342t",
    "type": "text",
    "x": 351.15,
-   "y": 19190.85,
+   "y": 19261.49,
    "w": 404.08,
    "h": 57.9,
    "text": "The first paw was cardboard: a linear actuator in the centre, coin motors for the toes and a ring of NeoPixels, driven from a Wizard of Oz panel on a laptop.",
@@ -3601,7 +3918,7 @@
    "id": "sp343v",
    "type": "video",
    "x": 351.15,
-   "y": 19263.83,
+   "y": 19334.47,
    "w": 191.31,
    "h": 395,
    "src": "projects/media/spanda/cardboard-lights.mp4",
@@ -3623,7 +3940,7 @@
    "id": "sp344p",
    "type": "image",
    "x": 563.92,
-   "y": 19263.83,
+   "y": 19334.47,
    "w": 191.31,
    "h": 395,
    "src": "projects/media/spanda/cardboard-woz.jpg",
@@ -3641,13 +3958,17 @@
     }
    },
    "alt": "The cardboard paw lit up in front of the Wizard of Oz panel on a laptop",
-   "zoom": true
+   "zoom": true,
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp345p",
    "type": "image",
    "x": 776.69,
-   "y": 19263.83,
+   "y": 19334.47,
    "w": 191.31,
    "h": 395,
    "src": "projects/media/spanda/cardboard-wiring.jpg",
@@ -3665,13 +3986,17 @@
     }
    },
    "alt": "The cardboard paw with its actuators taped on and wires everywhere",
-   "zoom": true
+   "zoom": true,
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp346t",
    "type": "text",
    "x": 351.15,
-   "y": 19666.83,
+   "y": 19737.47,
    "w": 616.85,
    "h": 19.3,
    "text": "The cardboard paw and its Wizard of Oz panel.",
@@ -3683,7 +4008,7 @@
    "id": "sp347t",
    "type": "text",
    "x": 351.15,
-   "y": 19731.2,
+   "y": 19801.84,
    "w": 404.08,
    "h": 25.2,
    "text": "Testing the patterns",
@@ -3694,7 +4019,7 @@
    "id": "sp348t",
    "type": "text",
    "x": 351.15,
-   "y": 19760.15,
+   "y": 19830.79,
    "w": 404.08,
    "h": 38.6,
    "text": "I played patterns on the paw and asked people what each one made them feel.",
@@ -3705,7 +4030,7 @@
    "id": "sp349t",
    "type": "text",
    "x": 32,
-   "y": 19817.14,
+   "y": 19887.78,
    "w": 297.7,
    "h": 19.3,
    "text": "insight",
@@ -3717,7 +4042,7 @@
    "id": "sp350t",
    "type": "text",
    "x": 351.15,
-   "y": 19814.14,
+   "y": 19884.78,
    "w": 404.08,
    "h": 49.7,
    "text": "Vibration told people how intense a state was, but not whether it was good or bad.",
@@ -3729,7 +4054,7 @@
    "id": "sp351t",
    "type": "text",
    "x": 351.15,
-   "y": 19872.7,
+   "y": 19943.34,
    "w": 404.08,
    "h": 57.9,
    "text": "So I added light. Colours and light patterns are easier to understand and recognise, so the light carries what kind of state it is, and the vibration carries how strong it is.",
@@ -3740,7 +4065,7 @@
    "id": "sp352t",
    "type": "text",
    "x": 351.15,
-   "y": 19945.68,
+   "y": 20016.32,
    "w": 404.08,
    "h": 38.6,
    "text": "SPANDA is also a support device for a tour guide, so nothing arrives out of context. Additional context would be received through instruction boards placed at the enclosures.",
@@ -3751,7 +4076,7 @@
    "id": "sp353t",
    "type": "text",
    "x": 351.15,
-   "y": 20050.65,
+   "y": 20121.29,
    "w": 404.08,
    "h": 25.2,
    "text": "Haptics Studio",
@@ -3762,7 +4087,7 @@
    "id": "sp354t",
    "type": "text",
    "x": 32,
-   "y": 20082.61,
+   "y": 20153.25,
    "w": 297.7,
    "h": 19.3,
    "text": "insight",
@@ -3774,7 +4099,7 @@
    "id": "sp355t",
    "type": "text",
    "x": 351.15,
-   "y": 20079.61,
+   "y": 20150.25,
    "w": 404.08,
    "h": 49.7,
    "text": "Conveying an emotion through touch was more complex than I had first thought.",
@@ -3786,7 +4111,7 @@
    "id": "sp356t",
    "type": "text",
    "x": 351.15,
-   "y": 20138.18,
+   "y": 20208.82,
    "w": 404.08,
    "h": 57.9,
    "text": "I needed to see a pattern to design it, so I built Haptics Studio: a timeline editor, like a music production app, for composing patterns across the five actuators and the light, and playing them on the paw as you go.",
@@ -3797,7 +4122,7 @@
    "id": "sp357p",
    "type": "image",
    "x": 351.15,
-   "y": 20230.14,
+   "y": 20300.78,
    "w": 616.85,
    "h": 219.9,
    "src": "projects/media/spanda/process-haptics-studio.jpg",
@@ -3823,7 +4148,7 @@
    "id": "sp358t",
    "type": "text",
    "x": 351.15,
-   "y": 20498.18,
+   "y": 20568.82,
    "w": 404.08,
    "h": 25.2,
    "text": "Making the paw",
@@ -3834,7 +4159,7 @@
    "id": "sp359t",
    "type": "text",
    "x": 351.15,
-   "y": 20527.14,
+   "y": 20597.78,
    "w": 404.08,
    "h": 38.6,
    "text": "The shell was printed in translucent material, the coin motors set into it with UV resin, and the electronics fitted inside.",
@@ -3845,7 +4170,7 @@
    "id": "sp360p",
    "type": "image",
    "x": 351.15,
-   "y": 20581.12,
+   "y": 20651.76,
    "w": 404.08,
    "h": 395,
    "src": "projects/media/spanda/shell-uv-resin.jpg",
@@ -3863,13 +4188,17 @@
     }
    },
    "alt": "Coin motors set into the printed shell, curing under a UV lamp",
-   "zoom": true
+   "zoom": true,
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp361v",
    "type": "video",
    "x": 776.69,
-   "y": 20581.12,
+   "y": 20651.76,
    "w": 191.31,
    "h": 395,
    "src": "projects/media/spanda/shells-printed.mp4",
@@ -3885,13 +4214,17 @@
      "delay": 0.08,
      "ease": "out"
     }
-   }
+   },
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp362p",
    "type": "image",
    "x": 351.15,
-   "y": 20992.12,
+   "y": 21062.76,
    "w": 191.31,
    "h": 395,
    "src": "projects/media/spanda/prototype-electronics.jpg",
@@ -3915,7 +4248,7 @@
    "id": "sp363p",
    "type": "image",
    "x": 563.92,
-   "y": 20992.12,
+   "y": 21062.76,
    "w": 191.31,
    "h": 395,
    "src": "projects/media/spanda/prototype-pink.jpg",
@@ -3939,7 +4272,7 @@
    "id": "sp364p",
    "type": "image",
    "x": 776.69,
-   "y": 20992.12,
+   "y": 21062.76,
    "w": 191.31,
    "h": 395,
    "src": "projects/media/spanda/prototype-glow-red.jpg",
@@ -3963,7 +4296,7 @@
    "id": "sp365t",
    "type": "text",
    "x": 351.15,
-   "y": 21395.12,
+   "y": 21465.76,
    "w": 616.85,
    "h": 19.3,
    "text": "Curing, printing, and the finished prototype.",
@@ -3975,7 +4308,7 @@
    "id": "sp366t",
    "type": "text",
    "x": 32,
-   "y": 21611.49,
+   "y": 21682.13,
    "w": 297.7,
    "h": 25.2,
    "text": "the system",
@@ -3987,7 +4320,7 @@
    "id": "sp367t",
    "type": "text",
    "x": 351.15,
-   "y": 21611.49,
+   "y": 21682.13,
    "w": 404.08,
    "h": 25.2,
    "text": "How the whole system works",
@@ -3998,7 +4331,7 @@
   {
    "id": "sp368p",
    "x": 351.15,
-   "y": 21640.45,
+   "y": 21711.09,
    "type": "embed",
    "w": 616.85,
    "h": 500,
@@ -4011,7 +4344,7 @@
    "id": "sp369t",
    "type": "text",
    "x": 351.15,
-   "y": 22156.78,
+   "y": 22227.42,
    "w": 404.08,
    "h": 38.6,
    "text": "The child calibrates at entry, during a brief onboarding, to felt metaphors. Intensity set, mystery intact.",
@@ -4022,7 +4355,7 @@
    "id": "sp370t",
    "type": "text",
    "x": 351.15,
-   "y": 22210.76,
+   "y": 22281.4,
    "w": 404.08,
    "h": 57.9,
    "text": "At the enclosure, GPS confirms which animal they are standing in front of. In multi-animal enclosures, one hero individual is foregrounded via signage.",
@@ -4033,7 +4366,7 @@
    "id": "sp371t",
    "type": "text",
    "x": 351.15,
-   "y": 22283.73,
+   "y": 22354.37,
    "w": 404.08,
    "h": 57.9,
    "text": "The trigger is either a keeper who knows the animal’s current state, or the CV pipeline reading it live. Either way, what arrives in the child’s chest is presence.",
@@ -4044,43 +4377,55 @@
    "id": "sp394t",
    "type": "text",
    "x": 32,
-   "y": 25630.14,
+   "y": 25700.78,
    "w": 297.7,
    "h": 25.2,
    "text": "validation",
    "anim": {},
    "color": "mute",
-   "nav": "validation"
+   "nav": "validation",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp396t",
    "type": "text",
    "x": 351.15,
-   "y": 25699.09,
+   "y": 25769.73,
    "w": 191.31,
    "h": 19.3,
    "text": "link",
    "anim": {},
    "size": "c",
-   "color": "mute"
+   "color": "mute",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp397t",
    "type": "text",
    "x": 563.92,
-   "y": 25699.09,
+   "y": 25769.73,
    "w": 404.08,
    "h": 19.3,
    "text": "claim and source",
    "anim": {},
    "size": "c",
-   "color": "mute"
+   "color": "mute",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp401g",
    "type": "group",
    "x": 351.15,
-   "y": 25731.46,
+   "y": 25802.1,
    "w": 616.85,
    "h": 20.4,
    "anim": {},
@@ -4108,6 +4453,10 @@
      "anim": {},
      "size": "s"
     }
+   ],
+   "modes": [
+    "full",
+    "quick"
    ]
   },
   {
@@ -4115,16 +4464,20 @@
    "type": "box",
    "fill": "faint",
    "x": 351.15,
-   "y": 25763.86,
+   "y": 25834.5,
    "w": 616.85,
    "h": 1,
-   "anim": {}
+   "anim": {},
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp405g",
    "type": "group",
    "x": 351.15,
-   "y": 25777.86,
+   "y": 25848.5,
    "w": 616.85,
    "h": 39.8,
    "anim": {},
@@ -4152,6 +4505,10 @@
      "anim": {},
      "size": "s"
     }
+   ],
+   "modes": [
+    "full",
+    "quick"
    ]
   },
   {
@@ -4159,16 +4516,20 @@
    "type": "box",
    "fill": "faint",
    "x": 351.15,
-   "y": 25829.66,
+   "y": 25900.3,
    "w": 616.85,
    "h": 1,
-   "anim": {}
+   "anim": {},
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp409g",
    "type": "group",
    "x": 351.15,
-   "y": 25843.66,
+   "y": 25914.3,
    "w": 616.85,
    "h": 20.4,
    "anim": {},
@@ -4196,6 +4557,10 @@
      "anim": {},
      "size": "s"
     }
+   ],
+   "modes": [
+    "full",
+    "quick"
    ]
   },
   {
@@ -4203,16 +4568,20 @@
    "type": "box",
    "fill": "faint",
    "x": 351.15,
-   "y": 25876.06,
+   "y": 25946.7,
    "w": 616.85,
    "h": 1,
-   "anim": {}
+   "anim": {},
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp425g",
    "type": "group",
    "x": 351.15,
-   "y": 25890.06,
+   "y": 25960.7,
    "w": 616.85,
    "h": 37.98,
    "anim": {},
@@ -4240,6 +4609,10 @@
      "anim": {},
      "size": "s"
     }
+   ],
+   "modes": [
+    "full",
+    "quick"
    ]
   },
   {
@@ -4247,16 +4620,20 @@
    "type": "box",
    "fill": "faint",
    "x": 351.15,
-   "y": 25940.14,
+   "y": 26010.78,
    "w": 616.85,
    "h": 1,
-   "anim": {}
+   "anim": {},
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp429g",
    "type": "group",
    "x": 351.15,
-   "y": 25954.14,
+   "y": 26024.78,
    "w": 616.85,
    "h": 39.8,
    "anim": {},
@@ -4284,6 +4661,10 @@
      "anim": {},
      "size": "s"
     }
+   ],
+   "modes": [
+    "full",
+    "quick"
    ]
   },
   {
@@ -4291,237 +4672,321 @@
    "type": "box",
    "fill": "faint",
    "x": 351.15,
-   "y": 26005.94,
+   "y": 26076.58,
    "w": 616.85,
    "h": 1,
-   "anim": {}
+   "anim": {},
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp430t",
    "type": "text",
    "x": 32,
-   "y": 26291.73,
+   "y": 26362.37,
    "w": 297.7,
    "h": 25.2,
    "text": "faqs",
    "anim": {},
    "color": "mute",
-   "nav": "faqs"
+   "nav": "faqs",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp431t",
    "type": "text",
    "x": 351.15,
-   "y": 26291.73,
+   "y": 26362.37,
    "w": 404.08,
    "h": 25.2,
    "text": "FAQs",
    "anim": {},
-   "weight": 700
+   "weight": 700,
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp432t",
    "type": "text",
    "x": 351.15,
-   "y": 26360.68,
+   "y": 26431.32,
    "w": 404.08,
    "h": 25.2,
    "text": "Why children specifically?",
    "anim": {},
-   "weight": 700
+   "weight": 700,
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp433t",
    "type": "text",
    "x": 351.15,
-   "y": 26389.64,
+   "y": 26460.28,
    "w": 404.08,
    "h": 57.9,
    "text": "Highest provocation rate. Lowest literacy. Longest memory. A felt experience at 8 years old shapes how you see an animal for the rest of your life.",
    "anim": {},
-   "size": "s"
+   "size": "s",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp434t",
    "type": "text",
    "x": 351.15,
-   "y": 26494.61,
+   "y": 26565.25,
    "w": 404.08,
    "h": 25.2,
    "text": "Why haptics and not audio?",
    "anim": {},
-   "weight": 700
+   "weight": 700,
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp435t",
    "type": "text",
    "x": 351.15,
-   "y": 26523.57,
+   "y": 26594.21,
    "w": 404.08,
    "h": 57.9,
    "text": "Sound is processed cognitively. We assign meaning, narrative, and emotion to what we hear. Haptics bypass that layer. The body receives before the brain interprets.",
    "anim": {},
-   "size": "s"
+   "size": "s",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp436t",
    "type": "text",
    "x": 351.15,
-   "y": 26628.54,
+   "y": 26699.18,
    "w": 404.08,
    "h": 25.2,
    "text": "Why not a screen?",
    "anim": {},
-   "weight": 700
+   "weight": 700,
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp437t",
    "type": "text",
    "x": 351.15,
-   "y": 26657.5,
+   "y": 26728.14,
    "w": 404.08,
    "h": 38.6,
    "text": "A screen pulls the eyes away from the animal. The point is to watch the animal in the moment.",
    "anim": {},
-   "size": "s"
+   "size": "s",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp438t",
    "type": "text",
    "x": 351.15,
-   "y": 26743.48,
+   "y": 26814.12,
    "w": 404.08,
    "h": 25.2,
    "text": "What if the animal isn’t visible?",
    "anim": {},
-   "weight": 700
+   "weight": 700,
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp439t",
    "type": "text",
    "x": 351.15,
-   "y": 26772.44,
+   "y": 26843.08,
    "w": 404.08,
    "h": 38.6,
    "text": "SPANDA defaults to resting heartbeat. Presence felt even when presence is hidden.",
    "anim": {},
-   "size": "s"
+   "size": "s",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp440t",
    "type": "text",
    "x": 351.15,
-   "y": 26858.42,
+   "y": 26929.06,
    "w": 404.08,
    "h": 25.2,
    "text": "What about multi-animal enclosures?",
    "anim": {},
-   "weight": 700
+   "weight": 700,
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp441t",
    "type": "text",
    "x": 351.15,
-   "y": 26887.38,
+   "y": 26958.02,
    "w": 404.08,
    "h": 38.6,
    "text": "One hero individual foregrounded per enclosure, introduced by name via signage. SPANDA is calibrated to that individual.",
    "anim": {},
-   "size": "s"
+   "size": "s",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp442t",
    "type": "text",
    "x": 351.15,
-   "y": 26973.36,
+   "y": 27044.0,
    "w": 404.08,
    "h": 25.2,
    "text": "What if there’s no keeper?",
    "anim": {},
-   "weight": 700
+   "weight": 700,
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp443t",
    "type": "text",
    "x": 351.15,
-   "y": 27002.32,
+   "y": 27072.96,
    "w": 404.08,
    "h": 57.9,
    "text": "CV pipeline handles it. Keeper presence enables richer contextual triggering. No keeper means the system runs autonomously. Both are valid.",
    "anim": {},
-   "size": "s"
+   "size": "s",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp444t",
    "type": "text",
    "x": 351.15,
-   "y": 27107.29,
+   "y": 27177.93,
    "w": 404.08,
    "h": 25.2,
    "text": "How do you handle haptic subjectivity?",
    "anim": {},
-   "weight": 700
+   "weight": 700,
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp445t",
    "type": "text",
    "x": 351.15,
-   "y": 27136.25,
+   "y": 27206.89,
    "w": 404.08,
    "h": 57.9,
    "text": "Metaphor-based calibration at entry sets individual intensity and sensitivity. Long term, each calibration becomes a data point for a learning model.",
    "anim": {},
-   "size": "s"
+   "size": "s",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp446t",
    "type": "text",
    "x": 351.15,
-   "y": 27241.22,
+   "y": 27311.86,
    "w": 404.08,
    "h": 25.2,
    "text": "Will children misread the patterns?",
    "anim": {},
-   "weight": 700
+   "weight": 700,
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp447t",
    "type": "text",
    "x": 351.15,
-   "y": 27270.18,
+   "y": 27340.82,
    "w": 404.08,
    "h": 38.6,
    "text": "SPANDA supports a tour guide, so nothing arrives out of context. Additional context is provided through instruction boards placed at the enclosures.",
    "anim": {},
-   "size": "s"
+   "size": "s",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp448t",
    "type": "text",
    "x": 351.15,
-   "y": 27375.15,
+   "y": 27445.79,
    "w": 404.08,
    "h": 25.2,
    "text": "How does this scale?",
    "anim": {},
-   "weight": 700
+   "weight": 700,
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp449t",
    "type": "text",
    "x": 351.15,
-   "y": 27404.11,
+   "y": 27474.75,
    "w": 404.08,
    "h": 57.9,
    "text": "Keepers already log daily behavioural observations. SPANDA plugs into that existing workflow. Each enclosure gets a trained model per individual animal. The pipeline is repeatable.",
    "anim": {},
-   "size": "s"
+   "size": "s",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp450t",
    "type": "text",
    "x": 32,
-   "y": 27661.08,
+   "y": 27731.72,
    "w": 297.7,
    "h": 25.2,
    "text": "next steps",
@@ -4533,150 +4998,202 @@
    "id": "sp451t",
    "type": "text",
    "x": 351.15,
-   "y": 27661.08,
+   "y": 27731.72,
    "w": 404.08,
    "h": 25.2,
    "text": "What this becomes",
    "anim": {},
-   "weight": 700
+   "weight": 700,
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp452t",
    "type": "text",
    "x": 351.15,
-   "y": 27730.04,
+   "y": 27800.68,
    "w": 404.08,
    "h": 25.2,
    "text": "Onboarding and calibration",
    "anim": {},
-   "weight": 700
+   "weight": 700,
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp453t",
    "type": "text",
    "x": 351.15,
-   "y": 27759.0,
+   "y": 27829.64,
    "w": 404.08,
    "h": 57.9,
    "text": "The metaphor-based calibration exists as a concept. The kiosk interface, the child-facing flow, the sensitivity logic are all unbuilt. Designing that experience is the next design problem.",
    "anim": {},
-   "size": "s"
+   "size": "s",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp454t",
    "type": "text",
    "x": 351.15,
-   "y": 27863.97,
+   "y": 27934.61,
    "w": 404.08,
    "h": 25.2,
    "text": "The keeper interface",
    "anim": {},
-   "weight": 700
+   "weight": 700,
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp455t",
    "type": "text",
    "x": 351.15,
-   "y": 27892.93,
+   "y": 27963.57,
    "w": 404.08,
    "h": 77.9,
    "text": "Currently a bare web panel for demo triggering. A proper keeper interface would let staff log behavioural observations in real time, flag state changes, and build the ethogram directly through daily interaction with the device. A full design project in itself.",
    "anim": {},
-   "size": "s"
+   "size": "s",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp456t",
    "type": "text",
    "x": 351.15,
-   "y": 28016.89,
+   "y": 28087.53,
    "w": 404.08,
    "h": 25.2,
    "text": "Signage redesigned around biography",
    "anim": {},
-   "weight": 700
+   "weight": 700,
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp457t",
    "type": "text",
    "x": 351.15,
-   "y": 28045.85,
+   "y": 28116.49,
    "w": 404.08,
    "h": 38.6,
    "text": "In place of “Bengal Tiger, Panthera tigris”: Prathap. 7 years old. Currently resting. Signage that makes the animal a subject.",
    "anim": {},
-   "size": "s"
+   "size": "s",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp458t",
    "type": "text",
    "x": 351.15,
-   "y": 28131.83,
+   "y": 28202.47,
    "w": 404.08,
    "h": 25.2,
    "text": "A haptic vocabulary that learns",
    "anim": {},
-   "weight": 700
+   "weight": 700,
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp459t",
    "type": "text",
    "x": 351.15,
-   "y": 28160.79,
+   "y": 28231.43,
    "w": 404.08,
    "h": 38.6,
    "text": "Each calibration a data point. The system gets better at knowing which patterns land for which bodies. The framework keeps getting learnt.",
    "anim": {},
-   "size": "s"
+   "size": "s",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp460t",
    "type": "text",
    "x": 351.15,
-   "y": 28265.76,
+   "y": 28336.4,
    "w": 404.08,
    "h": 25.2,
    "text": "A translation framework",
    "anim": {},
-   "weight": 700
+   "weight": 700,
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp461t",
    "type": "text",
    "x": 351.15,
-   "y": 28294.72,
+   "y": 28365.36,
    "w": 404.08,
    "h": 38.6,
    "text": "One that doesn’t exist yet in this project or in the literature. SPANDA is the first attempt to need one.",
    "anim": {},
-   "size": "s"
+   "size": "s",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp462t",
    "type": "text",
    "x": 351.15,
-   "y": 28380.7,
+   "y": 28451.34,
    "w": 404.08,
    "h": 25.2,
    "text": "Richer sensor input",
    "anim": {},
-   "weight": 700
+   "weight": 700,
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp463t",
    "type": "text",
    "x": 351.15,
-   "y": 28409.66,
+   "y": 28480.3,
    "w": 404.08,
    "h": 77.9,
    "text": "Directional microphones picking up vocalisation, thermal cameras reading body heat and respiration, ground vibration sensors detecting movement through substrate. More of the animal’s inner life translatable, including when it isn’t visible.",
    "anim": {},
-   "size": "s"
+   "size": "s",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp465t",
    "type": "text",
    "x": 351.15,
-   "y": 29073.12,
+   "y": 29143.76,
    "w": 404.08,
    "h": 41.5,
    "text": "SPANDA. The first pulse.",
@@ -4691,7 +5208,7 @@
    "look": "line",
    "text": "Read the full presentation (PDF)",
    "x": 351.15,
-   "y": 29116.49,
+   "y": 29187.13,
    "w": 191.31,
    "h": 35,
    "link": {
@@ -4699,13 +5216,18 @@
     "newTab": true
    },
    "anim": {},
-   "size": "s"
+   "size": "s",
+   "modes": [
+    "full",
+    "quick",
+    "tldr"
+   ]
   },
   {
    "id": "imvpf3k8e",
    "type": "image",
    "x": 351.15,
-   "y": 13390.21,
+   "y": 13460.85,
    "w": 404.08,
    "h": 77.4,
    "src": "projects/media/spanda/screenshot-2026-11-10-155335.png",
@@ -4717,7 +5239,7 @@
    "id": "i0fi5oz50",
    "type": "text",
    "x": 351.15,
-   "y": 15763.04,
+   "y": 15833.68,
    "w": 297.7,
    "h": 57.9,
    "text": "Brainstormed and ideated using the 5W + H framework. Helped in picking the right combination of interactions, and filtering what would work best for the problem at hand.",
@@ -4728,18 +5250,22 @@
    "id": "ijpspp5ip",
    "type": "text",
    "x": 351.15,
-   "y": 26053.74,
+   "y": 26124.38,
    "w": 404.08,
    "h": 38.6,
    "text": "Every decision was backed by research and based on logic. <br>Every intuitive call was based on my primary research.",
    "anim": {},
-   "size": "s"
+   "size": "s",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sz001p",
    "type": "image",
    "x": 351.15,
-   "y": 28501.62,
+   "y": 28572.26,
    "w": 616.85,
    "h": 523.5,
    "src": "projects/media/spanda/cat-sleeping.jpg",
@@ -4762,7 +5288,7 @@
    "id": "sz002t",
    "type": "text",
    "x": 351.15,
-   "y": 22388.71,
+   "y": 22459.35,
    "w": 404.08,
    "h": 25.2,
    "text": "Signage at the enclosure",
@@ -4773,7 +5299,7 @@
    "id": "sz003t",
    "type": "text",
    "x": 351.15,
-   "y": 22417.66,
+   "y": 22488.3,
    "w": 404.08,
    "h": 57.9,
    "text": "A sign that introduces the animal as an individual: who they are, how to read them, what they sense, and how they are right now. The scientific name moves to the bottom.",
@@ -4783,7 +5309,7 @@
   {
    "id": "sz004p",
    "x": 351.15,
-   "y": 22490.64,
+   "y": 22561.28,
    "type": "embed",
    "w": 616.85,
    "h": 500,
@@ -4796,7 +5322,7 @@
    "id": "sz005t",
    "type": "text",
    "x": 351.15,
-   "y": 23038.97,
+   "y": 23109.61,
    "w": 404.08,
    "h": 25.2,
    "text": "Storyboard",
@@ -4807,7 +5333,7 @@
    "id": "sz006t",
    "type": "text",
    "x": 351.15,
-   "y": 23067.92,
+   "y": 23138.56,
    "w": 404.08,
    "h": 19.3,
    "text": "One visit, from the bus to the classroom.",
@@ -4818,7 +5344,7 @@
    "id": "sz007p",
    "type": "image",
    "x": 351.15,
-   "y": 23102.91,
+   "y": 23173.55,
    "w": 191.31,
    "h": 151.4,
    "src": "projects/media/spanda/storyboard-1.png",
@@ -4842,7 +5368,7 @@
    "id": "sz008p",
    "type": "image",
    "x": 563.92,
-   "y": 23102.91,
+   "y": 23173.55,
    "w": 191.31,
    "h": 151.4,
    "src": "projects/media/spanda/storyboard-2.png",
@@ -4866,7 +5392,7 @@
    "id": "sz009p",
    "type": "image",
    "x": 776.69,
-   "y": 23102.91,
+   "y": 23173.55,
    "w": 191.31,
    "h": 151.4,
    "src": "projects/media/spanda/storyboard-3.png",
@@ -4890,7 +5416,7 @@
    "id": "sz012g",
    "type": "group",
    "x": 351.15,
-   "y": 23270.31,
+   "y": 23340.95,
    "w": 191.31,
    "h": 81.6,
    "anim": {},
@@ -4924,7 +5450,7 @@
    "id": "sz015g",
    "type": "group",
    "x": 563.92,
-   "y": 23270.31,
+   "y": 23340.95,
    "w": 191.31,
    "h": 81.6,
    "anim": {},
@@ -4958,7 +5484,7 @@
    "id": "sz018g",
    "type": "group",
    "x": 776.69,
-   "y": 23270.31,
+   "y": 23340.95,
    "w": 191.31,
    "h": 81.6,
    "anim": {},
@@ -4992,7 +5518,7 @@
    "id": "sz019p",
    "type": "image",
    "x": 351.15,
-   "y": 23368.17,
+   "y": 23438.81,
    "w": 191.31,
    "h": 151.4,
    "src": "projects/media/spanda/storyboard-4.png",
@@ -5016,7 +5542,7 @@
    "id": "sz020p",
    "type": "image",
    "x": 563.92,
-   "y": 23368.17,
+   "y": 23438.81,
    "w": 191.31,
    "h": 151.4,
    "src": "projects/media/spanda/storyboard-5.png",
@@ -5040,7 +5566,7 @@
    "id": "sz021p",
    "type": "image",
    "x": 776.69,
-   "y": 23368.17,
+   "y": 23438.81,
    "w": 191.31,
    "h": 151.4,
    "src": "projects/media/spanda/storyboard-6.png",
@@ -5064,7 +5590,7 @@
    "id": "sz024g",
    "type": "group",
    "x": 351.15,
-   "y": 23535.57,
+   "y": 23606.21,
    "w": 191.31,
    "h": 81.6,
    "anim": {},
@@ -5098,7 +5624,7 @@
    "id": "sz027g",
    "type": "group",
    "x": 563.92,
-   "y": 23535.57,
+   "y": 23606.21,
    "w": 191.31,
    "h": 81.6,
    "anim": {},
@@ -5132,7 +5658,7 @@
    "id": "sz030g",
    "type": "group",
    "x": 776.69,
-   "y": 23535.57,
+   "y": 23606.21,
    "w": 191.31,
    "h": 81.6,
    "anim": {},
@@ -5166,7 +5692,7 @@
    "id": "sz031p",
    "type": "image",
    "x": 351.15,
-   "y": 23633.43,
+   "y": 23704.07,
    "w": 191.31,
    "h": 151.4,
    "src": "projects/media/spanda/storyboard-7.png",
@@ -5190,7 +5716,7 @@
    "id": "sz032p",
    "type": "image",
    "x": 563.92,
-   "y": 23633.43,
+   "y": 23704.07,
    "w": 191.31,
    "h": 151.4,
    "src": "projects/media/spanda/storyboard-8.png",
@@ -5214,7 +5740,7 @@
    "id": "sz033p",
    "type": "image",
    "x": 776.69,
-   "y": 23633.43,
+   "y": 23704.07,
    "w": 191.31,
    "h": 151.4,
    "src": "projects/media/spanda/storyboard-9.png",
@@ -5238,7 +5764,7 @@
    "id": "sz036g",
    "type": "group",
    "x": 351.15,
-   "y": 23800.83,
+   "y": 23871.47,
    "w": 191.31,
    "h": 98.23,
    "anim": {},
@@ -5272,7 +5798,7 @@
    "id": "sz039g",
    "type": "group",
    "x": 563.92,
-   "y": 23800.83,
+   "y": 23871.47,
    "w": 191.31,
    "h": 98.23,
    "anim": {},
@@ -5306,7 +5832,7 @@
    "id": "sz042g",
    "type": "group",
    "x": 776.69,
-   "y": 23800.83,
+   "y": 23871.47,
    "w": 191.31,
    "h": 98.23,
    "anim": {},
@@ -5340,7 +5866,7 @@
    "id": "sz047t",
    "type": "text",
    "x": 351.15,
-   "y": 11922.01,
+   "y": 11992.65,
    "w": 404.08,
    "h": 25.2,
    "text": "The signs",
@@ -5351,7 +5877,7 @@
    "id": "sz048t",
    "type": "text",
    "x": 351.15,
-   "y": 11950.97,
+   "y": 12021.61,
    "w": 404.08,
    "h": 57.9,
    "text": "Every sign introduced its animal the same way: a common name, a scientific name, length, weight, diet and range. At best, they present the animal as an object of scientific interest.",
@@ -5362,7 +5888,7 @@
    "id": "sz049p",
    "type": "image",
    "x": 351.15,
-   "y": 12023.94,
+   "y": 12094.58,
    "w": 616.85,
    "h": 523.5,
    "src": "projects/media/spanda/field-signage-crocodile.jpg",
@@ -5382,13 +5908,17 @@
    },
    "zoom": true,
    "caption": "The marsh crocodile sign.",
-   "capShow": true
+   "capShow": true,
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sz050t",
    "type": "text",
    "x": 32,
-   "y": 12566.44,
+   "y": 12637.08,
    "w": 297.7,
    "h": 19.3,
    "text": "insight",
@@ -5400,7 +5930,7 @@
    "id": "sz051t",
    "type": "text",
    "x": 351.15,
-   "y": 12563.44,
+   "y": 12634.08,
    "w": 404.08,
    "h": 25.2,
    "text": "None of them say who the animal is.",
@@ -5412,7 +5942,7 @@
    "id": "sz052p",
    "type": "image",
    "x": 351.15,
-   "y": 10139.27,
+   "y": 10209.91,
    "w": 616.85,
    "h": 523.5,
    "src": "projects/media/spanda/field-signboard.jpg",
@@ -5432,156 +5962,212 @@
    },
    "zoom": true,
    "caption": "The rules, at Indroda.",
-   "capShow": true
+   "capShow": true,
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sz058t",
    "type": "text",
    "x": 351.15,
-   "y": 9333.72,
+   "y": 9404.36,
    "w": 404.08,
    "h": 25.2,
    "text": "Affective touch",
    "anim": {},
-   "weight": 700
+   "weight": 700,
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sz059t",
    "type": "text",
    "x": 351.15,
-   "y": 9362.68,
+   "y": 9433.32,
    "w": 404.08,
    "h": 77.9,
    "text": "Touch can carry feeling. Rhythm shapes how a vibration feels more than its frequency does. Biological rhythms like a heartbeat or a breath read more clearly than abstract codes. And the chest is tied to affective touch in a way the wrist is not.",
    "anim": {},
-   "size": "s"
+   "size": "s",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sz060t",
    "type": "text",
    "x": 32,
-   "y": 9457.64,
+   "y": 9528.28,
    "w": 297.7,
    "h": 19.3,
    "text": "insight",
    "anim": {},
    "size": "c",
-   "color": "accent"
+   "color": "accent",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sz061t",
    "type": "text",
    "x": 351.15,
-   "y": 9454.64,
+   "y": 9525.28,
    "w": 404.08,
    "h": 49.7,
    "text": "A rhythm felt on the chest could carry an animal’s state without words.",
    "anim": {},
    "weight": 700,
-   "color": "accent"
+   "color": "accent",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sz062t",
    "type": "text",
    "x": 351.15,
-   "y": 9505.21,
+   "y": 9575.85,
    "w": 404.08,
    "h": 19.3,
    "text": "Seifi & MacLean, 2013; Shim & Tan, 2020; McGlone et al., 2014.",
    "anim": {},
    "size": "c",
-   "color": "mute"
+   "color": "mute",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sz068t",
    "type": "text",
    "x": 351.15,
-   "y": 7950.64,
+   "y": 8021.28,
    "w": 404.08,
    "h": 25.2,
    "text": "What I read",
    "anim": {},
-   "weight": 700
+   "weight": 700,
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sz069t",
    "type": "text",
    "x": 351.15,
-   "y": 7979.59,
+   "y": 8050.23,
    "w": 404.08,
    "h": 38.6,
    "text": "Beyond the zoo itself, I read about animal perception, empathy, affective touch and earlier zoo experiments. Each one shaped a decision.",
    "anim": {},
-   "size": "s"
+   "size": "s",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sz070t",
    "type": "text",
    "x": 351.15,
-   "y": 8084.57,
+   "y": 8155.21,
    "w": 404.08,
    "h": 25.2,
    "text": "Umwelt",
    "anim": {},
-   "weight": 700
+   "weight": 700,
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sz071t",
    "type": "text",
    "x": 351.15,
-   "y": 8113.52,
+   "y": 8184.16,
    "w": 404.08,
    "h": 57.9,
    "text": "Jakob von Uexküll called each animal’s perceptual world its umwelt: the slice of reality its senses can reach. A tiger’s includes infrasound, scent maps and an acoustic map of every footfall around it. Ours doesn’t.",
    "anim": {},
-   "size": "s"
+   "size": "s",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sz072t",
    "type": "text",
    "x": 351.15,
-   "y": 8205.49,
+   "y": 8276.13,
    "w": 404.08,
    "h": 38.6,
    "text": "I mapped what a big cat senses across nine categories, 23 traits from night vision to raised hackles, each with a way it could be simulated.",
    "anim": {},
-   "size": "s"
+   "size": "s",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sz073t",
    "type": "text",
    "x": 32,
-   "y": 8281.46,
+   "y": 8352.1,
    "w": 297.7,
    "h": 19.3,
    "text": "insight",
    "anim": {},
    "size": "c",
-   "color": "accent"
+   "color": "accent",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sz074t",
    "type": "text",
    "x": 351.15,
-   "y": 8278.46,
+   "y": 8349.1,
    "w": 404.08,
    "h": 49.7,
    "text": "The gap between visitor and animal is biological. We aren’t equipped to perceive what they perceive.",
    "anim": {},
    "weight": 700,
-   "color": "accent"
+   "color": "accent",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sz075t",
    "type": "text",
    "x": 351.15,
-   "y": 8329.03,
+   "y": 8399.67,
    "w": 404.08,
    "h": 19.3,
    "text": "von Uexküll, 1934; Felid Sensory Biology.",
    "anim": {},
    "size": "c",
-   "color": "mute"
+   "color": "mute",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sz076t",
@@ -5645,7 +6231,7 @@
    "id": "sy001t",
    "type": "text",
    "x": 32,
-   "y": 24099.07,
+   "y": 24169.71,
    "w": 297.7,
    "h": 25.2,
    "text": "reading the animal",
@@ -5657,7 +6243,7 @@
    "id": "sy002t",
    "type": "text",
    "x": 351.15,
-   "y": 24099.07,
+   "y": 24169.71,
    "w": 404.08,
    "h": 25.2,
    "text": "How SPANDA reads the animal",
@@ -5668,7 +6254,7 @@
    "id": "sy003t",
    "type": "text",
    "x": 351.15,
-   "y": 24128.02,
+   "y": 24198.66,
    "w": 404.08,
    "h": 97.3,
    "text": "SPANDA uses computer vision and machine learning to read the animal, as a chain of small models with one job each. YOLOv8 finds the animal and tracks it, a pose model turns it into keypoints on the ears, head, spine and tail, and a behaviour model reads how those keypoints move over a few seconds. Only the behaviour model is trained on SPANDA’s data.",
@@ -5679,7 +6265,7 @@
    "id": "sy004p",
    "type": "image",
    "x": 351.15,
-   "y": 24257.97,
+   "y": 24328.61,
    "w": 616.85,
    "h": 276.4,
    "src": "projects/media/spanda/diagram-ai-reading.png",
@@ -5705,7 +6291,7 @@
    "id": "sy005t",
    "type": "text",
    "x": 351.15,
-   "y": 24550.37,
+   "y": 24621.01,
    "w": 404.08,
    "h": 77.9,
    "text": "For the prototype, I ran the pipeline on tiger videos from online animal behaviour datasets, and trained the behaviour model on clips labelled with the six behaviours. A keeper panel let me confirm or override the state, and whatever was chosen went straight to the paw.",
@@ -5716,7 +6302,7 @@
    "id": "sy006t",
    "type": "text",
    "x": 32,
-   "y": 24664.33,
+   "y": 24734.97,
    "w": 297.7,
    "h": 19.3,
    "text": "insight",
@@ -5728,7 +6314,7 @@
    "id": "sy007t",
    "type": "text",
    "x": 351.15,
-   "y": 24661.33,
+   "y": 24731.97,
    "w": 404.08,
    "h": 74.9,
    "text": "The paw never plays a state it isn’t sure of. When something changes, it goes quiet; when it’s unsure, a keeper confirms.",
@@ -5740,18 +6326,21 @@
    "id": "sy008t",
    "type": "text",
    "x": 351.15,
-   "y": 24772.85,
+   "y": 24843.49,
    "w": 404.08,
    "h": 25.2,
    "text": "Why a chain",
    "anim": {},
-   "weight": 700
+   "weight": 700,
+   "modes": [
+    "full"
+   ]
   },
   {
    "id": "sy009t",
    "type": "text",
    "x": 351.15,
-   "y": 24801.81,
+   "y": 24872.45,
    "w": 404.08,
    "h": 116.5,
    "text": "The pose model turns video into a stick figure, so the behaviour model only has to learn how that stick figure moves. That takes a few hundred labelled clips, where learning from raw video would take tens of thousands of frames. It is also cheap enough to run all day at an enclosure, and stays within the six behaviours, which one general AI model watching video would not.",
@@ -5762,7 +6351,7 @@
    "id": "sy010t",
    "type": "text",
    "x": 351.15,
-   "y": 24963.76,
+   "y": 25034.4,
    "w": 404.08,
    "h": 25.2,
    "text": "How it learns",
@@ -5773,7 +6362,7 @@
    "id": "sy011t",
    "type": "text",
    "x": 351.15,
-   "y": 24992.71,
+   "y": 25063.35,
    "w": 404.08,
    "h": 116.5,
    "text": "SPANDA is trained on individuals. It starts from public behaviour video, then each model is fine-tuned on one named animal, using the observations its keepers already log every day. The hero animal for each enclosure is the one the child will feel: Prathap, one named leopard. This is what makes attribution possible, and attribution is what makes empathy possible.",
@@ -5784,7 +6373,7 @@
    "id": "sy012p",
    "type": "image",
    "x": 351.15,
-   "y": 25122.66,
+   "y": 25193.3,
    "w": 616.85,
    "h": 234.5,
    "src": "projects/media/spanda/diagram-ai-learning.png",
@@ -5810,7 +6399,7 @@
    "id": "sy013t",
    "type": "text",
    "x": 351.15,
-   "y": 25373.16,
+   "y": 25443.8,
    "w": 404.08,
    "h": 38.6,
    "text": "When it’s unsure, the model asks a keeper, and the answer becomes a new training example. Over time, it gets better at reading that one animal.",
@@ -5821,19 +6410,23 @@
    "id": "sy014t",
    "type": "text",
    "x": 32,
-   "y": 18363.59,
+   "y": 18434.23,
    "w": 297.7,
    "h": 19.3,
    "text": "narrowing down",
    "anim": {},
    "size": "s",
-   "color": "accent"
+   "color": "accent",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sy015t",
    "type": "text",
    "x": 351.15,
-   "y": 18398.58,
+   "y": 18469.22,
    "w": 404.08,
    "h": 77.9,
    "text": "To keep the proof of concept controlled and actionable, I narrowed it to one animal, the tiger, and studied its ethogram. From the sensory map and the ethogram, I shortlisted the behaviours a visitor could actually watch, then scored them:",
@@ -5844,7 +6437,7 @@
    "id": "sy016t",
    "type": "text",
    "x": 351.15,
-   "y": 12632.4,
+   "y": 12703.04,
    "w": 404.08,
    "h": 25.2,
    "text": "Interviews",
@@ -5855,7 +6448,7 @@
    "id": "sy017t",
    "type": "text",
    "x": 351.15,
-   "y": 12661.35,
+   "y": 12731.99,
    "w": 404.08,
    "h": 77.9,
    "text": "Before I settled on the zoo, I interviewed people about their relationships with animals: what they fear, why they care, and how close they like to get. Some were afraid of animals, some cared deeply, some liked to watch from a distance, and a few were activists.",
@@ -5866,7 +6459,7 @@
    "id": "sy018t",
    "type": "text",
    "x": 351.15,
-   "y": 12772.31,
+   "y": 12842.95,
    "w": 404.08,
    "h": 57.9,
    "text": "Most people who cared about animals hadn’t always. They came to like them through repeated exposure, through being around people who loved animals, or by getting to know one animal well.",
@@ -5877,7 +6470,7 @@
    "id": "sy019t",
    "type": "text",
    "x": 32,
-   "y": 12848.29,
+   "y": 12918.93,
    "w": 297.7,
    "h": 19.3,
    "text": "insight",
@@ -5889,7 +6482,7 @@
    "id": "sy020t",
    "type": "text",
    "x": 351.15,
-   "y": 12845.29,
+   "y": 12915.93,
    "w": 404.08,
    "h": 49.7,
    "text": "Care grows with familiarity, and with knowing one animal as an individual.",
@@ -5901,7 +6494,7 @@
    "id": "sy021t",
    "type": "text",
    "x": 351.15,
-   "y": 12903.85,
+   "y": 12974.49,
    "w": 404.08,
    "h": 77.9,
    "text": "Almost everyone had a story of misunderstanding: an animal that did something they couldn’t explain, body language they misread, or something around them that meant one thing to a person and something else entirely to the animal.",
@@ -5912,7 +6505,7 @@
    "id": "sy022t",
    "type": "text",
    "x": 32,
-   "y": 12998.82,
+   "y": 13069.46,
    "w": 297.7,
    "h": 19.3,
    "text": "insight",
@@ -5924,7 +6517,7 @@
    "id": "sy023t",
    "type": "text",
    "x": 351.15,
-   "y": 12995.82,
+   "y": 13066.46,
    "w": 404.08,
    "h": 25.2,
    "text": "Most bad encounters start with a misreading.",
@@ -5936,7 +6529,7 @@
    "id": "sy024t",
    "type": "text",
    "x": 351.15,
-   "y": 13032.77,
+   "y": 13103.41,
    "w": 404.08,
    "h": 77.9,
    "text": "At the zoo, I spoke to keepers and the superintendent. The keepers knew everything about the animals in their care. They had known them for years, the way you know family, and were more respectful around them because of it.",
@@ -5947,7 +6540,7 @@
    "id": "sy025t",
    "type": "text",
    "x": 351.15,
-   "y": 13124.74,
+   "y": 13195.38,
    "w": 404.08,
    "h": 57.9,
    "text": "The superintendent talked about the programmes the zoo already runs for children and other visitors, and the tour guides available to anyone who asks.",
@@ -5958,7 +6551,7 @@
    "id": "sy026t",
    "type": "text",
    "x": 32,
-   "y": 13200.72,
+   "y": 13271.36,
    "w": 297.7,
    "h": 19.3,
    "text": "insight",
@@ -5970,7 +6563,7 @@
    "id": "sy027t",
    "type": "text",
    "x": 351.15,
-   "y": 13197.72,
+   "y": 13268.36,
    "w": 404.08,
    "h": 49.7,
    "text": "Capitalise on existing systems and infrastructure: guides and programmes already exist on the ground.",
@@ -5982,7 +6575,7 @@
    "id": "sy028t",
    "type": "text",
    "x": 351.15,
-   "y": 10047.3,
+   "y": 10117.94,
    "w": 404.08,
    "h": 77.9,
    "text": "Primary research at Indroda Nature Park and Kankaria Zoo, Ahmedabad. Tested Wizard of Oz prototypes, observational studies with field notes. Most of the fieldwork was fly-on-the-wall observation: how visitors moved, looked and reacted.",
@@ -5993,117 +6586,157 @@
    "id": "sy029t",
    "type": "text",
    "x": 351.15,
-   "y": 9569.58,
+   "y": 9640.22,
    "w": 404.08,
    "h": 25.2,
    "text": "A precedent: ZooWear",
    "anim": {},
-   "weight": 700
+   "weight": 700,
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sy030t",
    "type": "text",
    "x": 351.15,
-   "y": 9598.54,
+   "y": 9669.18,
    "w": 404.08,
    "h": 77.9,
    "text": "ZooWear is a head-mounted wearable with animal ears. Its haptics simulate how an animal reacts to other species in its food chain, so visitors can take that animal’s perspective. In a real zoo, it made visits more emotionally engaging and increased nature connectedness.",
    "anim": {},
-   "size": "s"
+   "size": "s",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sy031t",
    "type": "text",
    "x": 32,
-   "y": 9712.5,
+   "y": 9783.14,
    "w": 297.7,
    "h": 19.3,
    "text": "insight",
    "anim": {},
    "size": "c",
-   "color": "accent"
+   "color": "accent",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sy032t",
    "type": "text",
    "x": 351.15,
-   "y": 9709.5,
+   "y": 9780.14,
    "w": 404.08,
    "h": 99.4,
    "text": "Haptics can bring visitors closer to animals. What ZooWear leaves open is the animal right in front of you: one individual, as it is right now. That is where SPANDA works.",
    "anim": {},
    "weight": 700,
-   "color": "accent"
+   "color": "accent",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sy033t",
    "type": "text",
    "x": 351.15,
-   "y": 9801.98,
+   "y": 9872.62,
    "w": 404.08,
    "h": 19.3,
    "text": "Chen et al., IJHCI 2025.",
    "anim": {},
    "size": "c",
-   "color": "mute"
+   "color": "mute",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sy034t",
    "type": "text",
    "x": 351.15,
-   "y": 9100.48,
+   "y": 9171.12,
    "w": 404.08,
    "h": 25.2,
    "text": "Perspective taking",
    "anim": {},
-   "weight": 700
+   "weight": 700,
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sy035t",
    "type": "text",
    "x": 351.15,
-   "y": 9129.44,
+   "y": 9200.08,
    "w": 404.08,
    "h": 77.9,
    "text": "Perspective taking means imagining the world from another’s point of view. It comes up across the research on empathy for animals, and ZooWear was built around it. I adopted it as the core of SPANDA: the child takes the animal’s point of view through their own body.",
    "anim": {},
-   "size": "s"
+   "size": "s",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sy036t",
    "type": "text",
    "x": 32,
-   "y": 9243.39,
+   "y": 9314.03,
    "w": 297.7,
    "h": 19.3,
    "text": "insight",
    "anim": {},
    "size": "c",
-   "color": "accent"
+   "color": "accent",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sy037t",
    "type": "text",
    "x": 351.15,
-   "y": 9240.39,
+   "y": 9311.03,
    "w": 404.08,
    "h": 25.2,
    "text": "Empathy starts with taking the animal’s point of view.",
    "anim": {},
    "weight": 700,
-   "color": "accent"
+   "color": "accent",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sy038t",
    "type": "text",
    "x": 351.15,
-   "y": 9269.35,
+   "y": 9339.99,
    "w": 404.08,
    "h": 19.3,
    "text": "Chen et al., IJHCI 2025, among others.",
    "anim": {},
    "size": "c",
-   "color": "mute"
+   "color": "mute",
+   "modes": [
+    "full",
+    "quick"
+   ]
   },
   {
    "id": "sp022at",
@@ -6115,6 +6748,19 @@
    "text": "A camera and a machine learning model read what the animal is doing, and a keeper confirms it, so the paw only plays what is true.",
    "anim": {},
    "size": "s"
+  },
+  {
+   "id": "sy900t",
+   "type": "text",
+   "x": 351.15,
+   "y": 7169.78,
+   "w": 404.08,
+   "h": 63.4,
+   "modes": [
+    "full",
+    "quick"
+   ],
+   "text": "In February 2026, the Central Zoo Authority asked zoos to become places for research, learning and empathy, and asked schools for students’ suggestions."
   }
  ]
 }
