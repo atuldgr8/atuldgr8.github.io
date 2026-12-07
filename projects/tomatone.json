@@ -158,40 +158,9 @@
       ]
     },
     {
-      "id": "tt008g",
-      "type": "group",
-      "x": 508,
-      "y": 1150,
-      "w": 222,
-      "h": 59.8,
-      "children": [
-        {
-          "id": "tt008a",
-          "type": "text",
-          "x": 0,
-          "y": 0,
-          "w": 222,
-          "h": 19.3,
-          "text": "context",
-          "size": "c",
-          "color": "mute"
-        },
-        {
-          "id": "tt008b",
-          "type": "text",
-          "x": 0,
-          "y": 20,
-          "w": 222,
-          "h": 19.3,
-          "text": "Cohesity Design Assessment",
-          "size": "s"
-        }
-      ]
-    },
-    {
       "id": "tt009g",
       "type": "group",
-      "x": 746,
+      "x": 508,
       "y": 1150,
       "w": 222,
       "h": 40.4,
