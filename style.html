@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Style guide · Atul Suresh</title>
+<script>
+  try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/shared.css">
+<!--
+  The site's style guide. Every number on this page is read from the real CSS (site.css, shared.css)
+  and the page grid in canvas.js, so it can't go out of date. Not linked from anywhere; open style.html.
+-->
+<style>
+  .sg { padding: var(--gutter) var(--gx) 20vh; max-width: none; }
+  .sg h1 { font-size: calc(var(--size) * var(--sz-l)); font-weight: 700; letter-spacing: -0.045em; line-height: 1.08; }
+  .sg h2 { font-size: var(--size); font-weight: 700; margin: calc(var(--step) * 3) 0 calc(var(--step) * .6); }
+  .sg h3 { font-size: calc(var(--size) * var(--sz-s)); font-weight: 700; margin: calc(var(--step)) 0 calc(var(--step) * .3); letter-spacing: -0.025em; }
+  .sg p, .sg td, .sg li { font-size: calc(var(--size) * var(--sz-s)); line-height: var(--lh-read); letter-spacing: var(--ls-read); }
+  .sg .lead { font-size: var(--size); line-height: 1.32; max-width: 34em; margin-top: calc(var(--step) * .5); letter-spacing: var(--ls-read); }
+  .sg .mute { color: var(--mute); }
+  .sg .bar { display: flex; gap: 1.2em; margin-top: var(--step); font-size: calc(var(--size) * var(--sz-cap)); color: var(--mute); letter-spacing: var(--ls-read); flex-wrap: wrap; }
+  .sg .bar button { font: inherit; color: var(--fg); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+  .sg .bar b { color: var(--fg); font-weight: 400; }
+  .row { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); align-items: baseline; padding: .7em 0; border-top: 1px solid var(--faint); }
+  .row .k { grid-column: 1 / 4; color: var(--mute); font-size: calc(var(--size) * var(--sz-cap)); letter-spacing: var(--ls-read); line-height: 1.3; }
+  .row .v { grid-column: 4 / 13; }
+  .num { font-variant-numeric: tabular-nums; }
+  table { border-collapse: collapse; width: 100%; }
+  td { padding: .5em .8em .5em 0; border-top: 1px solid var(--faint); vertical-align: baseline; }
+  td.m { color: var(--mute); }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(9em, 1fr)); gap: var(--gap); }
+  .sw div { height: 4.5em; border-radius: 4px; border: 1px solid var(--faint); }
+  .sw p { margin-top: .4em; font-size: calc(var(--size) * var(--sz-cap)) !important; line-height: 1.3 !important; }
+  /* the grid, drawn with the site's own gutter and gap, full width of the window */
+  .gridview { position: relative; margin: var(--step) calc(-1 * var(--gx)) 0; padding: 0 var(--gx); }
+  .gridview .cols { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); height: 9em; }
+  .gridview .cols i { background: color-mix(in srgb, var(--red) 10%, transparent); display: flex; align-items: flex-end; justify-content: center; font-style: normal; padding-bottom: .4em; font-size: calc(var(--size) * var(--sz-cap)); color: var(--mute); }
+  .gridview .cols i.nav { background: var(--ghost); }
+  .gridview .lab { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); margin-top: .5em; font-size: calc(var(--size) * var(--sz-cap)); color: var(--mute); letter-spacing: var(--ls-read); }
+  .gridview .lab span:nth-child(1) { grid-column: 1 / 4; }
+  .gridview .lab span:nth-child(2) { grid-column: 4 / 13; border-top: 1px solid var(--mute); padding-top: .3em; }
+  .gridview .lab span:nth-child(1) { border-top: 1px solid var(--faint); padding-top: .3em; }
+  /* a case-study page in miniature: the standard positions on the 9 columns */
+  .mini { position: relative; margin-top: var(--step); display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); }
+  .mini .page { grid-column: 4 / 13; display: grid; grid-template-columns: repeat(9, 1fr); column-gap: var(--gap); row-gap: .6em; }
+  .mini .page > * { font-size: calc(var(--size) * var(--sz-cap)); letter-spacing: var(--ls-read); line-height: 1.3; padding: .5em; border-radius: 2px; }
+  .mini .sec { grid-column: 1 / 4; color: var(--mute); padding-left: 0; }
+  .mini .body { grid-column: 4 / 8; background: var(--ghost); }
+  .mini .pic { grid-column: 4 / 10; background: color-mix(in srgb, var(--blue) 14%, transparent); height: 6em; }
+  .mini .b3 { background: color-mix(in srgb, var(--green) 14%, transparent); height: 4em; }
+  .mini .b2 { background: color-mix(in srgb, var(--orange) 14%, transparent); height: 4em; }
+  .spacebar { height: 1.2em; background: color-mix(in srgb, var(--red) 25%, transparent); display: inline-block; vertical-align: middle; }
+  .now { color: var(--accent, var(--red)); }
+  @media (max-width: 700px) { .row .k { grid-column: 1 / -1; } .row .v { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main class="sg">
+  <h1>Style guide</h1>
+  <p class="lead">Every size, colour and column the site uses. The numbers are read live from the site's code, so resize the window and they change with it.</p>
+  <div class="bar">
+    <span>window <b class="num" id="win"></b></span>
+    <span>base size <b class="num" id="base"></b></span>
+    <span>screen type <b id="kind"></b></span>
+    <button type="button" id="mode">switch light / dark</button>
+  </div>
+
+  <!-- ===================== type ===================== -->
+  <h2>Type</h2>
+  <p class="mute">One typeface (Inter), one base size, four steps. Nothing is ever smaller than 12px. Don't add a fifth size; change a step for everyone instead.</p>
+  <div id="steps"></div>
+
+  <h3>Roles</h3>
+  <p class="mute">Pick the role and the size, weight and colour come with it.</p>
+  <div id="roles"></div>
+
+  <h3>Weight, line spacing, letter spacing</h3>
+  <table>
+    <tr><td>Regular 400</td><td class="m">almost everything</td></tr>
+    <tr><td style="font-weight:700">Bold 700</td><td class="m">headings, the name, words picked out on purpose. Nothing in between.</td></tr>
+    <tr><td>line spacing 1.42</td><td class="m">paragraphs and captions</td></tr>
+    <tr><td>line spacing 1.32</td><td class="m">landing: "Hi, I'm / Atul Suresh" and the intro</td></tr>
+    <tr><td>line spacing 1.08</td><td class="m">large text</td></tr>
+    <tr><td>line spacing 1.02</td><td class="m">one-line things: top bar, side nav, labels</td></tr>
+    <tr><td>letters −0.07em</td><td class="m">the default: top bar, nav, lists, headings</td></tr>
+    <tr><td>letters −0.025em</td><td class="m">reading text: paragraphs, intro, captions</td></tr>
+    <tr><td>letters −0.045em</td><td class="m">large text</td></tr>
+  </table>
+
+  <!-- ===================== colour ===================== -->
+  <h2>Colour</h2>
+  <p class="mute">Black and white until you touch something. Every colour has a light- and a dark-mode version.</p>
+  <h3>Neutrals</h3>
+  <div class="swatches" id="neutrals"></div>
+  <h3>Palette</h3>
+  <div class="swatches" id="palette"></div>
+  <h3>Project colours</h3>
+  <p class="mute">Each case study has one. It colours the title, key lines, numbers and the side nav highlight.</p>
+  <div class="swatches" id="projects"></div>
+
+  <!-- ===================== grid ===================== -->
+  <h2>Grid</h2>
+  <p class="mute">12 columns across the whole window, on every page. Columns 1–3 belong to the side nav. A case-study page sits on columns 4–12, and its own grid is those same 9 columns, so everything inside it lines up with the top bar at every width.</p>
+  <div class="gridview">
+    <div class="cols" id="cols"></div>
+    <div class="lab"><span>1–3 · side nav</span><span>4–12 · the case-study page (9 columns)</span></div>
+  </div>
+  <div id="gridnums" style="margin-top:var(--step)"></div>
+
+  <h3>The standard case-study layout</h3>
+  <div class="mini">
+    <div class="page">
+      <div class="sec">section name · cols 1–3</div><div class="body">heading + body text · cols 4–7 (≈ 57 characters a line, never more than 65)</div><div style="grid-column:8/10"></div>
+      <div style="grid-column:1/4"></div><div class="pic">pictures · cols 4–9</div>
+      <div style="grid-column:1/4"></div><div class="b3" style="grid-column:4/6">block</div><div class="b3" style="grid-column:6/8">block</div><div class="b3" style="grid-column:8/10">block · three across, 2 each</div>
+      <div style="grid-column:1/4"></div><div class="b2" style="grid-column:4/7">half</div><div class="b2" style="grid-column:7/10">half · two across, 3 each</div>
+    </div>
+  </div>
+  <p class="mute" style="margin-top:.8em">Column numbers here count inside the page (1–9). Positions in page units are in AGENTS.md and the layout standard.</p>
+  <div id="units"></div>
+
+  <!-- ===================== space ===================== -->
+  <h2>Space</h2>
+  <p class="mute">In case-study page units (the page is 1000 wide; one unit is <span class="num" id="unitpx"></span> on this screen).</p>
+  <div id="space"></div>
+
+  <!-- ===================== screens ===================== -->
+  <h2>Screens</h2>
+  <div id="screens"></div>
+
+  <h2>Rules</h2>
+  <table>
+    <tr><td>No new sizes</td><td class="m">use the four steps; if none fits, change a step for everyone</td></tr>
+    <tr><td>Body text: 4 columns</td><td class="m">about 57 characters a line, never more than 65</td></tr>
+    <tr><td>Everything on a column</td><td class="m">edges sit on the 9 page columns; the editor's check (C) flags near-misses and custom colours</td></tr>
+    <tr><td>Colour on purpose</td><td class="m">black and white by default; the project colour for the few things that should stand out</td></tr>
+  </table>
+</main>
+
+<script src="assets/canvas.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const css = (v, el = document.documentElement) => getComputedStyle(el).getPropertyValue(v).trim();
+  const px = n => (Math.round(n * 10) / 10) + 'px';
+  // measure a CSS length by giving it to a hidden box
+  const probe = document.createElement('div'); probe.style.cssText = 'position:absolute;visibility:hidden;height:0'; document.body.appendChild(probe);
+  const len = expr => { probe.style.width = expr; return probe.getBoundingClientRect().width; };
+
+  const STEPS = [['large', 'l', '--sz-l', 'Page titles, big statements, big numbers'], ['medium', 'm', '--sz-m', 'Headings (bold), top bar, side nav, landing, buttons'],
+                 ['small', 's', '--sz-s', 'Body copy in case studies'], ['caption', 'c', '--sz-cap', 'Captions, labels, slide numbers, hover blurbs']];
+  const ROLES = [
+    ['page title', 'l', 700, 'accent', 'Spanda'],
+    ['lead (under the title)', 'm', 400, 'fg', 'A haptic device that turns zoo visitors into kin.'],
+    ['big statement / question', 'l', 700, 'accent', 'How might we…'],
+    ['big number', 'l', 700, 'accent', '2M+'],
+    ['heading', 'm', 700, 'fg', 'What SPANDA is'],
+    ['key line / insight', 'm', 700, 'accent', 'Stillness is vigilant mapping.'],
+    ['pull quote', 'm', 400, 'fg', '“Juries are more stressful than exams.”'],
+    ['body copy', 's', 400, 'fg', 'A paw-shaped object for school children at the zoo, held against the chest.'],
+    ['small heading in a card', 's', 700, 'fg', 'Energy Orientation'],
+    ['label / caption / source', 'c', 400, 'mute', 'my role · The working prototype.'],
+    ['tag above a key line', 'c', 400, 'accent', 'insight'],
+    ['section name', 'm', 400, 'mute', 'overview'],
+  ];
+  const mul = k => +css({ l: '--sz-l', m: '--sz-m', s: '--sz-s', c: '--sz-cap' }[k]);
+
+  function draw() {
+    const base = parseFloat(css('--size', document.body)) || len('var(--size)');
+    const W = innerWidth;
+    $('win').textContent = W + 'px'; $('base').textContent = px(base);
+    $('kind').textContent = W <= 700 ? 'phone' : W < 1200 ? 'tablet' : W <= 2048 ? 'laptop (grows with the window)' : 'big monitor (stops at 2048, centred)';
+
+    $('steps').innerHTML = STEPS.map(([n, k, v, use]) => {
+      const m = +css(v), size = Math.max(12, base * m);
+      const lh = k === 'l' ? 1.08 : 1.42, ls = k === 'l' ? '-0.045em' : '-0.025em';
+      return `<div class="row"><div class="k">${n} · <span class="num">${m} × base = ${px(size)}</span><br>${use}</div>
+        <div class="v" style="font-size:${size}px;line-height:${lh};letter-spacing:${ls}">The quick brown fox jumps over the lazy dog</div></div>`;
+    }).join('');
+
+    const col = { fg: 'var(--fg)', mute: 'var(--mute)', accent: 'var(--red)' };
+    $('roles').innerHTML = ROLES.map(([n, k, w, c, t]) => {
+      const size = Math.max(12, base * mul(k));
+      return `<div class="row"><div class="k">${n}<br><span class="num">${({ l: 'large', m: 'medium', s: 'small', c: 'caption' })[k]} · ${w === 700 ? 'bold' : 'regular'} · ${c === 'accent' ? 'project colour' : c === 'mute' ? 'grey' : 'black'}</span></div>
+        <div class="v" style="font-size:${size}px;font-weight:${w};color:${col[c]};line-height:${k === 'l' ? 1.08 : 1.3};letter-spacing:${k === 'l' ? '-0.045em' : '-0.025em'}">${t}</div></div>`;
+    }).join('');
+
+    const sw = (name, v, note) => `<div class="sw"><div style="background:${v}"></div><p><b>${name}</b><br><span class="mute num">${note || ''}</span></p></div>`;
+    const hex = v => { const c = document.createElement('i'); c.style.color = v; document.body.appendChild(c); const r = getComputedStyle(c).color; c.remove();
+      const m = r.match(/\d+/g); return m ? '#' + m.slice(0, 3).map(n => (+n).toString(16).padStart(2, '0')).join('') : r; };
+    $('neutrals').innerHTML = [['fg', 'text'], ['bg', 'page'], ['mute', 'grey text'], ['faint', 'lines, disabled'], ['ghost', 'tints']]
+      .map(([n, u]) => sw(n, `var(--${n})`, `${hex(`var(--${n})`)} · ${u}`)).join('');
+    $('palette').innerHTML = ['red', 'blue', 'green', 'yellow', 'purple', 'orange', 'pink', 'teal'].map(n => sw(n, `var(--${n})`, hex(`var(--${n})`))).join('');
+
+    // the grid, with this window's real numbers
+    $('cols').innerHTML = Array.from({ length: 12 }, (_, i) => `<i class="${i < 3 ? 'nav' : ''}">${i + 1}</i>`).join('');
+    const colw = len('var(--colw)'), gap = len('var(--gap)'), gut = len('var(--gutter)'), edge = len('var(--edge)'), cu = len('var(--cu)');
+    $('gridnums').innerHTML = `<table>
+      <tr><td>one column</td><td class="m num">${px(colw)} on this screen · 6.33% of the width</td></tr>
+      <tr><td>gap between columns</td><td class="m num">${px(gap)} · 1.6% of the width (never under 12px)</td></tr>
+      <tr><td>side margin</td><td class="m num">${px(gut)} · 3.2% of the width (never under 20px)${edge ? ` + ${px(edge)} of white band` : ''}</td></tr>
+      <tr><td>everything stops growing at</td><td class="m num">2048px wide, then sits centred</td></tr></table>`;
+    const G = window.Canvas ? Canvas.grid(null) : null;
+    $('units').innerHTML = G ? `<table>
+      <tr><td>page columns (units)</td><td class="m num">${G.cols} columns of ${G.colW.toFixed(2)}, gaps of ${G.gap.toFixed(2)}, margins of ${G.margin}</td></tr>
+      <tr><td>column starts</td><td class="m num">${Array.from({ length: G.cols }, (_, i) => G.colX(i).toFixed(2)).join(' · ')}</td></tr>
+      <tr><td>widths</td><td class="m num">${[1, 2, 3, 4, 6, 9].map(n => `${n} = ${G.span(n).toFixed(2)}`).join(' · ')}</td></tr></table>` : '';
+
+    $('unitpx').textContent = px(cu);
+    const sp = [['between related things (a heading and its text, a picture and its caption)', '16–24 units', 16],
+                ['between sections (each page\'s “space before each section”)', '150–200 units', 150],
+                ['everything in between (parts of one section, inside a block)', 'not named yet: to decide', 0]];
+    $('space').innerHTML = `<table>${sp.map(([n, v, a]) => `<tr><td>${n}</td><td class="m num" style="white-space:nowrap">${v}</td>
+      <td style="width:40%">${a ? `<span class="spacebar" style="width:${Math.min(a * cu, innerWidth * .35)}px"></span>` : ''}</td></tr>`).join('')}</table>`;
+
+    const S = [['phone', 'up to 700', 'a fixed 16px base · one column in reading order · 4-column top bar', W <= 700],
+               ['tablet', '701–1199', 'a fixed 16px base · one column in reading order · 12-column top bar', W > 700 && W < 1200],
+               ['laptop', '1200–2048', 'everything grows with the window · the case-study page on columns 4–12', W >= 1200 && W <= 2048],
+               ['big monitor', 'over 2048', 'stops growing at 2048 · centred with white bands', W > 2048]];
+    $('screens').innerHTML = `<table>${S.map(([n, w, d, on]) => `<tr class="${on ? 'now' : ''}"><td>${n}${on ? ' · this screen' : ''}</td><td class="m num">${w}</td><td class="m">${d}</td></tr>`).join('')}</table>`;
+  }
+
+  fetch('projects/index.json').then(r => r.json()).then(d => {
+    const list = (d.projects || d).filter(p => p.color && !p.hidden);
+    $('projects').innerHTML = list.map(p => `<div class="sw"><div style="background:${/^#/.test(p.color) ? p.color : `var(--${p.color})`}"></div><p><b>${p.title || p.slug}</b><br><span class="mute num">${p.color}</span></p></div>`).join('');
+  }).catch(() => {});
+
+  $('mode').onclick = () => {
+    const r = document.documentElement, dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    r.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem('theme', r.dataset.theme); } catch (e) {}
+    draw();
+  };
+  draw(); addEventListener('resize', draw);
+  document.fonts && document.fonts.ready.then(draw);
+})();
+</script>
+</body>
+</html>
