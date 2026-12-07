@@ -1,5 +1,5 @@
 /* The site's sounds. Everything is made in the browser (no files to load).
-   Atul's picks: tick = wood tick, tap = pop, (project open/close = silent), light = bulb hum, talk = murmur, kick = boing.
+   Atul's picks: tap = pop (no hover sound), (project open/close = silent), light = bulb hum, talk = murmur, kick = boing.
    Usage from other scripts:  Sound.play('talk')   Sound.play('light', true)  (true = lights on)   Sound.play('kick', touchCount)
    Always on (no mute button, on purpose). Browsers keep a page silent until the visitor first taps something, so the very first tap is quiet. */
 (() => {
@@ -54,13 +54,7 @@
   // ---- hover and press, for anything you can click ----
   const LIVE = 'a[href], button, [role="button"], .wk';
   const isGo = a => { const h = a && a.getAttribute && a.getAttribute('href'); return !!h && /(^|\/)(project|work|index)\.html|^\/$|^\.?\/?$/.test(h.split('#')[0].split('?')[0]) && !/^#/.test(h); };
-  let over = null;
-  document.addEventListener('pointerover', e => {
-    if (e.pointerType !== 'mouse') return;
-    const el = e.target.closest && e.target.closest(LIVE);
-    if (el && el !== over && !el.closest('#theme, .rv-ui')) play('tick');
-    over = el;
-  }, true);
+  // (no sound on hover: Atul found the tick annoying)
   document.addEventListener('pointerdown', () => ctx(), true);   // wake the sound up on the first touch
   document.addEventListener('click', e => {
     const el = e.target.closest && e.target.closest(LIVE); if (!el || el.closest('#theme, .rv-ui')) return;
