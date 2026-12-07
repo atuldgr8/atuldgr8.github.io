@@ -1650,7 +1650,7 @@
         b.onclick = e => { e.preventDefault(); const cur = new Set(C.modesOf(it)); cur.has(m) ? cur.delete(m) : cur.add(m); it.modes = C.MODES.filter(x => cur.has(x)); commit(); };
       }
       if (it.modes) actions(M, [['back to auto', () => { delete it.modes; commit(); }, 'Let the rules decide again']]);
-      h('p', 'ed-note', M, 'Auto: full shows everything; quick hides body paragraphs; tl;dr keeps headings, key lines and big statements. Everything above the first section always shows.');
+      h('p', 'ed-note', M, 'Auto: full shows everything; quick hides body paragraphs; tl;dr also hides captions, labels and pull quotes. Pictures, blocks and big statements show in all three. Everything above the first section always shows.');
     }
     }
 

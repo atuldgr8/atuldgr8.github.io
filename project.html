@@ -100,10 +100,15 @@
     mode = m;
     const view = Canvas.inMode(doc, mode, heights);
     Canvas.render(cv, { ...view, items: [...view.items, switchItem()] }, opts);
-    SideNav.mount({ cv });
+    const nav = SideNav.mount({ cv });
+    if (nav) {                                              // the same switch at the foot of the side nav, always in reach
+      const p = document.createElement('p'); p.className = 'side-modes';
+      p.innerHTML = Canvas.MODES.map(m => m === mode ? `<b>${MODE_NAMES[m]}</b>` : `<a href="?p=${slug}&mode=${m}" data-mode="${m}">${MODE_NAMES[m]}</a>`).join(' · ');
+      nav.appendChild(p);
+    }
     Canvas.layout(cv);
     Canvas.animate(cv);
-    cv.querySelectorAll('[data-mode]').forEach(a => a.addEventListener('click', e => {
+    document.querySelectorAll('[data-mode]').forEach(a => a.addEventListener('click', e => {
       e.preventDefault();
       const u = new URL(location.href); if (a.dataset.mode === 'full') u.searchParams.delete('mode'); else u.searchParams.set('mode', a.dataset.mode);
       history.replaceState(null, '', u);

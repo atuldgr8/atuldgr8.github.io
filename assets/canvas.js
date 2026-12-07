@@ -553,12 +553,12 @@ window.Canvas = (() => {
     if (it.type === 'marker' || it.nav) return all;                          // section names stay
     if (it.type === 'text' || (it.type === 'box' && it.text != null) || it.type === 'button') {
       const size = it.size || 'm', bold = +it.weight >= 700, accent = it.color === 'accent' || it.bg === 'accent';
-      if (size === 'l' || accent) return all;                               // titles, big statements, key lines
+      if (size === 'l' || accent || it.bg) return all;                      // titles, big statements, key lines, coloured blocks
       if (bold && size !== 'c') return all;                                 // headings
       if (size === 's') return ['full'];                                    // body copy
       return ['full', 'quick'];                                             // captions, labels, pull quotes
     }
-    return ['full', 'quick'];                                               // pictures, blocks, embeds, slides
+    return all;                                                             // pictures, blocks, embeds, slides: always
   }
   const modesOf = it => Array.isArray(it.modes) ? it.modes : autoModes(it);
   // the page as it reads in one mode. h: each item's real height in page units (text grows past its h)

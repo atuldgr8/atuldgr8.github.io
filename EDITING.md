@@ -106,7 +106,7 @@ Press **Ctrl + Shift + R** (Mac: **⌘ + Shift + R**) on the page once. That mak
 
 ## Reading modes (full · quick · tl;dr)
 
-- Every case study has a switch on the intro, on the one-liner's row at the right: **full** (everything), **quick** (no body paragraphs) and **tl;dr** (headings, key lines and big statements). Hidden things close up, so there are no holes. A link can open a page straight in one: `project.html?p=spanda&mode=quick`.
+- Every case study has a switch on the intro, on the one-liner's row at the right: **full** (everything), **quick** (no body paragraphs) and **tl;dr** (also no captions, labels or pull quotes). Pictures, blocks and big statements show in all three. The same switch sits at the foot of the side nav, so you can change mode from any section. Hidden things close up, so there are no holes. A link can open a page straight in one: `project.html?p=spanda&mode=quick`.
 - Until you say otherwise, rules decide what shows where. Everything above the first section always shows.
 - To change it for one thing: select it in the editor, and under **Shows in** click full / quick / tl;dr on or off. "back to auto" hands it back to the rules.
 - The switch's wording is in `project.html` (`MODE_NAMES`, and the "read it:" before it). DRAFT.

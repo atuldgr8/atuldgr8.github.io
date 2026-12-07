@@ -351,3 +351,10 @@ nav.side .side-empty { color: var(--faint); font-size: calc(var(--size) * var(--
   .zoom-stage { inset: 64px 12px 76px; }
   .zoom-stage img { max-width: calc(100vw - 24px); max-height: calc(100dvh - 140px); }
 }
+
+/* reading-mode switch at the foot of the side nav (full · quick · tl;dr) */
+nav.side .side-modes { margin-top: 1.2em; font-size: calc(var(--size) * var(--sz-cap)); letter-spacing: var(--ls-read, -0.025em); color: var(--mute); }
+nav.side .side-modes a { color: var(--mute); text-decoration: none; }
+nav.side .side-modes a:hover { color: var(--fg); }
+nav.side .side-modes b { font-weight: 400; color: var(--accent, var(--fg)); }
+@media (max-width: 1199px) { nav.side .side-modes { display: none; } }   /* phones and tablets: the switch on the intro */
