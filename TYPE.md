@@ -51,7 +51,8 @@ Every case study uses the same handful of combinations. Pick the role, and the s
 | pull quote | medium | regular | black | "“Juries are more stressful than exams.”" |
 | body copy | small | regular | black | paragraphs |
 | small heading inside a diagram or card | small | bold | black | "Shell", "Energy Orientation" |
-| label / caption / source line | caption | regular | grey (or project) | "my role", "insight", "The working prototype." |
+| label / caption / source line | caption | regular | grey | "my role", "team", "The working prototype." |
+| tag above a key line | caption | regular | project | "insight" (Spanda) |
 | section name (beside each section) | medium | regular | grey | "overview", "problem framing" |
 
 If something doesn't fit a role, it is probably one of these in disguise. Ask before inventing a new combination.
