@@ -44,7 +44,7 @@ button { font: inherit; letter-spacing: inherit; color: inherit; background: non
 .top.blend { color: #fff; mix-blend-mode: difference; }
 .top .me { grid-column: 1 / span 6; grid-row: 1; justify-self: start; font-weight: 700; }
 .top .me:hover { text-decoration: none; }
-.top .nav-work { grid-column: 1 / -1; grid-row: 1; justify-self: end; margin-right: max(calc(79.33 * var(--cu)), 4.4rem); }   /* ends on the case study's column 11 */
+.top .nav-work { grid-column: 1 / -1; grid-row: 1; justify-self: end; margin-right: max(calc(var(--colw) + var(--gap)), 4.4rem); }   /* ends on column 11, one column in from "resume" */
 .top .nav-resume { grid-column: 12; grid-row: 1; justify-self: end; }
 .top [aria-current] { text-decoration: line-through; }
 /* the 4-column bar is for phones only; tablets keep the same 12 columns as the landing page */
@@ -63,7 +63,7 @@ button { font: inherit; letter-spacing: inherit; color: inherit; background: non
   body.has-side .top::after { display: none; }
   /* bigger places to put a thumb, without moving the words */
   .top a { padding: .9em .7em; margin: -.9em -.7em; }
-  .top .nav-work { margin-right: calc(max(calc(79.33 * var(--cu)), 4.4rem) - .7em); }   /* the bigger tap area mustn't move the word */
+  .top .nav-work { margin-right: calc(max(calc(var(--colw) + var(--gap)), 4.4rem) - .7em); }   /* the bigger tap area mustn't move the word */
 }
 
 /* ---------- work list: a left-justified block in the middle of the screen ---------- */

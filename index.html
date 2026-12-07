@@ -82,7 +82,7 @@
   .hi-line:has(a.hi:hover) .hiback { animation: appear .45s cubic-bezier(.2, .8, .3, 1) both; }
   .hello  { grid-column: 1 / span 6; grid-row: 1; }
   /* the links hang off the right edge of the grid, mirroring the name on the left */
-  .work   { grid-column: 1 / -1;     grid-row: 1; justify-self: end; margin-right: max(calc(79.33 * var(--cu)), 4.4rem); }
+  .work   { grid-column: 1 / -1;     grid-row: 1; justify-self: end; margin-right: max(calc(var(--colw) + var(--gap)), 4.4rem); }
   .resume { grid-column: 12;         grid-row: 1; justify-self: end; }
   .intro, .note { grid-column: 1 / span 7; align-self: start; }
 

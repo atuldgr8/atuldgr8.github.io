@@ -24,9 +24,13 @@
    A "state" is any of { x, y, scale, rotate, opacity, blur }.
    ===================================================================== */
 window.Canvas = (() => {
-  const U = 1000, M = 32, GAP = 16, COLS = 12, ROW = 14;
+  /* The page (1000 units, content x 32 to 968) sits on the top bar's columns 4-12, so its own grid IS
+     those 9 columns: same widths, same gaps (gap/column = 0.016 / 0.0633, from site.css). Something on
+     column 3 here is on the top bar's column 7, at every screen width. */
+  const U = 1000, M = 32, COLS = 9, ROW = 14;
+  const GAP = (U - 2 * M) / (COLS / (0.016 / ((1 - 2 * 0.032 - 11 * 0.016) / 12)) + COLS - 1);   // ≈ 21.46
   const COLW = (U - 2 * M - (COLS - 1) * GAP) / COLS;
-  const colX = i => M + i * (COLW + GAP);              // left edge of column i (0-11)
+  const colX = i => M + i * (COLW + GAP);              // left edge of column i (0-8)
   const span = n => n * COLW + (n - 1) * GAP;          // width of n columns
   const NEUTRAL = { x: 0, y: 0, scale: 1, rotate: 0, opacity: 1, blur: 0 };
   // palette colours (light/dark versions live in shared.css), plus "bg" = the page background
@@ -528,14 +532,14 @@ window.Canvas = (() => {
     return { v: 1, items: [
       { id: id(), type: 'text', x: colX(0), y: 210, w: span(6), h: 14, text: 'Project title', weight: 700 },
       { id: id(), type: 'text', x: colX(0), y: 224, w: span(6), h: 28, text: 'One line on what this is, and why it matters.', color: 'mute' },
-      { id: id(), type: 'text', x: colX(9), y: 210, w: span(3), h: 42, text: '2026<br>Your role<br>With whom', color: 'mute' },
-      { id: id(), type: 'image', x: colX(0), y: 330, w: span(12), h: 527, src: '', anim: { enter: rise } },
-      { id: id(), type: 'text', x: colX(0), y: 930, w: span(5), h: 70, text: 'The problem. A few sentences about what you set out to do and what made it hard.' },
-      { id: id(), type: 'image', x: colX(6), y: 930, w: span(6), h: 345, src: '', anim: { enter: rise } },
-      { id: id(), type: 'image', x: 0, y: 1380, w: U, h: 560, src: '', anim: { scroll: { on: true, from: { scale: 1.12 }, to: { scale: 1 }, start: 100, end: 30, ease: 'linear' } } },
-      { id: id(), type: 'image', x: colX(0), y: 2040, w: span(6), h: 575, src: '', anim: { enter: rise } },
-      { id: id(), type: 'image', x: colX(6), y: 2040, w: span(6), h: 575, src: '', anim: { enter: { ...rise, delay: .12 } } },
-      { id: id(), type: 'text', x: colX(3), y: 2720, w: span(6), h: 42, text: 'What happened in the end. What you learned, what you would do next.' },
+      { id: id(), type: 'text', x: colX(7), y: 210, w: span(2), h: 42, text: '2026<br>Your role<br>With whom', color: 'mute' },
+      { id: id(), type: 'image', x: colX(0), y: 330, w: span(9), h: 527, src: '', anim: { enter: rise } },
+      { id: id(), type: 'text', x: colX(3), y: 930, w: span(4), h: 70, text: 'The problem. A few sentences about what you set out to do and what made it hard.' },
+      { id: id(), type: 'image', x: colX(3), y: 1080, w: span(6), h: 345, src: '', anim: { enter: rise } },
+      { id: id(), type: 'image', x: 0, y: 1520, w: U, h: 560, src: '', anim: { scroll: { on: true, from: { scale: 1.12 }, to: { scale: 1 }, start: 100, end: 30, ease: 'linear' } } },
+      { id: id(), type: 'image', x: colX(3), y: 2180, w: span(3), h: 400, src: '', anim: { enter: rise } },
+      { id: id(), type: 'image', x: colX(6), y: 2180, w: span(3), h: 400, src: '', anim: { enter: { ...rise, delay: .12 } } },
+      { id: id(), type: 'text', x: colX(3), y: 2680, w: span(4), h: 42, text: 'What happened in the end. What you learned, what you would do next.' },
     ] };
   }
 

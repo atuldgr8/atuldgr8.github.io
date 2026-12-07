@@ -74,12 +74,17 @@ serve.py                 local server: python3 serve.py 8000 → http://localhos
 ```
 
 - The page is **1000 units wide** and scales with the window. Content starts at **x = 32** and ends at **x = 968**.
-- 12 columns: column `i` starts at `x = 32 + i × 79.33`; `n` columns are `n × 63.33 + (n − 1) × 16` wide.
-  Handy values: 3 columns = 222, 6 columns = 460, 9 columns = 698, full = 936. Column starts: 32, 111, 191, 270, 349, 429, 508, 587, 667, 746, 825, 905.
+- **9 columns**, the same 9 as the top bar's columns 4–12 (so anything on a column here lines up with the top bar at every screen width).
+  Column `i` (0–8) starts at `x = 32 + i × 106.38`; `n` columns are `n × 84.93 + (n − 1) × 21.46` wide.
+  Column starts: 32, 138.38, 244.77, 351.15, 457.54, 563.92, 670.3, 776.69, 883.07.
+  Widths: 1 = 84.93, 2 = 191.31, 3 = 297.7, 4 = 404.08, 5 = 510.46, 6 = 616.85, 7 = 723.23, 9 (full) = 936.
+- The standard layout: section name at x 32 (w 297.7); body text at x 351.15, w 404.08 (4 columns, about 57 characters a line; never wider);
+  pictures at x 351.15, w 616.85; three across at x 351.15 / 563.92 / 776.69, w 191.31 each; two across at x 351.15 / 670.3, w 297.7 each.
 - Leave room for the fixed top bar: content starts around **y = 190–200**.
 - Text: sizes are in **TYPE.md** (large 2.2×, medium 1×, small 0.9× for body copy, captions 0.78×). Never add a new size.
   Medium is ~12.6 units tall, line height 1.42. Body copy is usually **small** (`size: "s"`); headings are medium bold.
   Text boxes grow to fit their words; `h` is only a minimum. When you lengthen text, push everything below it down.
+  Run the editor's **check** (C) before you finish: it flags edges that almost line up and custom colours.
 - **Alignment matters a lot to Atul.** Every item's left/right edge should line up with the grid and with edges of other items.
   Leave **lots of space between sections** (about 200+ units) and ~16–24 units between related things.
 - Phones and tablets (under 1200px wide): the page reflows into one column in **y order**, so y order must match reading order.

@@ -21,7 +21,8 @@ window.Blocks = (() => {
     const x = k => g.colX(Math.min(c - 1, Math.round(k * c / 12)));
     const w = k => g.span(C(k));
     const full = g.span(c);
-    const read = { x: x(3), w: g.span(Math.max(1, C(10) - C(3))) };   // the reading column
+    // the reading column: on the site's 9-column page, columns 4-7 (about 57 characters a line); on other grids, "3 to 10 of 12"
+    const read = c === 9 ? { x: g.colX(3), w: g.span(4) } : { x: x(3), w: g.span(Math.max(1, C(10) - C(3))) };
     const T = o => ({ type: 'text', h: 14, ...o });
     const I = o => ({ type: 'image', src: '', fit: 'cover', ...o });
     const rise = (delay = 0) => ({ enter: { on: true, from: { opacity: 0, y: 40 }, dur: .9, delay, ease: 'out' } });
