@@ -111,10 +111,16 @@ Press **Ctrl + Shift + R** (Mac: **⌘ + Shift + R**) on the page once. That mak
 - To change it for one thing: select it in the editor, and under **Shows in** click full / quick / tl;dr on or off. "back to auto" hands it back to the rules.
 - The switch's wording is in `project.html` (`MODE_NAMES`, and the "read it:" before it). DRAFT.
 
+## Spacing
+
+- Four gaps, nothing else: **tight 8** (a heading to its text, a caption under what it describes), **close 16** (within one part), **part 48** (before a new heading, or a table), **section 200** (between sections).
+- Select something and use **space above** in the panel: it shows the current gap and the four steps. Clicking one moves that thing, whatever sits beside it, and everything below.
+- The intro keeps its own layout; tables, divider lines and rows of blocks keep their own rhythm.
+
 ## Check (things that drift off the system)
 
 - The **check** button in the editor's toolbar (or **C**) flags things that have drifted off the site's system with a dashed orange outline and a "!". It only warns, it never moves anything.
-- It flags two things: a colour picked with "any colour" instead of a palette name, and an edge that *almost* lines up with a column or with something next to it but misses by a few units (usually a slip).
+- It flags three things: a gap that isn't one of the spacing steps, a colour picked with "any colour" instead of a palette name, and an edge that *almost* lines up with a column or with something next to it but misses by a few units (usually a slip).
 - With nothing selected, the page panel lists everything flagged under "Off the system". Click a row to jump to it. With one thing selected, its warnings show at the top of the panel.
 - Text sizes can't drift (they're locked to caption / small / medium / large), so they're not checked. Two text boxes side by side are allowed different tops, because that's how their baselines line up.
 

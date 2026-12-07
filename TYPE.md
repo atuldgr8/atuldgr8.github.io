@@ -1,6 +1,6 @@
 # Type: every size and style on the site
 
-To **see** all of this (and the colours, grid and spacing) open **style.html** on the site: it reads the live values from the code.
+To **see** all of this (and the colours, grid and the spacing steps 8 / 16 / 48 / 200) open **style.html** on the site: it reads the live values from the code.
 
 One typeface (**Inter**), one base size, four steps. If something new needs text, pick one of these.
 **Don't add a new size.** If none fits, change a step for everyone instead.

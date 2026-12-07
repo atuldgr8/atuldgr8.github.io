@@ -86,7 +86,8 @@ serve.py                 local server: python3 serve.py 8000 → http://localhos
   Text boxes grow to fit their words; `h` is only a minimum. When you lengthen text, push everything below it down.
   Run the editor's **check** (C) before you finish: it flags edges that almost line up and custom colours.
 - **Alignment matters a lot to Atul.** Every item's left/right edge should line up with the grid and with edges of other items.
-  Leave **lots of space between sections** (about 200+ units) and ~16–24 units between related things.
+  **Spacing steps** (page units, the gap above something): **8** a heading to its text / a caption under what it describes · **16** within one part ·
+  **48** before a new heading or a table · **200** between sections. Don't use other gaps (the intro, tables and rows of blocks keep their own rhythm).
 - Phones and tablets (under 1200px wide): the page reflows into one column in **y order**, so y order must match reading order.
 
 Each item: `{ "id", "type", "x", "y", "w", "h", ...type fields }`. Every `id` must be unique on the page (e.g. `"i" + 8 random letters`).

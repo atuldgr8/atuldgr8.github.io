@@ -214,11 +214,14 @@
       <tr><td>widths</td><td class="m num">${[1, 2, 3, 4, 6, 9].map(n => `${n} = ${G.span(n).toFixed(2)}`).join(' · ')}</td></tr></table>` : '';
 
     $('unitpx').textContent = px(cu);
-    const sp = [['between related things (a heading and its text, a picture and its caption)', '16–24 units', 16],
-                ['between sections (each page\'s “space before each section”)', '150–200 units', 150],
-                ['everything in between (parts of one section, inside a block)', 'not named yet: to decide', 0]];
-    $('space').innerHTML = `<table>${sp.map(([n, v, a]) => `<tr><td>${n}</td><td class="m num" style="white-space:nowrap">${v}</td>
-      <td style="width:40%">${a ? `<span class="spacebar" style="width:${Math.min(a * cu, innerWidth * .35)}px"></span>` : ''}</td></tr>`).join('')}</table>`;
+    const SP = (window.Canvas && Canvas.SPACE) || { tight: 8, close: 16, part: 48, section: 200 };
+    const sp = [['tight', 'a heading to its text; a caption or source line under what it describes', SP.tight],
+                ['close', 'within one part: a paragraph to its key line, text to a picture, block to block', SP.close],
+                ['part', 'before a new heading inside a section, or before a table', SP.part],
+                ['section', 'between sections (the same on every page)', SP.section]];
+    $('space').innerHTML = `<table>${sp.map(([n, d, v]) => `<tr><td>${n} · <span class="num">${v}</span></td><td class="m">${d}</td>
+      <td style="width:35%"><span class="spacebar" style="width:${Math.min(v * cu, innerWidth * .3)}px"></span></td></tr>`).join('')}</table>
+      <p class="mute" style="margin-top:.8em">Set it in the editor: select something, then "space above" in the panel. The intro keeps its own layout. Tables, divider lines and rows of blocks keep their own rhythm. The editor's check (C) flags any other gap that isn't one of these.</p>`;
 
     const S = [['phone', 'up to 700', 'a fixed 16px base · one column in reading order · 4-column top bar', W <= 700],
                ['tablet', '701–1199', 'a fixed 16px base · one column in reading order · 12-column top bar', W > 700 && W < 1200],

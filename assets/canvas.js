@@ -547,6 +547,12 @@ window.Canvas = (() => {
      Every item shows in some of the modes. An item can say so itself (it.modes = ['full', 'quick']);
      otherwise these rules decide. Hidden items are taken out and everything below moves up, so the
      page closes up instead of leaving holes. */
+  /* ---------- spacing steps (page units) ----------
+     tight: a heading to its text, a caption or source line under what it describes
+     close: things within one part (a paragraph to its key line, text to a picture)
+     part:  before a new heading inside a section, or before a table
+     section: between sections (each page's "space before each section") */
+  const SPACE = { tight: 8, close: 16, part: 48, section: 200 };
   const MODES = ['full', 'quick', 'tldr'];
   function autoModes(it) {
     const all = MODES;
@@ -593,5 +599,5 @@ window.Canvas = (() => {
     return { ...doc, items: doc.items.filter(shows).map(it => ({ ...it, y: Math.round((it.y - sh(it.y)) * 100) / 100 })) };
   }
 
-  return { U, M, GAP, COLS, ROW, COLW, colX, span, grid, NEUTRAL, EASE, EASE_CSS, render, layout, animate, setState, mix, timing, template, place, keysOf, scrollState, full, enlarge, MODES, modesOf, autoModes, inMode };
+  return { U, M, GAP, COLS, ROW, COLW, colX, span, grid, NEUTRAL, EASE, EASE_CSS, render, layout, animate, setState, mix, timing, template, place, keysOf, scrollState, full, enlarge, MODES, modesOf, autoModes, inMode, SPACE };
 })();

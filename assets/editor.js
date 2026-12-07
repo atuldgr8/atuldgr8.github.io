@@ -182,6 +182,19 @@
      what can drift: a colour picked with "any colour" instead of a palette name, and an edge that ALMOST
      lines up with a column or with something else (off by a few units) — usually a slip, not a choice. */
   const NEAR = 4;                                   // "almost": within this many units, but not on it
+  // the space above a top-level item: from the bottom of the nearest thing above it (that overlaps it left-to-right)
+  function gapAbove(it) {
+    const u = cv.offsetWidth / U, bot = i => { const e = elOf(i.id); return e ? (e.offsetTop + e.offsetHeight) / u : i.y + (i.h || 0); };
+    const top = i => { const e = elOf(i.id); return e ? e.offsetTop / u : i.y; };
+    const xo = (a, b) => Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) > 1;
+    let best = null;
+    for (const o of doc.items) {
+      if (o === it || o.type === 'marker' || !xo(o, it)) continue;
+      const b = bot(o);
+      if (b <= top(it) + .5 && top(o) < top(it) - .5 && (!best || b > best.b)) best = { o, b };
+    }
+    return best ? { gap: top(it) - best.b, above: best.o } : null;
+  }
   function offSystem() {
     const out = new Map();                          // id -> [reasons]
     const flag = (it, why) => { if (!out.has(it.id)) out.set(it.id, []); out.get(it.id).push(why); };
@@ -231,6 +244,18 @@
       }
     };
     check(doc.items, true);
+    // spacing: the gap above something should be one of the steps (tables, divider lines and rows of blocks keep their own rhythm)
+    const steps = Object.values(C.SPACE);
+    const introEnd = Math.min(...doc.items.filter(i => i.nav || i.type === 'marker').map(i => i.y), Infinity);   // the intro has its own layout
+    for (const it of doc.items) {
+      if (it.type === 'marker' || it.bleed || it.nav || it.y < introEnd - 1) continue;
+      const g = gapAbove(it); if (!g || g.gap < 2 || g.gap > 260) continue;
+      const thin = i => i.type === 'box' && (i.h || 0) < 3;
+      if (thin(it) || thin(g.above) || (it.type === 'group' && g.above.type === 'group')) continue;
+      if (steps.some(v => Math.abs(v - g.gap) <= 1.5)) continue;
+      const near = steps.reduce((a, b) => Math.abs(b - g.gap) < Math.abs(a - g.gap) ? b : a);
+      flag(it, `space above is ${Math.round(g.gap)} (nearest step: ${near})`);
+    }
     return out;
   }
   let warns = new Map();
@@ -1640,6 +1665,23 @@
     if (it.type !== 'text' && it.type !== 'instance') num(grid4, 'h', () => it.h, v => it.h = v);
     actions(L, [['snap to grid', () => { fitGrid(it); commit(); }, 'Pull onto the nearest columns and rows'], ['front', () => order(true), ']'], ['back', () => order(false), '[']]);
     actions(L, [['more space below', () => moveBelow(it, 56), 'Push everything underneath down'], ['less space below', () => moveBelow(it, -56), 'Pull everything underneath up']]);
+    if (!scope.length && it.type !== 'marker') {
+      const g = gapAbove(it);
+      if (g) {
+        const r = row(L, `space above · ${Math.round(g.gap)}`), seg = h('span', 'ed-seg', r);
+        const names = { tight: 'tight 8', close: 'close 16', part: 'part 48', section: 'section 200' };
+        for (const [k, v] of Object.entries(C.SPACE)) {
+          const b = h('button', Math.abs(g.gap - v) <= 1.5 ? 'on' : '', seg, names[k]); b.type = 'button';
+          b.title = { tight: 'a heading to its text, a caption under what it describes', close: 'within one part', part: 'before a new heading, or a table', section: 'between sections' }[k];
+          b.onclick = e => {                                        // move this, everything beside it and everything below
+            e.preventDefault();
+            const d = v - g.gap, from = it.y - .5;
+            for (const o of doc.items) if (o.y >= from) o.y = r1(o.y + d);
+            commit();
+          };
+        }
+      }
+    }
     // reading modes: which versions of the page show this (full / quick / tl;dr). "auto" follows the rules in canvas.js
     if (!scope.length && it.type !== 'marker') {
       const M = keyed(sec('Shows in'), 'modes');
