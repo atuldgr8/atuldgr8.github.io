@@ -276,10 +276,20 @@ window.Kickups = (() => {
     }
 
     // your touches: anywhere near the ball counts; everything else on the page still works
-    const again = () => { close(); setTimeout(() => start(Object.assign({}, o, { from: null })), 320); };
+    // rematch: no fade, no reset. The ball pops up from wherever it stopped and he goes after it
+    const again = () => {
+      if (state !== 'over') return;
+      cancelAnimationFrame(raf);
+      touches = 0; slips = false; slipped = false; bounces = 0;
+      setPose('idle'); playing(0);
+      window.Sound && Sound.play('tap');
+      b.y = Math.min(b.y, floor() - R() - 1);
+      launch(Math.min(W() * .9, Math.max(W() * .1, fx + (b.x < fx ? 1 : -1) * W() * .05)), H() * .3);
+      state = 'him'; last = 0; raf = requestAnimationFrame(step);
+    };
     function hit(e) {
       const onBall = Math.hypot(e.clientX - b.x, e.clientY - b.y) < Math.max(R() * 2, 48);
-      if (state === 'over' && onBall) { e.preventDefault(); e.stopPropagation(); swallow = performance.now(); window.Sound && Sound.play('tap'); return again(); }   // tap the ball to go again
+      if (state === 'over' && onBall) { e.preventDefault(); e.stopPropagation(); swallow = performance.now(); return again(); }   // tap the ball to go again
       if (state !== 'you') return;
       if (onBall) {
         e.preventDefault(); e.stopPropagation(); yourKick(e.clientX, e.clientY); swallow = performance.now();
