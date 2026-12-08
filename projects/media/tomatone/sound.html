@@ -29,7 +29,7 @@ svg{display:block;width:100%;flex:1;min-height:0}
 if(window!==window.top)document.body.classList.add('emb');
 const NS='http://www.w3.org/2000/svg',S=document.getElementById('s');
 const el=(t,a,p=S)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;};
-const txt=(x,y,s,a={})=>{const e=el('text',{x,y,'font-size':13,fill:'#0a0a0a','font-family':'Inter,system-ui,sans-serif',...a});e.textContent=s;return e;};
+const txt=(x,y,s,a={},p=S)=>{const e=el('text',{x,y,'font-size':13,fill:'#0a0a0a','font-family':'Inter,system-ui,sans-serif',...a},p);e.textContent=s;return e;};
 const X0=150,X1=955,TW=X1-X0,X=f=>X0+f*TW;
 // phases (fraction of the session): Prep first 10%, Simmer the long middle, Boil the last 25%
 const PH=[['Prep',0,.10],['Simmer',.10,.75],['Boil',.75,1]];
