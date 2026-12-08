@@ -51,7 +51,7 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>setTime
 const PARTS={
  lid:    {name:'Back cover',            role:'Closes the paw. The USB-C port and the power switch sit in its rim.', spec:'Translucent tinted polycarbonate', dy:68},
  touch:  {name:'Touch sensor · TTP223', role:'Wakes the paw when a child holds it.', spec:'Capacitive pad, under the back cover', dy:44},
- battery:{name:'Battery',               role:'Runs the paw through a tour. Charges over USB-C.', spec:'Small LiPo pouch cell', dy:33},
+ battery:{name:'Battery',               role:'Runs the paw through a tour. Charges over USB-C.', spec:'LiPo, about 1800 mAh', dy:33},
  gps:    {name:'GPS · Neo-6M',          role:'Knows which enclosure the child is standing at.', spec:'Module with a ceramic patch antenna', dy:20},
  esp:    {name:'Microcontroller · ESP32-C3', role:'Receives the animal’s state wirelessly and drives the motors and lights.', spec:'Wi-Fi and Bluetooth, USB-C', dy:20},
  driver: {name:'Haptic driver · DA7280',role:'Shapes the waveform for the central actuator.', spec:'Drives the LRA', dy:20},
@@ -137,7 +137,7 @@ function components(){
  add('driver',box(18,1.2,14),'pcb',16,7.6,25); add('driver',box(3,.8,3),'chip',16,8.6,25);
  for(let i=0;i<5;i++) add('driver',cyl(.8,.4,16),'metal',8.5+i*2.54*1.2,8.4,30.5);
  // battery
- add('battery',box(30,5,20),'soft',-8,12.6,24); add('battery',box(8,.6,4),'chip',-8,12.6,13.6);
+ add('battery',box(36,8,26),'soft',-3,12.8,25); add('battery',box(10,.6,4),'chip',-3,12.8,11.6);
  // TTP223 touch board, pad up against the back cover
  add('touch',box(15,1,11),'pcb',0,15.8,-20); add('touch',cyl(4.2,.3),'metal',0,16.45,-20); add('touch',box(2.5,.8,2.5),'chip',4.5,15.0,-20);
  // NeoPixel strip on the inside wall, LEDs facing in
