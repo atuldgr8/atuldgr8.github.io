@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tomatone sound</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0a0a0a;--red:#E0391F;--mute:#8a8a8a;--line:#e4e4e4}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#fff;display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;overflow:hidden}
+body.emb{box-shadow:inset 0 0 0 1px var(--line)}
+#top{display:flex;align-items:center;gap:8px;padding:16px 20px 0;flex-wrap:wrap}
+#top .t{font-weight:700;font-size:17px;margin-right:auto}
+button{font:inherit;font-size:13px;background:#fff;border:1.5px solid var(--ink);color:var(--ink);border-radius:999px;height:32px;padding:0 14px;cursor:pointer}
+button:hover{background:var(--ink);color:#fff}
+button.on{background:var(--red);border-color:var(--red);color:#fff}
+.seg{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--mute)}
+.seg button{height:28px;padding:0 10px;font-size:12px}
+svg{display:block;width:100%;flex:1;min-height:0}
+#cap{padding:4px 20px 14px;font-size:14px;color:#444;line-height:1.4;min-height:58px}
+#cap b{color:var(--ink)}
+@media (max-width:640px){#top{padding:10px 12px 0;gap:6px}#top .t{font-size:14px;width:100%}button{height:28px;font-size:12px;padding:0 10px}#cap{font-size:12px;padding:0 12px;height:52px}}
+</style></head><body>
+<div id="top"><div class="t">A 90-minute session in 40 seconds</div>
+ <button id="play">▶ Play</button>
+ <div class="seg">heat <button data-h="0">Low</button><button data-h="1" class="on">Med</button><button data-h="2">High</button></div>
+ <button id="snd">♪ Off</button></div>
+<svg id="s" viewBox="0 0 1000 470" preserveAspectRatio="xMidYMid meet"></svg>
+<div id="cap"></div>
+<script>
+if(window!==window.top)document.body.classList.add('emb');
+const NS='http://www.w3.org/2000/svg',S=document.getElementById('s');
+const el=(t,a,p=S)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;};
+const txt=(x,y,s,a={})=>{const e=el('text',{x,y,'font-size':13,fill:'#0a0a0a','font-family':'Inter,system-ui,sans-serif',...a});e.textContent=s;return e;};
+const X0=150,X1=955,TW=X1-X0,X=f=>X0+f*TW;
+// phases (fraction of the session): Prep first 10%, Simmer the long middle, Boil the last 25%
+const PH=[['Prep',0,.10],['Simmer',.10,.75],['Boil',.75,1]];
+const BPM=[64,70,96];          // the prototype's pulse speeds
+let heat=1;const bpm=i=>BPM[i]+(heat-1)*8;
+const CAPS={
+ Prep:'<b>Prep</b> · First 10%. Your favourite songs. The pulse starts slow.',
+ Simmer:'<b>Simmer</b> · The long middle. The pulse holds steady under the music, easy to ignore.',
+ Boil:'<b>Boil</b> · Last 25%. Faster tracks, a faster pulse, and a tick.',
+ Plate:'<b>Plate</b> · The closing track and the pulse resolve on time.',
+ idle:'Press play. The songs aren’t included here; you hear the pulse and the tick that run under them.'};
+// rows
+const R={ph:[30,40],music:[110,70],pulse:[230,30],tick:[290,22],vol:[350,40]};
+const lab=(y,a,b)=>{txt(20,y,a,{'font-weight':600});if(b)txt(20,y+17,b,{fill:'#8a8a8a','font-size':11.5});};
+lab(R.ph[0]+25,'Phase');lab(R.music[0]+30,'Your music','ordered by tempo');lab(R.pulse[0]+15,'Pulse','faster, never louder');
+lab(R.tick[0]+13,'Tick','Boil only');lab(R.vol[0]+18,'Loudness','stays level');
+// phase band
+const phG=el('g',{});
+PH.forEach(([n,a,b],i)=>{const r=el('rect',{x:X(a)+1,y:R.ph[0],width:X(b)-X(a)-2,height:R.ph[1],rx:4,fill:i==2?'#E0391F':i==1?'#d9d9d9':'#efefef'},phG);r.dataset.p=n;
+ txt(X(a)+10,R.ph[0]+25,n,{'font-weight':600,fill:i==2?'#fff':'#0a0a0a'});});
+el('line',{x1:X1,y1:R.ph[0]-8,x2:X1,y2:R.vol[0]+R.vol[1]+8,stroke:'#0a0a0a','stroke-width':1.5,'stroke-dasharray':'3 4'});
+txt(X1,R.ph[0]-14,'deadline',{'text-anchor':'end','font-size':11.5,fill:'#8a8a8a'});
+// music: songs as blocks, taller = faster; the last one is the closing track ending on the deadline
+const songs=[[0,.05,'seed'],[.05,.10,'seed'],[.10,.22],[.22,.34],[.34,.45],[.45,.56],[.56,.66],[.66,.75],[.75,.84],[.84,.93],[.93,1,'close']];
+songs.forEach(([a,b,k],i)=>{const t=.25+.75*(i/(songs.length-1));const h=R.music[1]*t;
+ el('rect',{x:X(a)+1.5,y:R.music[0]+R.music[1]-h,width:X(b)-X(a)-3,height:h,rx:3,fill:k==='close'?'#0a0a0a':a>=.75?'#f0a090':'#d0d0d0'});});
+txt(X(0),R.music[0]+R.music[1]+16,'seed songs',{'font-size':11,fill:'#8a8a8a'});
+txt(X(.5),R.music[0]+R.music[1]+16,'similar tracks, each a little faster',{'font-size':11,fill:'#8a8a8a','text-anchor':'middle'});
+txt(X1,R.music[0]+R.music[1]+16,'closing track',{'font-size':11,fill:'#8a8a8a','text-anchor':'end'});
+// pulse + tick (redrawn when heat changes)
+const pg=el('g',{}),tg=el('g',{});
+function drawPulse(){pg.innerHTML='';tg.innerHTML='';const dots=[];
+ let x=X0+4;while(x<X1-2){const f=(x-X0)/TW,i=f<.10?0:f<.75?1:2;const gap=1500/bpm(i);
+  dots.push(el('circle',{cx:x,cy:R.pulse[0]+R.pulse[1]/2,r:3.2,fill:i==2?'#E0391F':'#0a0a0a'},pg));
+  if(i==2&&x+gap/2<X1)el('line',{x1:x+gap/2,y1:R.tick[0],x2:x+gap/2,y2:R.tick[0]+R.tick[1],stroke:'#E0391F','stroke-width':1.6},tg);
+  x+=gap;}
+ PH.forEach(([n,a,b],i)=>{});
+ return dots;}
+let DOTS=drawPulse();
+const bl=el('g',{});
+function bpmLabels(){bl.innerHTML='';PH.forEach(([n,a,b],i)=>txt(X(a)+4,R.pulse[0]-4,bpm(i)+' bpm',{'font-size':10.5,fill:'#8a8a8a'},bl));}
+bpmLabels();
+// loudness: one level line with a dip when the phone is picked up
+const dip=[.40,.44];
+const vy=R.vol[0]+10,vd=R.vol[0]+30;
+el('path',{d:`M${X0} ${vy} H${X(dip[0])} L${X(dip[0])+8} ${vd} H${X(dip[1])-8} L${X(dip[1])} ${vy} H${X1}`,fill:'none',stroke:'#0a0a0a','stroke-width':2});
+txt(X((dip[0]+dip[1])/2),R.vol[0]+R.vol[1]+12,'phone picked up: the music dips',{'font-size':11,fill:'#8a8a8a','text-anchor':'middle'});
+// time axis
+[0,.25,.5,.75,1].forEach(f=>txt(X(f),432,Math.round(f*90)+' min',{'font-size':11,fill:'#8a8a8a','text-anchor':f==0?'start':f==1?'end':'middle'}));
+// playhead
+const ph=el('line',{x1:X0,y1:R.ph[0]-6,x2:X0,y2:R.vol[0]+R.vol[1]+4,stroke:'#E0391F','stroke-width':2.5,opacity:0});
+const cap=document.getElementById('cap');cap.innerHTML=CAPS.idle;
+// audio: the prototype's pulse and tick
+let ac=null,soundOn=false;
+function blip(f,d,v,type){if(!soundOn||!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.value=f;
+ g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d+.02);}
+function chord(){if(!soundOn||!ac)return;[262,330,392,523].forEach((f,i)=>setTimeout(()=>blip(f,1.6,.08,'triangle'),i*90));}
+const DUR=40000;let t0=0,raf=0,playing=false,nextBeat=0,phase='';
+function frame(now){const f=Math.min((now-t0)/DUR,1);ph.setAttribute('x1',X(f));ph.setAttribute('x2',X(f));
+ const i=f<.10?0:f<.75?1:2,name=f>=.96?'Plate':PH[i][0];
+ if(name!==phase){phase=name;cap.innerHTML=CAPS[name];phG.querySelectorAll('rect').forEach(r=>r.setAttribute('opacity',r.dataset.p===PH[i][0]?1:.45));}
+ const dipNow=f>dip[0]&&f<dip[1];
+ if(now>=nextBeat){const ms=60000/bpm(i);blip(i==2?150:110,.18,dipNow?.12:.35);if(i==2)setTimeout(()=>blip(1900,.035,.05,'triangle'),ms/2);nextBeat=now+ms;
+  const cx=X(f);DOTS.forEach(d=>{const dx=Math.abs(+d.getAttribute('cx')-cx);d.setAttribute('r',dx<5?6:3.2);});}
+ if(f<1){raf=requestAnimationFrame(frame);}else{chord();stop(true);}}
+function start(){if(soundOn&&!ac)ac=new (window.AudioContext||window.webkitAudioContext)();
+ playing=true;t0=performance.now();nextBeat=t0;phase='';ph.setAttribute('opacity',1);document.getElementById('play').textContent='■ Stop';raf=requestAnimationFrame(frame);}
+function stop(ended){playing=false;cancelAnimationFrame(raf);document.getElementById('play').textContent='▶ Play';
+ if(!ended){ph.setAttribute('opacity',0);cap.innerHTML=CAPS.idle;phG.querySelectorAll('rect').forEach(r=>r.setAttribute('opacity',1));}
+ DOTS.forEach(d=>d.setAttribute('r',3.2));}
+document.getElementById('play').onclick=()=>playing?stop():start();
+document.getElementById('snd').onclick=e=>{soundOn=!soundOn;e.target.textContent=soundOn?'♪ On':'♪ Off';e.target.classList.toggle('on',soundOn);
+ if(soundOn&&!ac)ac=new (window.AudioContext||window.webkitAudioContext)();if(ac&&ac.state==='suspended')ac.resume();};
+document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{heat=+b.dataset.h;document.querySelectorAll('[data-h]').forEach(x=>x.classList.toggle('on',x===b));DOTS=drawPulse();bpmLabels();
+ cap.innerHTML='<b>Heat: '+b.textContent+'</b> · Tilt the cube left or right to change the heat. tomatone remembers for next time.';});
+</script></body></html>
