@@ -267,6 +267,15 @@
       const near = steps.reduce((a, b) => Math.abs(b - g.gap) < Math.abs(a - g.gap) ? b : a);
       flag(it, `space above is ${Math.round(g.gap)} (nearest step: ${near})`);
     }
+    // overlaps: two things on top of each other (captions count; boxes behind things and rows of blocks don't)
+    const real = doc.items.filter(i => i.type !== 'marker' && i.type !== 'box' && Bx.has(i.id));
+    for (let i = 0; i < real.length; i++) for (let j = i + 1; j < real.length; j++) {
+      const a = real[i], b = real[j];
+      if (a.type === 'group' && b.type === 'group') continue;
+      const A = Bx.get(a.id), Bb = Bx.get(b.id);
+      const ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x), oy = Math.min(A.b, Bb.b) - Math.max(A.t, Bb.t);
+      if (ox > 2 && oy > 2) { const lo = A.t <= Bb.t ? b : a, hi = lo === a ? b : a; flag(lo, `overlaps ${name(hi)}`); }
+    }
     return out;
   }
   // the check is worked out once, shortly after the page stops changing, and reused in between

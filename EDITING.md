@@ -120,7 +120,7 @@ Press **Ctrl + Shift + R** (Mac: **⌘ + Shift + R**) on the page once. That mak
 ## Check (things that drift off the system)
 
 - The **check** button in the editor's toolbar (or **C**) flags things that have drifted off the site's system with a dashed orange outline and a "!". It only warns, it never moves anything.
-- It flags three things: a gap that isn't one of the spacing steps, a colour picked with "any colour" instead of a palette name, and an edge that *almost* lines up with a column or with something next to it but misses by a few units (usually a slip).
+- It flags four things: anything overlapping something else (captions count), a gap that isn't one of the spacing steps, a colour picked with "any colour" instead of a palette name, and an edge that *almost* lines up with a column or with something next to it but misses by a few units (usually a slip).
 - With nothing selected, the page panel lists everything flagged under "Off the system". Click a row to jump to it. With one thing selected, its warnings show at the top of the panel.
 - Text sizes can't drift (they're locked to caption / small / medium / large), so they're not checked. Two text boxes side by side are allowed different tops, because that's how their baselines line up.
 

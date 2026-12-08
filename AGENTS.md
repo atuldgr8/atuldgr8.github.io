@@ -84,7 +84,7 @@ serve.py                 local server: python3 serve.py 8000 → http://localhos
 - Text: sizes are in **TYPE.md** (large 2.2×, medium 1×, small 0.9× for body copy, captions 0.78×). Never add a new size.
   Medium is ~12.6 units tall, line height 1.42. Body copy is usually **small** (`size: "s"`); headings are medium bold.
   Text boxes grow to fit their words; `h` is only a minimum. When you lengthen text, push everything below it down.
-  Run the editor's **check** (C) before you finish: it flags edges that almost line up and custom colours.
+  Run the editor's **check** (C) before you finish: it flags overlaps (captions count), gaps off the spacing steps, edges that almost line up and custom colours.
 - **Alignment matters a lot to Atul.** Every item's left/right edge should line up with the grid and with edges of other items.
   **Spacing steps** (page units, the gap above something): **8** a heading to its text / a caption under what it describes · **16** within one part ·
   **48** before a new heading or a table · **200** between sections. Don't use other gaps (the intro, tables and rows of blocks keep their own rhythm).
