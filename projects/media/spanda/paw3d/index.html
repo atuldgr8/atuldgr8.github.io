@@ -199,7 +199,7 @@ function fit(){ // frame the whole paw, fully apart, from the front-left and abo
  if(!SPH){ const b=new THREE.Box3(); ORDER.forEach(k=>{ const g=part[k].g, y0=g.position.y; g.position.y=PARTS[k].dy; ROOT.updateMatrixWorld(true); b.expandByObject(g); g.position.y=y0; ROOT.updateMatrixWorld(true); }); SPH=b.getBoundingSphere(new THREE.Sphere()); }
  const fov=cam.fov*Math.PI/180, fovH=2*Math.atan(Math.tan(fov/2)*cam.aspect), d=SPH.radius/Math.sin(Math.min(fov,fovH)/2);
  const dir=new THREE.Vector3(-0.5,0.62,0.8).normalize();
- cam.position.copy(SPH.center).addScaledVector(dir,d*0.95); ctl.target.copy(SPH.center); cam.lookAt(SPH.center); ctl.minDistance=d*0.35; ctl.maxDistance=d*1.6; }
+ cam.position.copy(SPH.center).addScaledVector(dir,d*0.95); const up=new THREE.Vector3(0,-SPH.radius*0.07,0); cam.position.add(up); ctl.target.copy(SPH.center).add(up); cam.lookAt(ctl.target); ctl.minDistance=d*0.35; ctl.maxDistance=d*1.6; }
 addEventListener('resize',size);
 
 // ---- load
