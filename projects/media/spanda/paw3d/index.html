@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- SPANDA paw, exploded. The shell, pads, lid and lanyard loop come from Atul's own Blender model (paw.glb).
+<!-- SPANDA paw, exploded. The shell, pads and lid come from Atul's own Blender model (paw.glb).
      The electronics are modelled here to their real sizes and placed where they sit in the shell.
      Hover (or tap) a part to see what it is and what it does. Follows the page's light/dark mode and project colour. -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -21,13 +21,17 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:
 #tip .s{color:var(--mute);font-size:12px;margin-top:5px}
 #ctl{position:absolute;right:18px;bottom:14px;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mute)}
 #ctl input{accent-color:var(--accent);width:130px;margin:0}
+#zm{position:absolute;right:18px;top:14px;display:flex;gap:6px}
+#zm button{all:unset;cursor:pointer;width:28px;height:28px;border:1px solid var(--mute);border-radius:50%;text-align:center;line-height:27px;color:var(--fg);font-size:16px}
+#zm button:hover{border-color:var(--accent);color:var(--accent)}
 #hint{position:absolute;left:18px;bottom:14px;font-size:12px;color:var(--mute)}
 @media (max-width:640px){#list{display:none}#hint{display:none}#ctl{left:18px;right:auto}}
 </style></head><body>
 <canvas id="c" aria-label="An exploded 3D model of the SPANDA paw. Drag to turn it."></canvas>
 <ul id="list" aria-label="Parts"></ul>
 <div id="tip" role="status"></div>
-<div id="hint">Drag to turn · hover a part</div>
+<div id="hint">Drag to turn · pinch or scroll to zoom · hover a part</div>
+<div id="zm"><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button></div>
 <div id="ctl"><span>together</span><input id="ex" type="range" min="0" max="1" step="0.001" value="0" aria-label="How far apart the parts are"><span>apart</span></div>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/addons/"}}</script>
 <script type="module">
@@ -60,10 +64,9 @@ const PARTS={
  lra:    {name:'Central actuator · LRA',role:'Under the main pad. Plays the heartbeat and the resonance.', spec:'Linear resonant actuator', dy:-8},
  erm:    {name:'Toe motors · 4× ERM',   role:'One under each toe pad. They carry the direction of a rhythm.', spec:'Coin vibration motors', dy:-8},
  shell:  {name:'Front shell',           role:'Translucent, so the child sees it working.', spec:'Tinted polycarbonate, satin finish', dy:-24},
- lanyard:{name:'Lanyard loop',          role:'For a braided nylon lanyard, so the paw stays safe in a crowd.', spec:'Moulded into the shell', dy:-24},
  pads:   {name:'Pads',                  role:'Five contact points against the chest, one actuator under each.', spec:'Soft-touch silicone rubber', dy:-42},
 };
-const ORDER=['lid','touch','battery','gps','esp','driver','sw','strip','lra','erm','shell','lanyard','pads'];
+const ORDER=['pads','shell','erm','lra','strip','sw','driver','esp','gps','battery','touch','lid'];
 
 // ---- scene
 const cv=document.getElementById('c');
@@ -74,7 +77,7 @@ const cam=new THREE.PerspectiveCamera(30,1,1,2000);
 const hemi=new THREE.HemisphereLight(0xffffff,0x777777,2.0); S.add(hemi);
 const key=new THREE.DirectionalLight(0xffffff,1.6); key.position.set(60,120,90); S.add(key);
 const rim=new THREE.DirectionalLight(0xffffff,0.6); rim.position.set(-80,40,-60); S.add(rim);
-const ctl=new OrbitControls(cam,cv); ctl.enableZoom=false; ctl.enablePan=false; ctl.enableDamping=true; ctl.dampingFactor=0.09; ctl.rotateSpeed=0.7;
+const ctl=new OrbitControls(cam,cv); ctl.enableZoom=true; ctl.zoomSpeed=0.6; ctl.enablePan=false; ctl.enableDamping=true; ctl.dampingFactor=0.09; ctl.rotateSpeed=0.7;
 
 // materials by kind; every part gets its own copies so it can light up on its own
 const KIND={
@@ -86,7 +89,8 @@ const KIND={
  led:    ()=>new THREE.MeshStandardMaterial({roughness:.3,emissiveIntensity:.6}),
  soft:   ()=>new THREE.MeshStandardMaterial({roughness:.8}),
 };
-const part={}; ORDER.forEach(k=>{part[k]={g:new THREE.Group(),mats:[],meshes:[]};part[k].g.userData.key=k;S.add(part[k].g)});
+const ROOT=new THREE.Group(); ROOT.rotation.z=Math.PI; S.add(ROOT); // pads up
+const part={}; ORDER.forEach(k=>{part[k]={g:new THREE.Group(),mats:[],meshes:[]};part[k].g.userData.key=k;ROOT.add(part[k].g)});
 function M(k,kind){const m=KIND[kind](); m.userData.kind=kind; part[k].mats.push(m); return m}
 function add(k,geo,kind,x=0,y=0,z=0,parent){const mesh=new THREE.Mesh(geo,M(k,kind)); mesh.position.set(x,y,z); mesh.userData.key=k; (parent||part[k].g).add(mesh); part[k].meshes.push(mesh); return mesh}
 const box=(w,h,d)=>new THREE.BoxGeometry(w,h,d), cyl=(r,h,s=40)=>new THREE.CylinderGeometry(r,r,h,s);
@@ -180,6 +184,11 @@ cv.addEventListener('pointerleave',()=>hot(null));
 cv.addEventListener('pointerdown',ev=>{down={x:ev.clientX,y:ev.clientY}; cv.classList.add('drag'); cancelAnimationFrame(anim)});
 addEventListener('pointerup',ev=>{ cv.classList.remove('drag'); if(down&&Math.hypot(ev.clientX-down.x,ev.clientY-down.y)<6){ const k=pick(ev); hot(k); if(k) showTip(k,ev.clientX,ev.clientY);} down=null; });
 
+// zoom limits and controls
+const embedded=!!host;
+addEventListener('wheel',ev=>{ if(embedded&&!ev.ctrlKey&&!ev.metaKey) ev.stopPropagation(); },{capture:true});
+function dolly(f){ const t=ctl.target, v=cam.position.clone().sub(t); const d=THREE.MathUtils.clamp(v.length()*f,ctl.minDistance,ctl.maxDistance); cam.position.copy(t).add(v.setLength(d)); need(); }
+document.getElementById('zi').onclick=()=>dolly(0.8); document.getElementById('zo').onclick=()=>dolly(1.25);
 // ---- render on demand
 let pending=false; function need(){ if(!pending){pending=true; requestAnimationFrame(frame)} }
 function frame(){ pending=false; if(ctl.update()) need(); R.render(S,cam); }
@@ -187,17 +196,17 @@ ctl.addEventListener('change',()=>{ need(); if(hotKey&&!down) {} });
 function size(){ const w=innerWidth,h=innerHeight; R.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix(); fit(); need(); }
 let SPH=null;
 function fit(){ // frame the whole paw, fully apart, from the front-left and above
- if(!SPH){ const b=new THREE.Box3(); ORDER.forEach(k=>{ const g=part[k].g, y0=g.position.y; g.position.y=PARTS[k].dy; g.updateMatrixWorld(true); b.expandByObject(g); g.position.y=y0; g.updateMatrixWorld(true); }); SPH=b.getBoundingSphere(new THREE.Sphere()); }
+ if(!SPH){ const b=new THREE.Box3(); ORDER.forEach(k=>{ const g=part[k].g, y0=g.position.y; g.position.y=PARTS[k].dy; ROOT.updateMatrixWorld(true); b.expandByObject(g); g.position.y=y0; ROOT.updateMatrixWorld(true); }); SPH=b.getBoundingSphere(new THREE.Sphere()); }
  const fov=cam.fov*Math.PI/180, fovH=2*Math.atan(Math.tan(fov/2)*cam.aspect), d=SPH.radius/Math.sin(Math.min(fov,fovH)/2);
  const dir=new THREE.Vector3(-0.5,0.62,0.8).normalize();
- cam.position.copy(SPH.center).addScaledVector(dir,d*0.95); ctl.target.copy(SPH.center); cam.lookAt(SPH.center); }
+ cam.position.copy(SPH.center).addScaledVector(dir,d*0.95); ctl.target.copy(SPH.center); cam.lookAt(SPH.center); ctl.minDistance=d*0.35; ctl.maxDistance=d*1.6; }
 addEventListener('resize',size);
 
 // ---- load
 Promise.all([fetch('geo.json').then(r=>r.json()), new Promise((ok,no)=>new GLTFLoader().load('paw.glb',ok,undefined,no))]).then(([geo,gltf])=>{
  GEO=geo;
- gltf.scene.traverse(o=>{ if(!o.isMesh) return; const k={shell:'shell',pads:'pads',lid:'lid',lanyard:'lanyard'}[o.name]||{shell:'shell',pads:'pads',lid:'lid',lanyard:'lanyard'}[o.parent&&o.parent.name];
-  if(!k) return; const kind=k==='pads'?'silicone':(k==='lanyard'?'shell':'shell'); const m=M(k,kind); o.material=m; o.userData.key=k; o.geometry.computeVertexNormals(); part[k].meshes.push(o);
+ gltf.scene.traverse(o=>{ if(!o.isMesh) return; const k={shell:'shell',pads:'pads',lid:'lid'}[o.name]||{shell:'shell',pads:'pads',lid:'lid'}[o.parent&&o.parent.name];
+  if(!k) return; const kind=k==='pads'?'silicone':'shell'; const m=M(k,kind); o.material=m; o.userData.key=k; o.geometry.computeVertexNormals(); part[k].meshes.push(o);
   const w=o.clone(); w.position.applyMatrix4(new THREE.Matrix4()); });
  // move the loaded meshes into their part groups (keeping their positions)
  const moves=[]; gltf.scene.traverse(o=>{ if(o.isMesh&&o.userData.key) moves.push(o) }); moves.forEach(o=>{ o.updateWorldMatrix(true,false); const wm=o.matrixWorld.clone(); part[o.userData.key].g.add(o); o.matrix.copy(wm); o.matrix.decompose(o.position,o.quaternion,o.scale); });
