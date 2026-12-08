@@ -84,7 +84,11 @@
   const measure = () => {                                   // real heights in page units, from the full page
     if (cv.classList.contains('flow')) return;
     const u = cv.offsetWidth / 1000;
-    for (const e of cv.querySelectorAll(':scope > .it')) if (e._item) heights[e._item.id] = e.offsetHeight / u;
+    for (const e of cv.querySelectorAll(':scope > .it')) {
+      if (!e._item) continue;
+      const cap = e.querySelector(':scope > .cap, :scope > * > .cap');            // a caption hangs below its picture: count it
+      heights[e._item.id] = (e.offsetHeight + (cap && getComputedStyle(cap).display !== 'none' ? cap.offsetHeight : 0)) / u;
+    }
   };
   const intro = () => {                                     // where the switch goes: the one-liner under the title
     const firstSec = Math.min(...doc.items.filter(it => it.nav || it.type === 'marker').map(it => it.y), Infinity);

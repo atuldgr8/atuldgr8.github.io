@@ -183,9 +183,20 @@
      lines up with a column or with something else (off by a few units) — usually a slip, not a choice. */
   const NEAR = 4;                                   // "almost": within this many units, but not on it
   // the space above a top-level item: from the bottom of the nearest thing above it (that overlaps it left-to-right)
-  function gapAbove(it) {
-    const u = cv.offsetWidth / U, bot = i => { const e = elOf(i.id); return e ? (e.offsetTop + e.offsetHeight) / u : i.y + (i.h || 0); };
-    const top = i => { const e = elOf(i.id); return e ? e.offsetTop / u : i.y; };
+  // boxes of every top-level item in one pass (top and bottom in page units, caption included)
+  function boxes() {
+    const u = cv.offsetWidth / U, m = new Map();
+    for (const e of cv.querySelectorAll(':scope > .it')) {
+      if (!e._item) continue;
+      const cap = e.querySelector(':scope > .cap, :scope > * > .cap');
+      const capH = cap && getComputedStyle(cap).display !== 'none' ? cap.offsetHeight : 0;
+      m.set(e._item.id, { t: e.offsetTop / u, b: (e.offsetTop + e.offsetHeight + capH) / u });
+    }
+    return m;
+  }
+  function gapAbove(it, B = boxes()) {
+    const bot = i => B.has(i.id) ? B.get(i.id).b : i.y + (i.h || 0);
+    const top = i => B.has(i.id) ? B.get(i.id).t : i.y;
     const xo = (a, b) => Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) > 1;
     let best = null;
     for (const o of doc.items) {
@@ -245,11 +256,11 @@
     };
     check(doc.items, true);
     // spacing: the gap above something should be one of the steps (tables, divider lines and rows of blocks keep their own rhythm)
-    const steps = Object.values(C.SPACE);
+    const steps = Object.values(C.SPACE), Bx = boxes();
     const introEnd = Math.min(...doc.items.filter(i => i.nav || i.type === 'marker').map(i => i.y), Infinity);   // the intro has its own layout
     for (const it of doc.items) {
       if (it.type === 'marker' || it.bleed || it.nav || it.y < introEnd - 1) continue;
-      const g = gapAbove(it); if (!g || g.gap < 2 || g.gap > 260) continue;
+      const g = gapAbove(it, Bx); if (!g || g.gap < 2 || g.gap > 260) continue;
       const thin = i => i.type === 'box' && (i.h || 0) < 3;
       if (thin(it) || thin(g.above) || (it.type === 'group' && g.above.type === 'group')) continue;
       if (steps.some(v => Math.abs(v - g.gap) <= 1.5)) continue;
@@ -258,7 +269,17 @@
     }
     return out;
   }
-  let warns = new Map();
+  // the check is worked out once, shortly after the page stops changing, and reused in between
+  // (running it on every redraw made dragging slow)
+  let warns = new Map(), warnsFor = null, warnsTimer = 0;
+  function getWarns(now) {
+    if (!pref.check) return new Map();
+    if (warnsFor === last) return warns;
+    if (now) { warns = offSystem(); warnsFor = last; return warns; }
+    clearTimeout(warnsTimer);
+    warnsTimer = setTimeout(() => { warns = offSystem(); warnsFor = last; drawOverlay(); }, 350);
+    return warns;
+  }
 
   /* ---------------- sections ----------------
      A section starts at anything marked "starts a section" (or an invisible
@@ -627,8 +648,7 @@
           : 'inside group · Esc to step out');
       }
     }
-    warns = pref.check ? offSystem() : new Map();
-    for (const [id, why] of warns) {
+    for (const [id, why] of getWarns()) {
       const e = elOf(id); if (!e) continue;
       const f = frame(rectOf(e), 'ed-warn'); f.title = why.join('\n');
     }
@@ -1552,7 +1572,7 @@
     }
     h('p', 'ed-head', panel, 'Page');
     if (pref.check) {
-      const list = [...offSystem()];
+      const list = [...getWarns(true)];
       const s0 = keyed(sec(list.length ? `Off the system (${list.length})` : 'Off the system: nothing'), 'check');
       if (!list.length) h('p', 'ed-note', s0, 'Every colour is from the palette and nothing almost-lines-up.');
       for (const [id, why] of list) {
