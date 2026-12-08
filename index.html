@@ -853,7 +853,7 @@ bulb.addEventListener('pointerdown', e => {
     if (!moving) begin();
     b0 = Tilt.beta; g0 = Tilt.gamma; tiltT = 0; vx = vy = 0;     // however the phone is held right now counts as level
     const r = bulb.getBoundingClientRect(); px = r.left + r.width / 2; py = r.top + r.height / 2;
-    show('tilt your phone. tap anywhere when you’re done', 3200);   // DRAFT
+    show('tilt your phone. tap anywhere when you’re done', 3200);
     tiltRaf = requestAnimationFrame(roll);
     setTimeout(() => addEventListener('pointerdown', putBack, true), 0);
   };
@@ -861,7 +861,7 @@ bulb.addEventListener('pointerdown', e => {
   if (touch && (Tilt.state === 'granted' || Tilt.state === 'ask')) holdT = setTimeout(() => {
     if (fingerMoved || done) return;
     if (Tilt.state === 'granted') return enterTilt();
-    wantTilt = true; begin(); show('let go, then tilt your phone', 2400);   // DRAFT. The iPhone asks for permission on letting go
+    wantTilt = true; begin(); show('let go, then tilt your phone', 2400);   // The iPhone asks for permission on letting go
   }, 320);
   const up = () => {
     clearTimeout(holdT);
@@ -888,7 +888,7 @@ apply(); nearer();
 /* ---------- the bulb talks ----------
    One conversation, told in topics. Each line exists in a "lights off" and a "lights on" version,
    so flipping the light never breaks the thread: the next line picks up where it left off,
-   in the words that fit the room now. All lines are DRAFT: change them freely, they're just text.
+   in the words that fit the room now. Change the lines freely, they're just text.
      - point at the bulb: the next line. Keep pointing: it carries on by itself.
      - click: the lights flip, the bulb reacts to that, then carries on with the topic.
      - drag it around: it tells you about whatever its light lands on.  */
@@ -1026,7 +1026,7 @@ function hintAt(x, y) {
    it keeps on glowing, and at 90s the room flickers once more. It talks each time.
    Pointing at it or picking it up stops it; it starts over on the next visit
    unless you actually clicked or dragged it. With "reduce motion" on: glows and words, no flicker. */
-// (DRAFT lines.) First it only glows, on and off, and talks. At 30s with no one touching it the whole page flickers once.
+// First it only glows, on and off, and talks. At 30s with no one touching it the whole page flickers once.
 // It keeps glowing after that, and flickers the page once more at 90s.
 const CALLS = [
   { at: 4000,  kind: 'glow',  dark: 'psst', light: 'psst' },

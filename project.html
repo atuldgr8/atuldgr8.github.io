@@ -78,7 +78,7 @@
 
   /* reading modes: full (everything) · quick (no body paragraphs) · tl;dr (headings and key lines).
      The switch sits on the intro, on the one-liner's row, at the right. ?mode=quick opens straight in one. */
-  const MODE_NAMES = { full: 'full', quick: 'quick', tldr: 'tl;dr' };   // DRAFT wording
+  const MODE_NAMES = { full: 'full', quick: 'quick', tldr: 'tl;dr' };
   let mode = Canvas.MODES.includes(q.get('mode')) ? q.get('mode') : 'full';
   const heights = {};
   const measure = () => {                                   // real heights in page units, from the full page

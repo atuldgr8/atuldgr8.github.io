@@ -8,7 +8,7 @@ Follow it exactly. When unsure, ask Atul instead of guessing.
 
 - Atul is a design student (NID Gandhinagar, New Media Design). He is not a programmer, and he uses **GitHub Desktop**, not the
   command line. Explain things in plain, non-technical words. No jargon dumps.
-- He likes to make the decisions: ask short clarifying questions, offer options, and mark any wording you write as DRAFT.
+- He likes to make the decisions: ask short clarifying questions, offer options. Don’t mark wording as DRAFT: write it plainly, and he changes what he wants.
 - Keep replies short. Say what you changed, where, and what he should look at.
 
 ## Your job: the menial work
