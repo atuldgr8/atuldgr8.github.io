@@ -1,0 +1,209 @@
+<!doctype html>
+<!-- SPANDA paw, exploded. The shell, pads, lid and lanyard loop come from Atul's own Blender model (paw.glb).
+     The electronics are modelled here to their real sizes and placed where they sit in the shell.
+     Hover (or tap) a part to see what it is and what it does. Follows the page's light/dark mode and project colour. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPANDA, exploded</title>
+<style>
+:root{--fg:#111;--bg:#fff;--mute:#8a8a8a;--faint:#e9e9e9;--ghost:#f5f5f5;--accent:#c8246a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,-apple-system,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+#c{position:absolute;inset:0;display:block;touch-action:none;cursor:grab}
+#c.drag{cursor:grabbing}
+#c.hot{cursor:pointer}
+#list{position:absolute;left:18px;top:16px;margin:0;padding:0;list-style:none;font-size:13px;line-height:1.85}
+#list button{all:unset;cursor:pointer;color:var(--mute);transition:color .15s}
+#list button:hover,#list button.on{color:var(--accent)}
+#list button:focus-visible{outline:1px solid var(--accent);outline-offset:2px}
+#tip{position:absolute;left:0;top:0;pointer-events:none;max-width:250px;background:var(--bg);border:1px solid var(--fg);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.4;opacity:0;transform:translateY(4px);transition:opacity .16s ease-out,transform .16s ease-out}
+#tip.on{opacity:1;transform:none}
+#tip b{display:block;font-size:14px;margin-bottom:2px}
+#tip .s{color:var(--mute);font-size:12px;margin-top:5px}
+#ctl{position:absolute;right:18px;bottom:14px;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mute)}
+#ctl input{accent-color:var(--accent);width:130px;margin:0}
+#hint{position:absolute;left:18px;bottom:14px;font-size:12px;color:var(--mute)}
+@media (max-width:640px){#list{display:none}#hint{display:none}#ctl{left:18px;right:auto}}
+</style></head><body>
+<canvas id="c" aria-label="An exploded 3D model of the SPANDA paw. Drag to turn it."></canvas>
+<ul id="list" aria-label="Parts"></ul>
+<div id="tip" role="status"></div>
+<div id="hint">Drag to turn · hover a part</div>
+<div id="ctl"><span>together</span><input id="ex" type="range" min="0" max="1" step="0.001" value="0" aria-label="How far apart the parts are"><span>apart</span></div>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/addons/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+
+// ---- colours from the page (light/dark + project colour)
+let host; try{host=window.frameElement}catch(e){}
+const KEYS=['--fg','--bg','--mute','--faint','--ghost','--accent'];
+function pull(){ if(!host)return; const cs=getComputedStyle(host); KEYS.forEach(k=>{const v=cs.getPropertyValue(k).trim(); if(v)document.documentElement.style.setProperty(k,v)}); recolour(); }
+const css=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim()||'#888';
+const C=k=>new THREE.Color(css(k));
+if(host){document.getElementById('hint').style.display='none';const d=host.ownerDocument;
+  new MutationObserver(pull).observe(d.documentElement,{attributes:true,attributeFilter:['data-theme','style','class']});
+  new MutationObserver(pull).observe(d.body,{attributes:true,attributeFilter:['data-theme','style','class']});
+  d.defaultView.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>setTimeout(pull,30));}
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>setTimeout(pull,30));
+
+// ---- the parts: name, what it does, a spec line, and how far it moves when the paw comes apart (mm)
+const PARTS={
+ lid:    {name:'Back cover',            role:'Closes the paw. The USB-C port and the power switch sit in its rim.', spec:'Translucent tinted polycarbonate', dy:68},
+ touch:  {name:'Touch sensor · TTP223', role:'Wakes the paw when a child holds it.', spec:'Capacitive pad, under the back cover', dy:44},
+ battery:{name:'Battery',               role:'Runs the paw through a tour. Charges over USB-C.', spec:'Small LiPo pouch cell', dy:33},
+ gps:    {name:'GPS · Neo-6M',          role:'Knows which enclosure the child is standing at.', spec:'Module with a ceramic patch antenna', dy:20},
+ esp:    {name:'Microcontroller · ESP32-C3', role:'Receives the animal’s state wirelessly and drives the motors and lights.', spec:'Wi-Fi and Bluetooth, USB-C', dy:20},
+ driver: {name:'Haptic driver · DA7280',role:'Shapes the waveform for the central actuator.', spec:'Drives the LRA', dy:20},
+ sw:     {name:'Power switch',          role:'On and off, between tours.', spec:'Slide switch in the rim', dy:20},
+ strip:  {name:'Light strip · NeoPixel',role:'Lights around the edge. Light carries what kind of state it is.', spec:'Addressable RGB LEDs on the inside wall', dy:6},
+ lra:    {name:'Central actuator · LRA',role:'Under the main pad. Plays the heartbeat and the resonance.', spec:'Linear resonant actuator', dy:-8},
+ erm:    {name:'Toe motors · 4× ERM',   role:'One under each toe pad. They carry the direction of a rhythm.', spec:'Coin vibration motors', dy:-8},
+ shell:  {name:'Front shell',           role:'Translucent, so the child sees it working.', spec:'Tinted polycarbonate, satin finish', dy:-24},
+ lanyard:{name:'Lanyard loop',          role:'For a braided nylon lanyard, so the paw stays safe in a crowd.', spec:'Moulded into the shell', dy:-24},
+ pads:   {name:'Pads',                  role:'Five contact points against the chest, one actuator under each.', spec:'Soft-touch silicone rubber', dy:-42},
+};
+const ORDER=['lid','touch','battery','gps','esp','driver','sw','strip','lra','erm','shell','lanyard','pads'];
+
+// ---- scene
+const cv=document.getElementById('c');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(2,devicePixelRatio||1));
+const S=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(30,1,1,2000);
+const hemi=new THREE.HemisphereLight(0xffffff,0x777777,2.0); S.add(hemi);
+const key=new THREE.DirectionalLight(0xffffff,1.6); key.position.set(60,120,90); S.add(key);
+const rim=new THREE.DirectionalLight(0xffffff,0.6); rim.position.set(-80,40,-60); S.add(rim);
+const ctl=new OrbitControls(cam,cv); ctl.enableZoom=false; ctl.enablePan=false; ctl.enableDamping=true; ctl.dampingFactor=0.09; ctl.rotateSpeed=0.7;
+
+// materials by kind; every part gets its own copies so it can light up on its own
+const KIND={
+ shell:  ()=>new THREE.MeshPhysicalMaterial({roughness:.35,transparent:true,opacity:.34,depthWrite:false,side:THREE.DoubleSide}),
+ silicone:()=>new THREE.MeshStandardMaterial({roughness:.95,side:THREE.DoubleSide}),
+ pcb:    ()=>new THREE.MeshStandardMaterial({roughness:.6}),
+ chip:   ()=>new THREE.MeshStandardMaterial({roughness:.4}),
+ metal:  ()=>new THREE.MeshStandardMaterial({roughness:.3,metalness:.7}),
+ led:    ()=>new THREE.MeshStandardMaterial({roughness:.3,emissiveIntensity:.6}),
+ soft:   ()=>new THREE.MeshStandardMaterial({roughness:.8}),
+};
+const part={}; ORDER.forEach(k=>{part[k]={g:new THREE.Group(),mats:[],meshes:[]};part[k].g.userData.key=k;S.add(part[k].g)});
+function M(k,kind){const m=KIND[kind](); m.userData.kind=kind; part[k].mats.push(m); return m}
+function add(k,geo,kind,x=0,y=0,z=0,parent){const mesh=new THREE.Mesh(geo,M(k,kind)); mesh.position.set(x,y,z); mesh.userData.key=k; (parent||part[k].g).add(mesh); part[k].meshes.push(mesh); return mesh}
+const box=(w,h,d)=>new THREE.BoxGeometry(w,h,d), cyl=(r,h,s=40)=>new THREE.CylinderGeometry(r,r,h,s);
+
+function recolour(){
+ const fg=C('--fg'),bg=C('--bg'),mute=C('--mute'),faint=C('--faint'),acc=C('--accent');
+ const dark=bg.getHSL({}).l<0.5;
+ ORDER.forEach(k=>part[k].mats.forEach(m=>{
+  const hot=k===hotKey, kind=m.userData.kind; let c;
+  if(kind==='shell') c=bg.clone().lerp(acc,dark?.16:.22).lerp(fg,dark?.18:0);
+  else if(kind==='silicone') c=mute.clone().lerp(bg,dark?.25:.35).lerp(acc,dark?.08:.15);
+  else if(kind==='pcb') c=fg.clone().lerp(bg,dark?.55:.18);
+  else if(kind==='chip') c=fg.clone().lerp(bg,dark?.25:.02);
+  else if(kind==='metal') c=mute.clone().lerp(bg,.25);
+  else if(kind==='led') {c=bg.clone().lerp(fg,.12); m.emissive=bg.clone().lerp(acc,.35);}
+  else c=mute.clone();
+  if(hot){ c=acc.clone().lerp(c,kind==='shell'?.2:.15); }
+  m.color.copy(c);
+  if(kind==='shell'){ m.opacity=hot?.6:(dark?.26:.34); }
+  if(kind!=='led'){ m.emissive=hot?acc.clone().multiplyScalar(.18):new THREE.Color(0); }
+ }));
+ hemi.groundColor=dark?new THREE.Color(0x222222):new THREE.Color(0x777777);
+ need();
+}
+
+// ---- the electronics, modelled to size (mm). x across, y up from the inside floor, z towards the heel (toes are -z)
+let GEO;
+function components(){
+ const pads=GEO.pads; // [main, toe, toe, toe, toe]
+ // central LRA under the main pad
+ const [mx,mz]=pads[0];
+ add('lra',cyl(5,3.6),'metal',mx,1.8,mz); add('lra',cyl(3.2,.4),'chip',mx,3.8,mz);
+ add('lra',box(.5,.5,7),'chip',mx+3.2,1.2,mz-6);
+ // four ERM coins under the toe pads
+ pads.slice(1).forEach(([x,z])=>{ add('erm',cyl(5,2.7),'metal',x,1.35,z); add('erm',cyl(4.2,.3),'chip',x,2.85,z); add('erm',box(.5,.5,6),'chip',x,.8,z+6); });
+ // ESP32-C3 supermini, USB-C pointing at the opening on the left
+ const ue=new THREE.Group(); part.esp.g.add(ue);
+ add('esp',box(18,1.2,22.5),'pcb',0,0,0,ue); add('esp',box(5,.9,5),'chip',0,1,-2,ue); add('esp',box(14,.2,4.5),'chip',0,.7,-8.5,ue);
+ add('esp',box(9,3.2,7.3),'metal',0,2.2,10,ue); add('esp',box(3,1,2),'metal',-6,1.1,6,ue); add('esp',box(3,1,2),'metal',6,1.1,6,ue);
+ placeTo(ue,198,26,8.6);
+ // power switch, in the other opening
+ const sw=new THREE.Group(); part.sw.g.add(sw); add('sw',box(8.6,3.6,3.5),'metal',0,0,0,sw); add('sw',box(1.6,1.6,2.2),'chip',1.2,0,2.6,sw);
+ placeTo(sw,128,35,10);
+ // GPS: board, shielded module, and the ceramic patch antenna stacked on top
+ add('gps',box(25,1.2,35),'pcb',7,7.6,0); add('gps',box(16,2.4,12),'metal',7,9.4,-6); add('gps',cyl(2.6,1.2),'metal',7,8.8,9);
+ add('gps',box(25,4,25),'soft',7,13,0); add('gps',box(15,.3,15),'metal',7,15.15,0); add('gps',cyl(1,.6),'chip',7,15.4,0);
+ // DA7280 haptic driver
+ add('driver',box(18,1.2,14),'pcb',16,7.6,25); add('driver',box(3,.8,3),'chip',16,8.6,25);
+ for(let i=0;i<5;i++) add('driver',cyl(.8,.4,16),'metal',8.5+i*2.54*1.2,8.4,30.5);
+ // battery
+ add('battery',box(30,5,20),'soft',-8,12.6,24); add('battery',box(8,.6,4),'chip',-8,12.6,13.6);
+ // TTP223 touch board, pad up against the back cover
+ add('touch',box(15,1,11),'pcb',0,15.8,-20); add('touch',cyl(4.2,.3),'metal',0,16.45,-20); add('touch',box(2.5,.8,2.5),'chip',4.5,15.0,-20);
+ // NeoPixel strip on the inside wall, LEDs facing in
+ const P=GEO.strip, n=P.length; let run=0;
+ for(let i=0;i<n;i++){
+  const a=P[i], b=P[(i+1)%n], dx=b[0]-a[0], dz=b[1]-a[1], L=Math.hypot(dx,dz);
+  const seg=add('strip',box(L+.05,5,.35),'pcb',(a[0]+b[0])/2,3.6,(a[1]+b[1])/2); seg.rotation.y=-Math.atan2(dz,dx);
+  run+=L;
+  if(run>=16.6){ run=0; const nx=-dz/L, nz=dx/L; // inward normal (strip runs counter-clockwise)
+   const led=add('strip',box(5,5,1.6),'led',a[0]+nx*1.0,3.6,a[1]+nz*1.0); led.rotation.y=-Math.atan2(dz,dx); }
+ }
+}
+function placeTo(g,deg,r,y){ const a=deg*Math.PI/180, dx=Math.cos(a), dz=Math.sin(a); g.position.set(dx*r,y,dz*r); g.rotation.y=Math.atan2(dx,dz); }
+
+// ---- explode
+let e=0, eTo=0, anim=null;
+const exIn=document.getElementById('ex');
+function setE(v){ e=v; ORDER.forEach(k=>{part[k].g.position.y=PARTS[k].dy*e}); exIn.value=v; need(); }
+function animateE(to,dur=1300){ const from=e, t0=performance.now(); eTo=to; cancelAnimationFrame(anim);
+ const ease=t=>1-Math.pow(1-t,3);
+ (function st(){const k=Math.min(1,(performance.now()-t0)/dur); setE(from+(to-from)*ease(k)); if(k<1)anim=requestAnimationFrame(st)})(); }
+exIn.addEventListener('input',()=>{cancelAnimationFrame(anim); setE(+exIn.value)});
+
+// ---- hover / tap
+let hotKey=null; const tip=document.getElementById('tip'), list=document.getElementById('list');
+ORDER.forEach(k=>{const li=document.createElement('li'),b=document.createElement('button'); b.textContent=PARTS[k].name.split(' · ')[0]; b.dataset.k=k;
+ b.onmouseenter=b.onfocus=()=>{hot(k); tipAtPart(k)}; b.onmouseleave=b.onblur=()=>{hot(null)}; b.onclick=()=>{hot(k); tipAtPart(k)}; li.appendChild(b); list.appendChild(li)});
+function hot(k){ if(hotKey===k) return; hotKey=k; [...list.querySelectorAll('button')].forEach(b=>b.classList.toggle('on',b.dataset.k===k)); cv.classList.toggle('hot',!!k); if(!k) tip.classList.remove('on'); recolour(); }
+function showTip(k,x,y){ const p=PARTS[k]; tip.innerHTML=`<b>${p.name}</b>${p.role}<div class="s">${p.spec}</div>`; tip.classList.add('on');
+ const W=innerWidth,H=innerHeight,tw=tip.offsetWidth,th=tip.offsetHeight; let tx=x+16,ty=y+16; if(tx+tw>W-8)tx=x-tw-16; if(ty+th>H-8)ty=y-th-16; tip.style.left=Math.max(8,tx)+'px'; tip.style.top=Math.max(8,ty)+'px'; }
+function tipAtPart(k){ const b=new THREE.Box3().setFromObject(part[k].g), c=b.getCenter(new THREE.Vector3()).project(cam); showTip(k,(c.x+1)/2*innerWidth,(1-c.y)/2*innerHeight); }
+const ray=new THREE.Raycaster(), ptr=new THREE.Vector2(); let down=null;
+function pick(ev){ const r=cv.getBoundingClientRect(); ptr.set((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1); ray.setFromCamera(ptr,cam);
+ const hits=ray.intersectObjects(ORDER.flatMap(k=>part[k].meshes),false);
+ // prefer what's inside the see-through shell and cover
+ const solid=hits.find(h=>!['shell','lid'].includes(h.object.userData.key)); const h=solid&&(!hits[0]||solid.distance-hits[0].distance<40)?solid:hits[0];
+ return h?h.object.userData.key:null; }
+cv.addEventListener('pointermove',ev=>{ if(down||ev.pointerType==='touch') return; const k=pick(ev); hot(k); if(k) showTip(k,ev.clientX,ev.clientY); });
+cv.addEventListener('pointerleave',()=>hot(null));
+cv.addEventListener('pointerdown',ev=>{down={x:ev.clientX,y:ev.clientY}; cv.classList.add('drag'); cancelAnimationFrame(anim)});
+addEventListener('pointerup',ev=>{ cv.classList.remove('drag'); if(down&&Math.hypot(ev.clientX-down.x,ev.clientY-down.y)<6){ const k=pick(ev); hot(k); if(k) showTip(k,ev.clientX,ev.clientY);} down=null; });
+
+// ---- render on demand
+let pending=false; function need(){ if(!pending){pending=true; requestAnimationFrame(frame)} }
+function frame(){ pending=false; if(ctl.update()) need(); R.render(S,cam); }
+ctl.addEventListener('change',()=>{ need(); if(hotKey&&!down) {} });
+function size(){ const w=innerWidth,h=innerHeight; R.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix(); fit(); need(); }
+let SPH=null;
+function fit(){ // frame the whole paw, fully apart, from the front-left and above
+ if(!SPH){ const b=new THREE.Box3(); ORDER.forEach(k=>{ const g=part[k].g, y0=g.position.y; g.position.y=PARTS[k].dy; g.updateMatrixWorld(true); b.expandByObject(g); g.position.y=y0; g.updateMatrixWorld(true); }); SPH=b.getBoundingSphere(new THREE.Sphere()); }
+ const fov=cam.fov*Math.PI/180, fovH=2*Math.atan(Math.tan(fov/2)*cam.aspect), d=SPH.radius/Math.sin(Math.min(fov,fovH)/2);
+ const dir=new THREE.Vector3(-0.5,0.62,0.8).normalize();
+ cam.position.copy(SPH.center).addScaledVector(dir,d*0.95); ctl.target.copy(SPH.center); cam.lookAt(SPH.center); }
+addEventListener('resize',size);
+
+// ---- load
+Promise.all([fetch('geo.json').then(r=>r.json()), new Promise((ok,no)=>new GLTFLoader().load('paw.glb',ok,undefined,no))]).then(([geo,gltf])=>{
+ GEO=geo;
+ gltf.scene.traverse(o=>{ if(!o.isMesh) return; const k={shell:'shell',pads:'pads',lid:'lid',lanyard:'lanyard'}[o.name]||{shell:'shell',pads:'pads',lid:'lid',lanyard:'lanyard'}[o.parent&&o.parent.name];
+  if(!k) return; const kind=k==='pads'?'silicone':(k==='lanyard'?'shell':'shell'); const m=M(k,kind); o.material=m; o.userData.key=k; o.geometry.computeVertexNormals(); part[k].meshes.push(o);
+  const w=o.clone(); w.position.applyMatrix4(new THREE.Matrix4()); });
+ // move the loaded meshes into their part groups (keeping their positions)
+ const moves=[]; gltf.scene.traverse(o=>{ if(o.isMesh&&o.userData.key) moves.push(o) }); moves.forEach(o=>{ o.updateWorldMatrix(true,false); const wm=o.matrixWorld.clone(); part[o.userData.key].g.add(o); o.matrix.copy(wm); o.matrix.decompose(o.position,o.quaternion,o.scale); });
+ part.shell.meshes.forEach(m=>m.renderOrder=2); part.lid.meshes.forEach(m=>m.renderOrder=3);
+ components(); pull(); recolour(); size();
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduce) setE(1); else setTimeout(()=>animateE(1),500);
+}).catch(err=>{ document.body.insertAdjacentHTML('beforeend',`<p style="position:absolute;inset:auto 18px 40px;color:var(--mute);font-size:13px">The 3D model didn’t load.</p>`); console.error(err); });
+</script></body></html>
